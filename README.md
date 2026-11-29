@@ -3,6 +3,16 @@ My Finance Tracker
 
 One file: `index.html`. Upload it to the repo to deploy.
 
+## v26 (30 Nov 2026), red and white
+- Net worth: the Emergency Fund, Travel Fund and any other fund can count themselves. Open Update values, turn on "Count my funds for me" once, and set Cash to only the cash in hand. From then on each fund is its own line that follows the Funds page. The sheet shows the total before you save.
+- EMIs and subscriptions: every row has Edit and Remove (Undo brings it back). Subscriptions has its own Add. The edit sheet can remove, or mark an EMI as paid off early.
+- Once a year: a list for insurance, domains and memberships, with a heads up three weeks before each renewal. Reminders only, they are not added to monthly totals or safe to spend.
+- Charts no longer redraw every time the app checks the cloud or a group is folded. They rebuild only when the numbers change.
+- Budget: tap a planned amount to change that line. Search (Cmd K) can add or edit any EMI, subscription, renewal or fund.
+- The look: soft grey page with white cards, light page headers in place of the black bands, one red bank card on Today, red marks the page you are on, softer corners. Same eleven colours and three typefaces.
+- Dark mode: filter pills, calendar days and a few badges that were unreadable now have proper contrast.
+- No change to storage keys or sync. Two new fields inside the existing `pf2_auto` record (`nwFunds`, `yearly`). 106 self tests.
+
 ## v25 (24 Nov 2026), the red pen look
 - The whole app now follows my brand guidelines. White page, charcoal type, hairline rules, one 4px corner.
 - Eleven colours only. Red is kept for the Add button, what is late or over, and three pen marks (the underline under the main figure, the highlighter, the handwritten note).
