@@ -3,6 +3,27 @@ My Finance Tracker
 
 One file: `index.html`. Upload it to the repo to deploy.
 
+## v28 (5 Dec 2026), soft cards. On the `redesign` branch, not live yet
+- A new look for the five rooms: a soft grey page, white cards with round corners, bold figures, round buttons and an icon on every entry. Same colours.
+- The top bar, the phone bar and the tabs inside each room are exactly as they were.
+- Today is rebuilt as cards, in this order on the phone: Cash flow (spending, income, net balance for the month), Safe to spend (with the sum written out, from the bank down to what is left), Needs you, Recent transactions, Budget (one gauge for the everyday plan, then each line), Up next, Net worth. On desktop the last three sit on the right.
+- Every other room groups its rows into cards after it paints. The older v26 blocks that open inside a room are cards too.
+- The handwritten pen notes are now small grey labels. The red underline is gone.
+- One new limit in Profile, your lists and rules: how many entries Recent transactions shows (5 by default).
+- Nothing removed. No change to storage keys, fields, sums, sync, backups or what any button does. `?ui=old` shows v26 exactly as before, checked pixel for pixel.
+- 205 self tests, the 201 from v27 among them.
+- On top of the design, so it is easier to use:
+  - Cash flow names its three small figures (Everyday, Fixed, Income planned) instead of running them into one line.
+  - Sheets have the round top corners the design meant. An older rule had kept them square.
+  - Chips in Quick add and Edit entry are whole round pills again. The row they sit in was clipping the first and last one.
+  - The red underline under the amount in Quick add is gone, like every other pen mark.
+  - Switches inside every sheet (Edit entry and the rest) look like the one in Quick add. In dark mode the chosen option gets a light ring so it can be seen.
+  - Buttons in an action row stay on one line and the row wraps, so Cards no longer squeezes them into two lines.
+  - Activity: the links under the list sit in a card, and the last entry of a day has no line under it.
+  - Long category names end in dots. Runway and the FI number are bold like every other figure.
+  - Every row and button shows it was pressed, on the iPhone too. Off when you ask for less motion.
+  - The cards self test now passes with `?ui=old` as well.
+
 ## v27 (1 Dec 2026), five rooms. On the `redesign` branch, not live yet
 - The 13 page rail is replaced by five rooms, each answering one question: Today (can I spend), Activity (where did it go), Plan (is the month on track), Wealth (am I getting richer), Work (did I get paid). A bar at the bottom on the phone, a bar at the top on desktop, with the Add key always there.
 - Today has three parts: Now (safe to spend, what needs me, what is next), This month and Review.

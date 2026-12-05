@@ -5357,6 +5357,278 @@ html[data-ui="new"] .rp-st-note.on{opacity:1;transform:rotate(-4deg)}
 }
 /* ================================================================ v27 REDESIGN END */
 
+
+/* ============ v28 · SOFT CARDS ============
+   The look of the five rooms, after the reference Pratim picked: a soft grey page, white cards with
+   round corners and a quiet shadow, bold sans figures, round buttons, an icon on every entry.
+   Same colours as before. The top bar (#rp-top), the phone bar (#rp-bar) and the room tabs (#rp-tabs)
+   are left exactly as they were. Nothing here changes data, sums or what a button does. */
+html[data-ui="new"]{
+  --gx-page:#F3F3F3;--gx-card:#FFFFFF;--gx-inset:#F3F3F3;--gx-hair:#EEEEEE;
+  --gx-r:22px;--gx-r-md:16px;--gx-r-sm:12px;
+  --gx-sh:0 1px 2px rgba(34,34,34,.04),0 6px 22px rgba(34,34,34,.06);
+  --gx-gap:14px;
+}
+html[data-ui="new"][data-theme=dark]{--gx-page:#222222;--gx-card:#2E2E2E;--gx-inset:#3A3A3A;--gx-hair:#444444;--gx-sh:0 1px 2px rgba(0,0,0,.3)}
+@media(prefers-color-scheme:dark){html[data-ui="new"]:not([data-theme=light]){--gx-page:#222222;--gx-card:#2E2E2E;--gx-inset:#3A3A3A;--gx-hair:#444444;--gx-sh:0 1px 2px rgba(0,0,0,.3)}}
+
+/* ---- the page */
+html[data-ui="new"],html[data-ui="new"] body,html[data-ui="new"] body::before,html[data-ui="new"] .main,html[data-ui="new"] .pages{background:var(--gx-page)}
+html[data-ui="new"] #rp-head,html[data-ui="new"] #rp-tabs{background:transparent}
+html[data-ui="new"] #rp-title{font:700 28px/34px var(--sans);letter-spacing:-.02em}
+html[data-ui="new"] .rp-screen{padding-top:12px}
+
+/* ---- cards */
+html[data-ui="new"] .rp-c{display:block;position:relative;margin:0 0 var(--gx-gap);padding:16px 18px;border:0;border-radius:var(--gx-r);background:var(--gx-card);box-shadow:var(--gx-sh);color:var(--rp-ink);box-sizing:border-box}
+html[data-ui="new"] .rp-c>:first-child,html[data-ui="new"] .rp-c>.rp-sec-h:first-child{margin-top:0}
+html[data-ui="new"] .rp-c>:last-child{margin-bottom:0}
+html[data-ui="new"] .rp-c>.rp-row:last-child,html[data-ui="new"] .rp-c>.rp-line:last-child,html[data-ui="new"] .rp-c>:last-child>.rp-row:last-child,html[data-ui="new"] .rp-c>.rp-none:last-child,html[data-ui="new"] .rp-c>.rp-nav:last-child{border-bottom:0}
+html[data-ui="new"] .rp-c>.rp-row:last-child,html[data-ui="new"] .rp-c>.rp-line:last-child{padding-bottom:2px}
+html[data-ui="new"] .rp-c .rp-sec-h{margin-top:0;padding-bottom:8px;border-bottom:0;align-items:center}
+html[data-ui="new"] .rp-c .rp-sec-h~.rp-sec-h{margin-top:18px}
+html[data-ui="new"] .rp-sec-h h2,html[data-ui="new"] .rp-h2{font:700 18px/24px var(--sans);letter-spacing:-.01em}
+html[data-ui="new"] .rp-c-hero{padding-top:18px;padding-bottom:18px}
+html[data-ui="new"] .rp-c .rp-hero{padding:0}
+html[data-ui="new"] .rp-c-foot{padding:4px 18px}
+html[data-ui="new"] .rp-c-foot.rp-foot-nav,html[data-ui="new"] .rp-c>.rp-foot-nav{margin-top:0;border-top:0}
+html[data-ui="new"] .rp-c .rp-nav{border-bottom-color:var(--gx-hair)}
+html[data-ui="new"] .rp-c .rp-nav:last-child{border-bottom:0}
+html[data-ui="new"] .rp-c .rp-grp{border-top:0;padding-top:0;min-height:44px}
+html[data-ui="new"] .rp-c .rp-grp~.rp-line:first-of-type{border-top:0}
+html[data-ui="new"] .rp-c .rp-none{border-bottom:0;padding:6px 0}
+html[data-ui="new"] .rp-c .rp-empty{padding:4px 0}
+html[data-ui="new"] .rp-c .rp-three{padding:0}
+html[data-ui="new"] .rp-c-auto>div[style*="border-top:1px solid var(--rp-ink)"]{border-top:0!important}
+html[data-ui="new"] .rp-row,html[data-ui="new"] .rp-line,html[data-ui="new"] .rp-e{border-bottom-color:var(--gx-hair)}
+
+/* ---- figures in bold sans */
+html[data-ui="new"] .rp-hero-fig,html[data-ui="new"] .rp-ink-fig,html[data-ui="new"] .rp-box-fig{font-family:var(--sans)!important;font-weight:700!important;letter-spacing:-.03em!important}
+html[data-ui="new"] .rp-hero-fig{font-size:40px;line-height:46px}
+html[data-ui="new"] .rp-three b,html[data-ui="new"] .rp-date b,html[data-ui="new"] .rp-row-v.serif,html[data-ui="new"] .rp-foot3 b,html[data-ui="new"] .rp-card-row b{font-family:var(--sans)!important;font-weight:700;letter-spacing:-.02em}
+html[data-ui="new"] .rp-three b{font-size:22px;line-height:28px}
+html[data-ui="new"] .rp-date b{font-size:18px;line-height:20px}
+html[data-ui="new"] .modal>h3,html[data-ui="new"] .modal .sh-head h3,html[data-ui="new"] .rp-sheet-h h3,html[data-ui="new"] .rp-prof-id b{font-family:var(--sans)!important;font-weight:700!important;letter-spacing:-.01em}
+/* the red pen marks become small labels */
+html[data-ui="new"] .rp-hero-pen{display:none!important}
+html[data-ui="new"] .rp-pen,html[data-ui="new"] .rp-ink-pen,html[data-ui="new"] .rp-rev-pen{position:static!important;display:inline-flex;align-items:center;width:auto!important;margin:8px 0 0;padding:4px 10px;border-radius:99px;background:var(--gx-inset);transform:none!important;font:600 12px/16px var(--sans)!important;color:var(--rp-ink-mid)!important}
+
+/* ---- the dark panels turn into white cards */
+html[data-ui="new"] .rp-ink{margin-top:0;padding:18px;border-radius:var(--gx-r);background:var(--gx-card);color:var(--rp-ink);box-shadow:none}
+html[data-ui="new"] .rp-c-auto>.rp-ink{padding:0}
+html[data-ui="new"] .rp-ink .rp-lbl,html[data-ui="new"] .rp-ink-three small,html[data-ui="new"] .rp-ink small{color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-ink-fig{color:var(--rp-ink);font-size:44px;line-height:50px}
+html[data-ui="new"] .rp-ink-three b,html[data-ui="new"] .rp-ink b{color:var(--rp-ink)}
+html[data-ui="new"] .rp-ink-line{color:var(--rp-ink-mid)}
+html[data-ui="new"] .rp-ink-open{color:var(--rp-accent-text)}
+html[data-ui="new"] .rp-ink button:focus-visible{outline-color:var(--rp-ink)}
+html[data-ui="new"] .rp-ink .rp-bar,html[data-ui="new"] .rp-bar.onink{background:var(--gx-hair)}
+html[data-ui="new"] .rp-ink .rp-bar i,html[data-ui="new"] .rp-bar.onink i{background:var(--rp-ink)}
+html[data-ui="new"] .rp-ink [style*="border-top"],html[data-ui="new"] .rp-ink-two,html[data-ui="new"] .rp-ink-three{border-color:var(--gx-hair)!important}
+
+/* ---- controls: round and soft */
+html[data-ui="new"] .rp-primary,html[data-ui="new"] .rp-secondary,html[data-ui="new"] .rp-quiet,html[data-ui="new"] .rp-inkbtn,html[data-ui="new"] .rp-chip,html[data-ui="new"] .rp-btn{border-radius:999px}
+html[data-ui="new"] .rp-secondary,html[data-ui="new"] .rp-quiet,html[data-ui="new"] .rp-chip,html[data-ui="new"] .rp-btn{border:1px solid var(--rp-line);background:var(--gx-card);color:var(--rp-ink)}
+html[data-ui="new"] .rp-secondary:hover,html[data-ui="new"] .rp-quiet:hover,html[data-ui="new"] .rp-chip:hover{background:var(--gx-inset)}
+html[data-ui="new"] .rp-chip[aria-pressed="true"],html[data-ui="new"] .rp-chip.on{background:var(--rp-ink);border-color:var(--rp-ink);color:var(--rp-paper)}
+html[data-ui="new"] .rp-sm{min-height:36px;padding:0 14px;font-size:13px}
+html[data-ui="new"] .rp-field{border-radius:var(--gx-r-sm)}
+html[data-ui="new"] .rp-stepper{border-radius:999px;background:var(--gx-card);box-shadow:var(--gx-sh)}
+html[data-ui="new"] .rp-c .rp-stepper{box-shadow:none;background:var(--gx-inset)}
+html[data-ui="new"] .rp-level{border-radius:var(--gx-r-sm)}
+html[data-ui="new"] .rp-bar,html[data-ui="new"] .rp-bar i{border-radius:99px}
+html[data-ui="new"] .rp-bar{height:8px}
+html[data-ui="new"] .rp-bar u{border-radius:2px}
+/* filter tabs inside a screen (Activity kinds, ranges) as pills on a soft track */
+html[data-ui="new"] .rp-ttabs{gap:6px;margin:0 -16px 12px;padding:2px 16px;border-bottom:0}
+html[data-ui="new"] .rp-ttabs button{height:38px;margin:0;padding:0 14px;border-radius:999px;background:var(--gx-card);color:var(--rp-ink-mid);font-size:14px;box-shadow:inset 0 0 0 1px var(--gx-hair)}
+html[data-ui="new"] .rp-ttabs button:first-child{margin-left:0}
+html[data-ui="new"] .rp-ttabs button span{height:38px;border-bottom:0!important}
+html[data-ui="new"] .rp-ttabs button[aria-pressed="true"]{background:var(--rp-ink);color:var(--rp-paper);box-shadow:none}
+html[data-ui="new"] .rp-rng,html[data-ui="new"] .rp-seg,html[data-ui="new"] .rp-seg2{border-radius:999px;background:var(--gx-inset);padding:4px;gap:2px;border:0}
+html[data-ui="new"] .rp-rng button,html[data-ui="new"] .rp-seg button,html[data-ui="new"] .rp-seg2 button{border-radius:999px;border:0;background:transparent}
+html[data-ui="new"] .rp-rng button[aria-pressed="true"],html[data-ui="new"] .rp-seg button[aria-pressed="true"],html[data-ui="new"] .rp-seg2 button[aria-pressed="true"],html[data-ui="new"] .rp-seg button.on,html[data-ui="new"] .rp-seg2 button.on{background:var(--gx-card);color:var(--rp-ink);box-shadow:0 1px 3px rgba(34,34,34,.14)}
+
+/* ---- icon tiles */
+html[data-ui="new"] .rp-tile{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--gx-inset);color:var(--rp-ink);font:700 17px/1 var(--sans)}
+html[data-ui="new"] .rp-tile .rp-ico{width:21px;height:21px;stroke-width:1.8}
+html[data-ui="new"] .rp-tile.in{background:var(--rp-ink);color:var(--rp-paper)}
+html[data-ui="new"] .rp-tile.nt{box-shadow:inset 0 0 0 1.5px var(--rp-accent)}
+html[data-ui="new"] .rp-tile.warn{width:36px;height:36px;border-radius:12px;background:var(--rp-accent);color:#FFFFFF;font-size:16px}
+html[data-ui="new"] .rp-av.rp-tile{font:inherit}
+
+/* ---- Activity: the list sits in one card, each day a soft label inside it */
+html[data-ui="new"] .rp-act-ctl{margin-bottom:12px}
+html[data-ui="new"] .rp-act-ctl .rp-field{background:var(--gx-card);border:0;box-shadow:var(--gx-sh)}
+html[data-ui="new"] .rp-act-ctl .rp-chip{border:0;box-shadow:var(--gx-sh)}
+html[data-ui="new"] #rp-act-list{padding:4px 16px 8px;border-radius:var(--gx-r);background:var(--gx-card);box-shadow:var(--gx-sh)}
+html[data-ui="new"] #rp-act-list:empty{display:none}
+html[data-ui="new"] #rp-act-list .rp-gh{margin:0 -16px;padding:14px 16px 6px;border-bottom:0;color:var(--rp-ink-soft)}
+html[data-ui="new"] #rp-act-list .rp-gh+.rp-e{border-top:0}
+html[data-ui="new"] #rp-act-list .rp-gh:not(:first-child){border-top:8px solid var(--gx-page);margin-top:8px}
+html[data-ui="new"] .rp-e{background:transparent;min-height:62px;gap:12px}
+html[data-ui="new"] .rp-e-t{font-weight:600}
+html[data-ui="new"] .rp-e-a{font-weight:700;letter-spacing:-.01em}
+html[data-ui="new"] .rp-act-sum{padding:0 2px 8px}
+html[data-ui="new"] .rp-act-side>*{border-radius:var(--gx-r)}
+html[data-ui="new"] .rp-act-side .rp-side-box{padding:16px 18px;border:0;background:var(--gx-card);box-shadow:var(--gx-sh)}
+html[data-ui="new"] #page-logbook>.card,html[data-ui="new"] #page-logbook>.ccf{border-radius:var(--gx-r)}
+@media(min-width:768px){
+  html[data-ui="new"] #rp-act-head{margin-bottom:8px;padding:0 16px;border-radius:var(--gx-r-sm);background:var(--gx-card)}
+  html[data-ui="new"] .rp-e:hover{background:var(--gx-inset)}
+}
+
+/* ---- Today */
+html[data-ui="new"] .rp-c-top{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:6px}
+html[data-ui="new"] .rp-c-top .rp-lbl{margin-right:auto}
+html[data-ui="new"] .rp-lbl.red,html[data-ui="new"] .rp-c .red{color:var(--rp-accent-text)}
+html[data-ui="new"] .rp-c .rp-eye{width:36px;height:36px;color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-pill{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 8px 0 14px;border-radius:999px;background:var(--gx-inset);color:var(--rp-ink);font:600 13px/16px var(--sans);white-space:nowrap}
+html[data-ui="new"] .rp-pill .rp-ico{width:16px;height:16px}
+html[data-ui="new"] .rp-cf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 14px}
+html[data-ui="new"] .rp-cf-two .r{text-align:right}
+html[data-ui="new"] .rp-cf-fig{display:block;margin-top:4px;font:700 34px/40px var(--sans);letter-spacing:-.03em;color:var(--rp-ink);white-space:nowrap}
+html[data-ui="new"] .rp-inset{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 16px!important;border-radius:var(--gx-r-md)!important;background:var(--gx-inset)!important;font:500 15px/20px var(--sans);color:var(--rp-ink-mid)}
+html[data-ui="new"] .rp-inset b{font:700 20px/24px var(--sans);letter-spacing:-.02em;color:var(--rp-ink)}
+html[data-ui="new"] .rp-inset b.red{color:var(--rp-accent-text)}
+html[data-ui="new"] .rp-c-foot,html[data-ui="new"] p.rp-c-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font:400 13px/18px var(--sans);color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-chip-s{margin-left:auto;padding:3px 10px;border-radius:99px;background:var(--rp-ink);color:var(--rp-paper);font:600 12px/16px var(--sans);cursor:pointer}
+html[data-ui="new"] .rp-safe-fig{display:inline-block;margin-top:2px;font:700 44px/50px var(--sans);letter-spacing:-.035em;color:var(--rp-ink);white-space:nowrap;cursor:pointer}
+html[data-ui="new"] .rp-safe-fig.red{color:var(--rp-accent-text)}
+html[data-ui="new"] .rp-safe-day{margin:2px 0 0;font:400 15px/22px var(--sans);color:var(--rp-ink-mid)}
+html[data-ui="new"] .rp-safe-day b{color:var(--rp-ink)}
+html[data-ui="new"] .rp-safe .rp-split{height:10px;margin:14px 0 6px;border-radius:99px;gap:3px}
+html[data-ui="new"] .rp-safe .rp-split i{border-radius:99px}
+html[data-ui="new"] .rp-safe .rp-split i.free,html[data-ui="new"] .rp-dot2.free{background:var(--rp-ink)}
+html[data-ui="new"] .rp-safe .rp-split i.c1,html[data-ui="new"] .rp-dot2.c1{background:#666666}
+html[data-ui="new"] .rp-safe .rp-split i.c2,html[data-ui="new"] .rp-dot2.c2{background:#CCCCCC}
+html[data-ui="new"] .rp-safe .rp-split i.c3,html[data-ui="new"] .rp-dot2.c3{background:#EEEEEE;box-shadow:inset 0 0 0 1px #CCCCCC}
+html[data-ui="new"] .rp-dot2{display:inline-block;flex:none;width:9px;height:9px;border-radius:99px}
+html[data-ui="new"] .rp-dot2.bank{background:transparent;box-shadow:inset 0 0 0 2px var(--rp-ink)}
+html[data-ui="new"] .rp-eq{margin-top:12px;padding:6px 14px;border-radius:var(--gx-r-md);background:var(--gx-inset)}
+html[data-ui="new"] .rp-eq-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:40px;padding:0!important;border-bottom:1px solid var(--gx-hair)!important;font:400 14px/18px var(--sans);color:var(--rp-ink-mid);text-align:left}
+html[data-ui="new"] .rp-eq-row b{font:600 15px/20px var(--sans);color:var(--rp-ink);white-space:nowrap}
+html[data-ui="new"] button.rp-eq-row b{margin-left:auto}
+html[data-ui="new"] button.rp-eq-row .rp-ico{width:16px;height:16px;color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-eq-l{display:flex;align-items:center;gap:9px;min-width:0}
+html[data-ui="new"] .rp-eq-sub{padding:10px 0 2px;font:600 11px/14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-eq-row.less{padding-left:6px!important}
+html[data-ui="new"] .rp-eq-row.total{border-bottom:0!important;color:var(--rp-ink);font-weight:700}
+html[data-ui="new"] .rp-eq-row.total b{font-weight:700;font-size:17px}
+html[data-ui="new"] .rp-tx{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 0;border-bottom:1px solid var(--gx-hair);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-ui="new"] .rp-tx:last-child{border-bottom:0}
+html[data-ui="new"] .rp-tx:focus-visible{outline:2px solid var(--rp-ink);outline-offset:2px;border-radius:8px}
+html[data-ui="new"] .rp-tx .rp-row-b{flex:1;min-width:0}
+html[data-ui="new"] .rp-row-b b{font-weight:600}
+html[data-ui="new"] .rp-tx-r{flex:none;text-align:right}
+html[data-ui="new"] .rp-tx-r b{display:block;font:700 16px/20px var(--sans);letter-spacing:-.01em;color:var(--rp-ink);white-space:nowrap}
+html[data-ui="new"] .rp-tx-r small{display:block;font:400 12px/16px var(--sans);color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-gauge{position:relative;width:100%;max-width:230px;margin:4px auto 0}
+html[data-ui="new"] .rp-gauge svg{display:block;width:100%;height:auto;overflow:visible}
+html[data-ui="new"] .rp-gauge path{fill:none;stroke-width:11;stroke-linecap:round}
+html[data-ui="new"] .rp-gauge .tr{stroke:var(--gx-inset)}
+html[data-ui="new"] .rp-gauge .v{stroke:var(--rp-ink);transition:stroke-dasharray .6s var(--rp-ease)}
+html[data-ui="new"] .rp-gauge.over .v{stroke:var(--rp-accent)}
+html[data-ui="new"] .rp-gauge-c{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+html[data-ui="new"] .rp-gauge-c b{display:block;font:700 30px/36px var(--sans);letter-spacing:-.03em;color:var(--rp-ink)}
+html[data-ui="new"] .rp-gauge-ends{display:flex;justify-content:space-between;max-width:300px;margin:6px auto 0}
+html[data-ui="new"] .rp-gauge-ends .r{text-align:right}
+html[data-ui="new"] .rp-gauge-ends small{display:block;font:400 12px/16px var(--sans);color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-gauge-ends b{font:700 15px/20px var(--sans);color:var(--rp-ink)}
+html[data-ui="new"] .rp-gauge-note{margin:12px 0 4px;text-align:center;font:400 13px/18px var(--sans);color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-gauge-note.red{font-weight:600}
+html[data-ui="new"] .rp-bud .rp-plan-grid{margin-top:10px;padding-top:4px;border-top:1px solid var(--gx-hair)}
+html[data-ui="new"] .rp-bud .rp-line:last-child{border-bottom:0}
+html[data-ui="new"] .rp-nwc{padding:0}
+html[data-ui="new"] .rp-nw-btn{display:flex!important;align-items:center;justify-content:space-between!important;width:100%;padding:16px 18px!important;border-radius:var(--gx-r)!important;text-align:left}
+html[data-ui="new"] .rp-nw-btn b{display:block;margin-top:4px;font:700 28px/34px var(--sans);letter-spacing:-.03em;color:var(--rp-ink)}
+html[data-ui="new"] .rp-needs .rp-row{align-items:center}
+html[data-ui="new"] .rp-needs .rp-row-b small{white-space:normal}
+html[data-ui="new"] .rp-up small.red{color:var(--rp-accent-text);font-weight:600}
+@media(max-width:767px){
+  html[data-ui="new"] #rp-now{display:flex;flex-direction:column}
+  html[data-ui="new"] #rp-now>.rp-col{display:contents}
+}
+@media(min-width:768px){
+  html[data-ui="new"] #rp-now{column-gap:var(--gx-gap)!important}
+  html[data-ui="new"] .rp-cf-fig{font-size:40px;line-height:46px}
+  html[data-ui="new"] .rp-safe-fig{font-size:52px;line-height:58px}
+  html[data-ui="new"] .rp-c{padding:20px 22px}
+  html[data-ui="new"] .rp-bud .rp-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){html[data-ui="new"] .rp-cf-fig{font-size:28px;line-height:34px}html[data-ui="new"] .rp-safe-fig{font-size:38px;line-height:44px}}
+
+/* ---- the older v26 blocks that still open inside a room */
+html[data-ui="new"] .pages .card,html[data-ui="new"] .pages .stat-card,html[data-ui="new"] .pages .ccf,html[data-ui="new"] .pages .tile{border:0!important;border-radius:var(--gx-r)!important;background:var(--gx-card)!important;box-shadow:var(--gx-sh)!important}
+html[data-ui="new"] .pages .ccf .card,html[data-ui="new"] .pages .card .card{box-shadow:none!important;background:var(--gx-inset)!important;border-radius:var(--gx-r-md)!important}
+html[data-ui="new"] .pages .ccf{margin-bottom:var(--gx-gap)}
+html[data-ui="new"] .pages .btn{border-radius:999px}
+html[data-ui="new"] .pages .card-title,html[data-ui="new"] .pages .ccf-t b{font-family:var(--sans);font-weight:700}
+
+/* ---- sheets: round top corners */
+html[data-ui="new"] .modal-overlay .modal,html[data-ui="new"] .rp-sheet .modal{border-radius:24px 24px 0 0}
+@media(min-width:768px){html[data-ui="new"] .modal-overlay .modal,html[data-ui="new"] .rp-sheet .modal{border-radius:24px}}
+html[data-ui="new"] .modal input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-ui="new"] .modal select,html[data-ui="new"] .modal textarea{border-radius:var(--gx-r-sm)}
+
+/* ---- v28 second pass: one typeface inside the rooms, padding for the older blocks */
+html[data-ui="new"] .pages,html[data-ui="new"] .modal-overlay,html[data-ui="new"] #rp-head{--display:var(--sans)}
+html[data-ui="new"] .pages .ccf.rp-part{padding:0 18px!important;border-bottom:0!important}
+html[data-ui="new"] .pages .ccf.rp-part>.ccf-head{min-height:60px}
+html[data-ui="new"] .pages .ccf.rp-part+.ccf.rp-part{margin-top:0}
+html[data-ui="new"] .rp-grp span:not(.note):not(.rp-fig){font-weight:700!important}
+html[data-ui="new"] .rp-needs .rp-row-b b{white-space:normal}
+html[data-ui="new"] .pages .fl-person,html[data-ui="new"] .pages .rp-box{border-radius:var(--gx-r)!important}
+html[data-ui="new"] .rp-hero-fig,html[data-ui="new"] .rp-ink-fig,html[data-ui="new"] .rp-three b,html[data-ui="new"] .rp-row-v,html[data-ui="new"] .rp-line-top .rp-fig{font-variant-numeric:tabular-nums}
+html[data-ui="new"] .pages .card{padding:16px 18px!important}
+html[data-ui="new"] .rp-grp b{font:700 18px/24px var(--sans);letter-spacing:-.01em}
+html[data-ui="new"] .rp-c.rp-nwc{padding:0!important}
+@media(min-width:768px){html[data-ui="new"] .rp-e>.rp-av.rp-tile{display:none}}
+html[data-ui="new"] .modal .chip,html[data-ui="new"] .modal .pill-btn,html[data-ui="new"] .modal [class*="chip"]:not(.rp-chips):not([class*="chips"]){border-radius:999px!important}
+html[data-ui="new"] #sh-kp button{border-radius:12px!important}
+html[data-ui="new"] .modal .rp-field,html[data-ui="new"] #m-add .sh-note,html[data-ui="new"] #ar-note{border-radius:var(--gx-r-sm)!important}
+@media(min-width:768px){html[data-ui="new"] .rp-e{min-height:48px}html[data-ui="new"] #rp-act-head{border:0!important;box-shadow:var(--gx-sh)}}
+
+/* ============ v28.1 · EASIER ============
+   Small fixes on top of soft cards, so every screen reads and answers a tap the same way.
+   Look only. The top bar, the phone bar and the room tabs are not touched. */
+/* sheets: the round top corners v28 meant to have (an older v27 rule was winning) */
+html[data-ui="new"] .modal-overlay:not(.cmd-overlay) .modal,html[data-ui="new"] #m-add .modal{border-radius:24px 24px 0 0}
+@media(min-width:768px){html[data-ui="new"] .modal-overlay:not(.cmd-overlay) .modal,html[data-ui="new"] #m-add .modal{border-radius:24px}}
+/* chip rows are not chips. A round row clipped the first and last chip into odd shapes */
+html[data-ui="new"] .modal-overlay .modal .chip-row:not(.rp-chips):not(.chip){border-radius:0!important}
+/* the red underline under the amount goes, as it did everywhere else in v28 */
+html[data-ui="new"] #m-add .rp-amt-pen{display:none}
+/* switches inside every sheet look like the one in Quick add: a grey track, the choice in white */
+html[data-ui="new"] .modal .segment{gap:2px!important;padding:4px!important;border:0!important;border-radius:999px!important;background:var(--gx-inset)!important;overflow:visible!important}
+html[data-ui="new"] .modal .segment button{min-height:40px;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--rp-ink-mid)!important;font-weight:600!important}
+html[data-ui="new"] .modal .segment button.active{background:var(--gx-card)!important;color:var(--rp-ink)!important;box-shadow:0 1px 3px rgba(34,34,34,.16)!important}
+/* in dark the chosen option in a switch gets a light ring, since dark grey on dark grey was hard to see */
+html[data-ui="new"][data-theme=dark] :is(.modal .segment button.active,.rp-seg button[aria-pressed="true"],.rp-seg button.on,.rp-seg2 button[aria-pressed="true"],.rp-seg2 button.on,.rp-rng button[aria-pressed="true"]){box-shadow:inset 0 0 0 1.5px var(--rp-ink)!important}
+@media(prefers-color-scheme:dark){html[data-ui="new"]:not([data-theme=light]) :is(.modal .segment button.active,.rp-seg button[aria-pressed="true"],.rp-seg button.on,.rp-seg2 button[aria-pressed="true"],.rp-seg2 button.on,.rp-rng button[aria-pressed="true"]){box-shadow:inset 0 0 0 1.5px var(--rp-ink)!important}}
+/* Cash flow: three small figures with their names on top, instead of one run on line */
+html[data-ui="new"] .rp-cf-foot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin:14px 2px 0}
+html[data-ui="new"] .rp-cf-foot>div small{display:block;font:500 12px/16px var(--sans);color:var(--rp-ink-soft)}
+html[data-ui="new"] .rp-cf-foot>div b{display:block;font:700 15px/20px var(--sans);letter-spacing:-.01em;color:var(--rp-ink);white-space:nowrap}
+html[data-ui="new"] .rp-cf-foot .rp-chip-s{align-self:center}
+/* figures in the older blocks are bold sans like the rest */
+html[data-ui="new"] .pages .tile-v{font-family:var(--sans)!important;font-weight:700!important;letter-spacing:-.03em}
+/* long category names end in dots instead of being cut */
+html[data-ui="new"] .pages .spt-n{display:block}
+html[data-ui="new"] .pages .spt-n>*{display:inline-block;vertical-align:middle;margin-right:8px}
+/* action rows: each button on one line, the row wraps instead */
+html[data-ui="new"] .rp-acts>*{flex:0 0 auto;white-space:nowrap}
+/* Activity: the links under the list ("in figures" and the rest) sit in a card like everything else */
+html[data-ui="new"] #rp-act-foot:not(:empty){margin-top:var(--gx-gap);padding:2px 18px;border-radius:var(--gx-r);background:var(--gx-card);box-shadow:var(--gx-sh)}
+html[data-ui="new"] #rp-act-foot .rp-nav:last-child{border-bottom:0}
+/* Activity: no line under the last entry of a day */
+html[data-ui="new"] #rp-act-list .rp-e:has(+.rp-gh),html[data-ui="new"] #rp-act-list .rp-e:last-child{border-bottom:0}
+/* every row and button answers a tap, so a press never feels lost */
+html[data-ui="new"] .pages :is(.rp-tx,.rp-e,button.rp-eq-row,.row.is-tap),html[data-ui="new"] .pages .rp-c>.rp-row[onclick]{transition:background-color .12s,box-shadow .12s}
+html[data-ui="new"] .pages :is(.rp-tx,button.rp-eq-row,.row.is-tap):active,html[data-ui="new"] .pages .rp-c>.rp-row[onclick]:active{background:var(--gx-inset);box-shadow:0 0 0 6px var(--gx-inset);border-radius:8px}
+html[data-ui="new"] .pages .rp-e:active{background:var(--gx-inset)}
+html[data-ui="new"] .pages :is(.rp-inset,.rp-nw-btn):active{filter:brightness(.97)}
+html[data-ui="new"] :is(.pages,.modal) :is(.rp-primary,.rp-secondary,.rp-quiet,.rp-inkbtn,.rp-chip,.rp-pill,.rp-chip-s,.btn,.chip,.rp-ttabs button):active,html[data-ui="new"] #sh-kp button:active{transform:scale(.96)}
+html[data-ui="new"] :is(.pages,.modal) :is(.rp-primary,.rp-secondary,.rp-quiet,.rp-inkbtn,.rp-chip,.rp-pill,.rp-chip-s,.btn,.chip,.rp-ttabs button),html[data-ui="new"] #sh-kp button{transition:transform .1s var(--rp-ease,ease),background-color .12s}
+@media(prefers-reduced-motion:reduce){html[data-ui="new"] :is(.pages,.modal) :active,html[data-ui="new"] #sh-kp button:active{transform:none!important}}
 </style>
 </head>
 <body>
@@ -6560,6 +6832,28 @@ html[data-ui="new"] .rp-st-note.on{opacity:1;transform:rotate(-4deg)}
 <!-- v27 REDESIGN SHEETS END -->
 <div class="toast-wrap" id="toast-wrap" role="status" aria-live="polite"></div>
 <script>
+// v28 entry icons, defined first because Today paints before the rest of the script has run
+var RP_TILE={
+  food:'<path d="M7 3v7.5M5 3v4.5a2 2 0 004 0V3M7 10.5V21"/><path d="M17 21V3c-2 0-3.2 2.4-3.2 5.6 0 2.6 1.2 3.9 3.2 3.9"/>',
+  car:'<path d="M4 15.5l1.6-5a2 2 0 011.9-1.4h9a2 2 0 011.9 1.4l1.6 5V19H4z"/><path d="M4 15.5h16M6.5 19v1.5M17.5 19v1.5"/>',
+  bag:'<path d="M5 8h14l-1 12.5H6z"/><path d="M9 10.5V6.8a3 3 0 016 0v3.7"/>',
+  bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  dots:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+  play:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',
+  book:'<path d="M4 5.5A1.5 1.5 0 015.5 4H11v15H5.5A1.5 1.5 0 004 20.5zM20 5.5A1.5 1.5 0 0018.5 4H13v15h5.5a1.5 1.5 0 011.5 1.5z"/>',
+  gift:'<rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13v7h13v-7M12 9v11M12 9C10.5 5.5 7 5.5 7 7.8 7 9 9 9 12 9zm0 0c1.5-3.5 5-3.5 5-1.2C17 9 15 9 12 9z"/>',
+  plane:'<path d="M3 13l7.5-1.5L14 4.5c.7-1.2 2.3-1.2 2.5 0L15.5 12l5.5 1v2l-5.5-.5L14.5 19l2 1.5V22l-4-1-4 1v-1.5l2-1.5-1-4.5L3 15z"/>',
+  invest:'<path d="M3 17.5l5.5-5.5 3.5 3.5 8-8"/><path d="M15 7.5h5v5"/>',
+  income:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 15v3.5A1.5 1.5 0 006 20h12a1.5 1.5 0 001.5-1.5V15"/>',
+  out:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15v3.5A1.5 1.5 0 006 20h12a1.5 1.5 0 001.5-1.5V15"/>',
+  bill:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  card:'<rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M3 10h18M7 15h4"/>',
+  coin:'<circle cx="12" cy="12" r="8.2"/><path d="M14.6 9.2H10.4a1.6 1.6 0 000 3.2h3.2a1.6 1.6 0 010 3.2H9.4M12 7.4v1.8M12 15.6v1.8"/>'
+};
+// Words in a category name that pick its icon. A category with none of them gets the coin.
+var RP_TILE_WORDS=[['card','credit card|card bill|emi|loan'],['food','food|dining|grocer|restaurant|swiggy|zomato|eat|meal|cafe|coffee|snack'],['car','transport|travel local|fuel|petrol|uber|ola|cab|auto|metro|commute|bike|\\bcar\\b'],['bag','shop|cloth|amazon|flipkart|myntra|fashion'],['bolt','utilit|electric|internet|wifi|broadband|phone|mobile|recharge|gas|water'],['heart','health|nutrition|medic|doctor|pharma|gym|fitness|wellness|supplement'],['home','rent|home|house|flat|maintenance|furnish'],['play','entertain|movie|ott|netflix|subscript|music|game|fun|party'],['book','educat|book|course|learn|class|school'],['gift','gift|donat|charity'],['plane','trip|holiday|vacation|flight|hotel|tour'],['dots','misc|other|general']];
 // ============ CONSTANTS ============
 // CATS and category budgets are derived LIVE from the variable budget (single source of truth).
 // Whenever the variable budget is edited, the logbook chips and the spending-vs-budget tracker update automatically.
@@ -16589,7 +16883,7 @@ function rpActRow(e){
   if(e.auto)extra.push('logged by itself');
   const av=e.nt?'?':(inc?'In':(String(e.who||title||'').trim().charAt(0).toUpperCase()||'?'));
   const meta=[cat,pay].filter(Boolean).join(', ');
-  return `<div class="rp-e${RP_SEL.has(e.id)?' sel':''}" role="button" tabindex="0" data-id="${esc(String(e.id))}"><span class="rp-e-ck"><input type="checkbox" data-sel aria-label="Tick ${esc(title)}, ${fmt(e.amount)}"${RP_SEL.has(e.id)?' checked':''}></span><span class="rp-av" aria-hidden="true">${esc(av)}</span><span class="rp-e-b"><span class="rp-e-t">${esc(title)}</span><span class="rp-e-d">${e.nt?'<span class="rp-hl rp-e-meta">Needs a tag</span> ':''}<span class="rp-e-meta">${esc(meta)}${meta&&extra.length?', ':''}</span>${esc(extra.join(', '))}</span></span><span class="rp-e-date">${esc(dShort(dOf(e.date)))}</span><span class="rp-e-cat">${e.nt?'<span class="rp-hl">Needs a tag</span>':esc(cat)}</span><span class="rp-e-pay">${esc(pay)}</span><span class="rp-e-a rp-fig">${inc?'+':''}${fmt(e.amount)}${sp?`<small>yours ${fmt(myAmt(e))}</small>`:''}</span><span class="rp-e-x"><button type="button" data-act="edit" aria-label="Edit entry" title="Edit">${RP_SVG.edit}</button><button type="button" data-act="del" aria-label="Remove entry" title="Remove, with undo">${RP_SVG.x}</button></span></div>`;
+  return `<div class="rp-e${RP_SEL.has(e.id)?' sel':''}" role="button" tabindex="0" data-id="${esc(String(e.id))}"><span class="rp-e-ck"><input type="checkbox" data-sel aria-label="Tick ${esc(title)}, ${fmt(e.amount)}"${RP_SEL.has(e.id)?' checked':''}></span>${rpCatTile(e,'rp-av')}<span class="rp-e-b"><span class="rp-e-t">${esc(title)}</span><span class="rp-e-d">${e.nt?'<span class="rp-hl rp-e-meta">Needs a tag</span> ':''}<span class="rp-e-meta">${esc(meta)}${meta&&extra.length?', ':''}</span>${esc(extra.join(', '))}</span></span><span class="rp-e-date">${esc(dShort(dOf(e.date)))}</span><span class="rp-e-cat">${e.nt?'<span class="rp-hl">Needs a tag</span>':esc(cat)}</span><span class="rp-e-pay">${esc(pay)}</span><span class="rp-e-a rp-fig">${inc?'+':''}${fmt(e.amount)}${sp?`<small>yours ${fmt(myAmt(e))}</small>`:''}</span><span class="rp-e-x"><button type="button" data-act="edit" aria-label="Edit entry" title="Edit">${RP_SVG.edit}</button><button type="button" data-act="del" aria-label="Remove entry" title="Remove, with undo">${RP_SVG.x}</button></span></div>`;
 }
 function rpNtList(){return LB.filter(e=>e&&e.nt).sort((a,b)=>String(b.date).localeCompare(String(a.date))||((+b.id||0)-(+a.id||0)))}
 function rpActFrame(host){
@@ -17079,32 +17373,58 @@ function rpNeeds(){
   return out;
 }
 function rpNow(){
+  // v28 home: one card per question, in the order the reference app taught. Every figure and action from v27 is still here.
   const host=document.getElementById('rp-now');if(!host)return;
   const s=safeToSpend(),neg=s.safe<0,bank=Math.max(0,s.bank),free=Math.max(0,s.safe);
   const seg=v=>bank>0?Math.max(0,Math.min(100,v/bank*100)):0;
-  const spoken=r2(s.cardOwe+s.rec+s.rent+s.invest),p=bank>0?Math.round(Math.max(0,Math.min(1,s.safe/bank))*100):0;
-  const out=[(s.cardOwe||s.rec)?'bills':'',s.invest?'SIP':''].filter(Boolean);
+  const p=bank>0?Math.round(Math.max(0,Math.min(1,s.safe/bank))*100):0;
   const needs=rpNeeds(),alerts=needs.filter(x=>x.alert).length,up=rpUpNext(rpV('upNextDays',14)),upTot=r2(up.reduce((t,x)=>t+x.amt,0)),lastUp=up.length?up[up.length-1].date:'';
-  const ink=`<section class="rp-ink${((neg?'Short by ':'')+fmt(Math.abs(s.safe))).length>=9?' long':''}" aria-label="Safe to spend">
-<div class="rp-ink-top"><span class="rp-lbl">Safe to spend until ${esc(shortDate(s.end))}</span><button type="button" class="rp-eye" data-priv onclick="togglePriv()" aria-label="Hide amounts" aria-pressed="${privOn()?'true':'false'}">${RP_EYE}</button></div>
-<div class="rp-ink-fig rp-fig"${rpWhyAttr('safe')}>${neg?'Short by ':''}${fmt(Math.abs(s.safe))}</div>${RP_PEN}
-${out.length&&!neg?`<div class="rp-ink-pen" aria-hidden="true">${out.join(' and ')} already out</div>`:''}
-<div class="rp-ink-day">${neg?'What is already committed this month is more than the bank holds':`About <b class="rp-fig">${fmt(Math.max(0,s.perDay))} a day</b> for ${s.daysLeft} ${s.daysLeft===1?'day':'days'}`}</div>
-<div class="rp-split" role="img" aria-label="${p} percent of your bank balance is free to spend"><i class="free" style="width:${seg(free).toFixed(1)}%"></i>${s.cardOwe?`<i style="width:${seg(s.cardOwe).toFixed(1)}%"></i>`:''}${s.rec?`<i style="width:${seg(s.rec).toFixed(1)}%"></i>`:''}${s.invest?`<i style="flex:1"></i>`:''}</div>
-<button type="button" class="rp-ink-line" onclick="openBankSheet()" title="Check or confirm the bank figure"><span class="rp-fig">${fmt(spoken)}</span> of your <span class="rp-fig">${fmt(s.bank)}</span> in the bank is spoken for</button>
-<div class="rp-ink-three"><div><small>Card bills</small><b class="rp-fig">${fmt(s.cardOwe)}</b></div><div><small>To charge</small><b class="rp-fig">${fmt(s.rec)}</b></div><div><small>To invest</small><b class="rp-fig">${fmt(s.invest)}</b></div></div>
-</section>`;
-  const needRows=needs.slice(0,3).map(x=>`<div class="rp-row"><span class="rp-row-b"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.act?`<button type="button" class="rp-secondary rp-sm" onclick="${x.js}">${esc(x.act)}</button>`:''}</div>`).join('');
-  const needSec=`<section><div class="rp-sec-h plain"><span><h2>Needs you</h2>${needs.length?`<span class="rp-badge">${needs.length}</span>`:''}</span>${alerts?`<button type="button" class="rp-link" onclick="openAlerts()">${needs.length>3?'See all '+needs.length:'See all'}</button>`:''}</div>${needRows||'<p class="rp-none">Nothing needs you. No bills due this week and nothing over budget.</p>'}</section>`;
-  const upRows=up.slice(0,4).map(x=>`<div class="rp-row"><span class="rp-date" aria-hidden="true"><b>${dOf(x.date).getDate()}</b><small>${MON3[dOf(x.date).getMonth()]}</small></span><span class="rp-row-b"><b>${esc(x.name)}</b><small>${rpWhen(daysBetween(td(),x.date))}</small></span><span class="rp-row-v rp-fig">${fmt(x.amt)}</span></div>`).join('');
-  const upSec=`<section><div class="rp-sec-h plain"><span><h2>Up next</h2></span>${up.length?`<button type="button" class="rp-link" onclick="rpGo('plan','bills')"><span class="rp-fig">${fmt(upTot)}</span>&nbsp;by ${esc(niceDate(lastUp))}</button>`:`<button type="button" class="rp-link" onclick="rpGo('plan','bills')">All bills</button>`}</div>${upRows||'<p class="rp-none">No bills or charges in the next '+rpDaysWord(rpV('upNextDays',14))+'.</p>'}${up.length>4?`<button type="button" class="rp-more-row" onclick="rpGo('plan','bills')">${up.length-4} more on Bills${RP_SVG.right}</button>`:''}</section>`;
-  // Desktop carries the month at a glance beside the queue, as drawn in DeskToday
-  const m=cm(),ms=monthStats(m);
+  const m=cm(),ms=monthStats(m),mn=rpMon(m);
   let nw=0;try{nw=nwTotal(NWL())}catch(e){}
-  const desk=`<div class="rp-desk-only"><div class="rp-three" style="margin-top:20px;border-top:1px solid var(--rp-ink);padding-top:16px"><div><span class="rp-lbl">Came in</span><b class="rp-fig">${fmt(ms.inc)}</b><small>${BG.income>0?'of '+fmt(BG.income)+' planned':''}</small></div><div><span class="rp-lbl">Went out</span><b class="rp-fig">${fmt(ms.out)}</b><small>${fmt(ms.exp)} everyday, ${fmt(ms.fix)} fixed</small></div><div><span class="rp-lbl">Kept</span><b class="rp-fig">${ms.rate!=null?Math.round(ms.rate*100)+'%':fmt(Math.max(0,ms.saved))}</b><small>${ms.inc>0?fmt(Math.abs(ms.saved))+(ms.saved<0?' short':' after everything'):''}</small></div></div>
-<div class="rp-sec-h"><span><h2>Everyday against plan</h2></span><button type="button" class="rp-link" onclick="rpGo('plan','budget')">Open the plan</button></div><div class="rp-plan-grid">${rpBudgetLines('variable',bgActivity(m),m,true)||'<p class="rp-none">No everyday lines in the plan yet.</p>'}</div></div>`;
-  const nwSec=`<section class="rp-desk-only"><div class="rp-sec-h"><span><h2>Net worth</h2></span><button type="button" class="rp-link red" onclick="rpGo('wealth','networth')">Open</button></div><div class="rp-hero-fig rp-fig" style="font-size:36px;line-height:44px;margin-top:8px">${fmt(nw)}</div></section>`;
-  host.innerHTML=`<div>${ink}${LB.length?'':`<div class="rp-empty"><p>Nothing is logged yet. Add your first entry and this page starts to fill in.</p><button type="button" class="rp-secondary" onclick="openAdd()">Add an entry</button></div>`}${desk}</div><div>${needSec}${upSec}${nwSec}</div>`;
+  const eye=`<button type="button" class="rp-eye" data-priv onclick="togglePriv()" aria-label="Hide amounts" aria-pressed="${privOn()?'true':'false'}">${RP_EYE}</button>`;
+  // 1. Cash flow, the month in three numbers
+  const net=r2(ms.inc-ms.out),kept=ms.rate!=null?Math.round(ms.rate*100):null;
+  const cash=`<section class="rp-c rp-cf" style="order:1" aria-label="Cash flow">
+<div class="rp-c-top"><span class="rp-lbl">Cash flow</span>${eye}<button type="button" class="rp-pill" onclick="rpGo('activity')" title="See every entry this month">${esc(mn)}${RP_SVG.right}</button></div>
+<div class="rp-cf-two"><div><span class="rp-lbl red">Spending</span><b class="rp-cf-fig rp-fig"${rpWhyAttr('out')}>${fmt(ms.out)}</b></div><div class="r"><span class="rp-lbl">Income</span><b class="rp-cf-fig rp-fig"${rpWhyAttr('in')}>${fmt(ms.inc)}</b></div></div>
+<button type="button" class="rp-inset" onclick="rpGo('today','month')" title="Open this month"><span>Net balance</span><b class="rp-fig${net<0?' red':''}">${net<0?'minus ':''}${fmt(Math.abs(net))}</b></button>
+<div class="rp-cf-foot"><div><small>Everyday</small><b class="rp-fig">${fmt(ms.exp)}</b></div><div><small>Fixed</small><b class="rp-fig">${fmt(ms.fix)}</b></div>${BG.income>0?`<div><small>Income planned</small><b class="rp-fig">${fmt(BG.income)}</b></div>`:''}${kept!=null?`<span class="rp-chip-s"${rpWhyAttr('kept')}>Kept ${kept}%</span>`:''}</div>
+</section>`;
+  // 2. Safe to spend, with the sum written out so it never needs explaining
+  const eq=[['In the bank',s.bank,'bank'],['Card bills to pay',s.cardOwe,'c1'],['Bills still to charge',s.rec,'c2'],['Rent still to go',s.rent,'c2'],['SIPs and funds still to go',s.invest,'c3']];
+  const eqRows=eq.map((x,i)=>{
+    if(i&&!x[1])return '';
+    const row=`<span class="rp-eq-l"><i class="rp-dot2 ${x[2]}"></i>${esc(x[0])}</span><b class="rp-fig">${fmt(x[1])}</b>`;
+    return i?`<div class="rp-eq-row less">${row}</div>`:`<button type="button" class="rp-eq-row" onclick="openBankSheet()" title="Check or confirm the bank figure">${row}${RP_SVG.right}</button>${(s.cardOwe||s.rec||s.rent||s.invest)?'<div class="rp-eq-sub">Already spoken for</div>':''}`;
+  }).join('');
+  const safe=`<section class="rp-c rp-safe" style="order:2" aria-label="Safe to spend">
+<div class="rp-c-top"><span class="rp-lbl">Safe to spend until ${esc(shortDate(s.end))}</span></div>
+<div class="rp-safe-fig rp-fig${neg?' red':''}"${rpWhyAttr('safe')}>${neg?'Short by ':''}${fmt(Math.abs(s.safe))}</div>
+<p class="rp-safe-day">${neg?'What is already committed this month is more than the bank holds':`About <b class="rp-fig">${fmt(Math.max(0,s.perDay))}</b> a day for ${s.daysLeft} ${s.daysLeft===1?'day':'days'}`}</p>
+<div class="rp-split" role="img" aria-label="${p} percent of your bank balance is free to spend"><i class="free" style="width:${seg(free).toFixed(1)}%"></i>${s.cardOwe?`<i class="c1" style="width:${seg(s.cardOwe).toFixed(1)}%"></i>`:''}${(s.rec+s.rent)?`<i class="c2" style="width:${seg(s.rec+s.rent).toFixed(1)}%"></i>`:''}${s.invest?`<i class="c3" style="flex:1"></i>`:''}</div>
+<div class="rp-eq">${eqRows}<div class="rp-eq-row total"><span class="rp-eq-l"><i class="rp-dot2 free"></i>Left to spend</span><b class="rp-fig">${neg?'minus ':''}${fmt(Math.abs(s.safe))}</b></div></div>
+</section>`;
+  // 3. Needs you
+  const needRows=needs.slice(0,3).map(x=>`<div class="rp-row"><span class="rp-tile warn" aria-hidden="true">!</span><span class="rp-row-b"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.act?`<button type="button" class="rp-secondary rp-sm" onclick="${x.js}">${esc(x.act)}</button>`:''}</div>`).join('');
+  const needSec=`<section class="rp-c rp-needs" style="order:3"><div class="rp-sec-h plain"><span><h2>Needs you</h2>${needs.length?`<span class="rp-badge">${needs.length}</span>`:''}</span>${alerts?`<button type="button" class="rp-link" onclick="openAlerts()">${needs.length>3?'See all '+needs.length:'See all'}</button>`:''}</div>${needRows||'<p class="rp-none">Nothing needs you. No bills due this week and nothing over budget.</p>'}</section>`;
+  // 4. Recent transactions, newest first
+  const rec=LB.filter(e=>e&&typeof e.date==='string').slice().sort((a,b)=>b.date.localeCompare(a.date)||((+b.ts||+b.id||0)-(+a.ts||+a.id||0))).slice(0,rpV('homeRecent',5));
+  const recRows=rec.map(rpTxRow).join('');
+  const recSec=`<section class="rp-c rp-recent" style="order:4"><div class="rp-sec-h plain"><span><h2>Recent transactions</h2></span>${LB.length?`<button type="button" class="rp-link" onclick="rpGo('activity')">See all</button>`:''}</div>${recRows||`<div class="rp-empty"><p>Nothing is logged yet. Add your first entry and this page starts to fill in.</p><button type="button" class="rp-secondary" onclick="openAdd()">Add an entry</button></div>`}</section>`;
+  // 5. Budget, the everyday plan as one gauge, then each line
+  const act=bgActivity(m),vl=BG.variable||[];
+  const plan=r2(vl.reduce((t,l)=>t+(+l.amount||0),0)),spent=r2(vl.reduce((t,l)=>t+rpBgVal((act.variable||{})[l.name]),0));
+  const over=plan>0&&spent>plan,gp=plan>0?Math.min(100,spent/plan*100):(spent>0?100:0),pace=Math.round(new Date().getDate()/dimYM(m)*100);
+  const gauge=`<div class="rp-gauge${over?' over':''}"><svg viewBox="0 0 120 68" aria-hidden="true"><path class="tr" pathLength="100" d="M10 62a50 50 0 01100 0"/>${gp>0?`<path class="v" pathLength="100" stroke-dasharray="${Math.max(gp,1).toFixed(1)} 100" d="M10 62a50 50 0 01100 0"/>`:''}</svg><div class="rp-gauge-c"><span class="rp-lbl${over?' red':''}">${over?'Over by':'Left'}</span><b class="rp-fig">${fmt(Math.abs(r2(plan-spent)))}</b></div></div>
+<div class="rp-gauge-ends"><div><small>Spent</small><b class="rp-fig">${fmt(spent)}</b></div><div class="r"><small>Plan</small><b class="rp-fig">${fmt(plan)}</b></div></div>
+<p class="rp-gauge-note${over?' red':''}">${!plan?'No everyday lines in the plan yet.':over?'Limit crossed. Keep to what you need until the month turns.':`Day ${new Date().getDate()} of ${dimYM(m)}, ${pace}% of the month gone and ${Math.round(gp)}% of the plan used.`}</p>`;
+  const bgSec=`<section class="rp-c rp-bud" style="order:5"><div class="rp-sec-h plain"><span><h2>Budget</h2></span><button type="button" class="rp-link" onclick="rpGo('plan','budget')">Open the plan</button></div>${gauge}<div class="rp-plan-grid">${rpBudgetLines('variable',act,m,true)}</div></section>`;
+  // 6. Up next
+  const upRows=up.slice(0,4).map(x=>`<div class="rp-row"><span class="rp-date" aria-hidden="true"><b>${dOf(x.date).getDate()}</b><small>${MON3[dOf(x.date).getMonth()]}</small></span><span class="rp-row-b"><b>${esc(x.name)}</b><small class="${daysBetween(td(),x.date)<0?'red':''}">${rpWhen(daysBetween(td(),x.date))}</small></span><span class="rp-row-v rp-fig">${fmt(x.amt)}</span></div>`).join('');
+  const upSec=`<section class="rp-c rp-up" style="order:6"><div class="rp-sec-h plain"><span><h2>Up next</h2></span>${up.length?`<button type="button" class="rp-link" onclick="rpGo('plan','bills')"><span class="rp-fig">${fmt(upTot)}</span>&nbsp;by ${esc(niceDate(lastUp))}</button>`:`<button type="button" class="rp-link" onclick="rpGo('plan','bills')">All bills</button>`}</div>${upRows||'<p class="rp-none">No bills or charges in the next '+rpDaysWord(rpV('upNextDays',14))+'.</p>'}${up.length>4?`<button type="button" class="rp-more-row" onclick="rpGo('plan','bills')">${up.length-4} more on Bills${RP_SVG.right}</button>`:''}</section>`;
+  // 7. Net worth
+  const nwSec=`<section class="rp-c rp-nwc" style="order:7"><button type="button" class="rp-nw-btn" onclick="rpGo('wealth','networth')"><span><span class="rp-lbl">Net worth</span><b class="rp-fig">${fmt(nw)}</b></span><span class="rp-pill">Open${RP_SVG.right}</span></button></section>`;
+  host.innerHTML=`<div class="rp-col">${cash}${safe}${recSec}${bgSec}</div><div class="rp-col">${needSec}${upSec}${nwSec}</div>`;
   try{paintPriv()}catch(e){}
 }
 
@@ -18028,7 +18348,7 @@ try{rpInit5()}catch(e){console.error('Views, repeats and rules did not start:',e
 //   set.gx  {off,hide}     progress switched off, and trophies you hid
 // v26 reads none of it and carries it along untouched. Nothing is written until you change something.
 var RP_V_OFF=false; // true while the self tests run, so they check the app at its standard values
-const RP_RULES=[{"k":"sipDay","g":"Bills and dates","l":"Day of the month your SIPs go out","d":11,"u":"day","min":1,"max":28},{"k":"upNextDays","g":"Bills and dates","l":"Up next looks this far ahead","d":14,"u":"days","min":1,"max":60},{"k":"billsDays","g":"Bills and dates","l":"Bills looks this far ahead","d":30,"u":"days","min":7,"max":120},{"k":"cardSoonDays","g":"Bills and dates","l":"A card bill counts as coming up within","d":10,"u":"days","min":1,"max":60},{"k":"cardDueRed","g":"Bills and dates","l":"A due date turns red within","d":1,"u":"days","min":0,"max":30},{"k":"cardDueWarm","g":"Bills and dates","l":"A due date is marked as soon within","d":5,"u":"days","min":0,"max":30},{"k":"weekDays","g":"Bills and dates","l":"The short total on Recurring covers","d":7,"u":"days","min":1,"max":30},{"k":"monthDays","g":"Bills and dates","l":"The long total on Recurring covers","d":30,"u":"days","min":7,"max":120},{"k":"yearlyDays","g":"Bills and dates","l":"Heads up before a yearly renewal","d":21,"u":"days","min":1,"max":120},{"k":"yearlyWordDays","g":"Bills and dates","l":"A renewal reads in days up to","d":45,"u":"days","min":7,"max":120},{"k":"advTaxDays","g":"Bills and dates","l":"Advance tax turns red within","d":30,"u":"days","min":1,"max":120},{"k":"cardAlertDays","g":"What needs you","l":"A card bill needs you within","d":7,"u":"days","min":1,"max":30},{"k":"cardAlertRed","g":"What needs you","l":"and turns red within","d":2,"u":"days","min":0,"max":30},{"k":"bankNudgeDays","g":"What needs you","l":"Ask you to confirm the bank balance every","d":3,"u":"days","min":1,"max":60},{"k":"splitDays","g":"What needs you","l":"Remind you about a split after","d":14,"u":"days","min":1,"max":120},{"k":"chargeDays","g":"What needs you","l":"Tell you about a bank charge this many days before","d":1,"u":"days","min":0,"max":14},{"k":"wrapDays","g":"What needs you","l":"Offer the monthly wrap up until the","d":10,"u":"day","min":1,"max":28},{"k":"alertBackDays","g":"What needs you","l":"Forget a dismissed alert after","d":120,"u":"days","min":7,"max":730},{"k":"budgetWarnPct","g":"Budget","l":"Warn when a category or the month reaches","d":85,"u":"percent","min":1,"max":100},{"k":"budgetClosePct","g":"Budget","l":"Say cutting it close past","d":90,"u":"percent","min":1,"max":100},{"k":"entryAheadDays","g":"Entries","l":"An entry can be dated this far ahead","d":7,"u":"days","min":0,"max":366},{"k":"entryFirstYear","g":"Entries","l":"No entry can be dated before","d":2015,"u":"year","min":1990,"max":2100},{"k":"entryMax","g":"Entries","l":"Largest entry allowed","d":10000000,"u":"rupees","min":1000,"max":1000000000},{"k":"entryAskOver","g":"Entries","l":"Ask are you sure from","d":500000,"u":"rupees","min":100,"max":1000000000},{"k":"trashDays","g":"Entries","l":"A removed entry waits in Trash for","d":30,"u":"days","min":1,"max":365},{"k":"repDays","g":"Entries","l":"Repeat chips look back","d":60,"u":"days","min":7,"max":365},{"k":"repMin","g":"Entries","l":"and need this many of the same entry","d":2,"u":"times","min":2,"max":20},{"k":"repShow","g":"Entries","l":"and offer up to","d":4,"u":"chips","min":1,"max":12},{"k":"bankAnchorDays","g":"Entries","l":"A bank figure from net worth can start the estimate if no older than","d":45,"u":"days","min":1,"max":365},{"k":"weekendPct","g":"Review and score","l":"Remark on weekends past this share of weekday spending","d":50,"u":"percent","min":1,"max":500},{"k":"outlierPct","g":"Review and score","l":"Flag one purchase at this share of the month","d":25,"u":"percent","min":1,"max":100},{"k":"logBaseDays","g":"Review and score","l":"The logging habit is judged over the first","d":20,"u":"days","min":1,"max":31},{"k":"logQuietPct","g":"Review and score","l":"and logging went quiet below","d":40,"u":"percent","min":1,"max":100},{"k":"scoreA","g":"Review and score","l":"Behaviour score reads Excellent from","d":80,"u":"points","min":0,"max":100},{"k":"scoreB","g":"Review and score","l":"Solid from","d":65,"u":"points","min":0,"max":100},{"k":"scoreC","g":"Review and score","l":"Okay from","d":50,"u":"points","min":0,"max":100},{"k":"scoreD","g":"Review and score","l":"Slipping from","d":35,"u":"points","min":0,"max":100},{"k":"cardOverPct","g":"Review and score","l":"Remark on a card bill this far over the usual","d":15,"u":"percent","min":1,"max":500},{"k":"savePlanPct","g":"Review and score","l":"Saving counts as on plan from","d":90,"u":"percent","min":1,"max":100},{"k":"investPlanPct","g":"Review and score","l":"Investing counts as on plan from","d":98,"u":"percent","min":1,"max":100},{"k":"budStep1","g":"Review and score","l":"Budget scores 100 up to this share of the plan","d":90,"u":"percent","min":1,"max":500},{"k":"budStep2","g":"Review and score","l":"scores 90 up to","d":100,"u":"percent","min":1,"max":500},{"k":"budStep3","g":"Review and score","l":"scores 70 up to","d":110,"u":"percent","min":1,"max":500},{"k":"budStep4","g":"Review and score","l":"scores 50 up to","d":125,"u":"percent","min":1,"max":500},{"k":"gradeAp","g":"Review and score","l":"The month grades A plus from","d":92,"u":"points","min":0,"max":100},{"k":"gradeA","g":"Review and score","l":"A from","d":85,"u":"points","min":0,"max":100},{"k":"gradeAm","g":"Review and score","l":"A minus from","d":80,"u":"points","min":0,"max":100},{"k":"gradeBp","g":"Review and score","l":"B plus from","d":75,"u":"points","min":0,"max":100},{"k":"gradeB","g":"Review and score","l":"B from","d":68,"u":"points","min":0,"max":100},{"k":"gradeBm","g":"Review and score","l":"B minus from","d":62,"u":"points","min":0,"max":100},{"k":"gradeCp","g":"Review and score","l":"C plus from","d":56,"u":"points","min":0,"max":100},{"k":"gradeC","g":"Review and score","l":"C from","d":50,"u":"points","min":0,"max":100},{"k":"earlyDays","g":"Review and score","l":"A month counts as early days before the","d":7,"u":"day","min":1,"max":28},{"k":"mood1","g":"Progress","l":"A pot starts to fill in its picture from","d":5,"u":"percent","min":0,"max":100},{"k":"mood2","g":"Progress","l":"looks half way from","d":35,"u":"percent","min":0,"max":100},{"k":"mood3","g":"Progress","l":"looks nearly there from","d":70,"u":"percent","min":0,"max":100}];
+const RP_RULES=[{"k":"sipDay","g":"Bills and dates","l":"Day of the month your SIPs go out","d":11,"u":"day","min":1,"max":28},{"k":"upNextDays","g":"Bills and dates","l":"Up next looks this far ahead","d":14,"u":"days","min":1,"max":60},{"k":"homeRecent","g":"Entries","l":"Recent transactions on Today shows this many","d":5,"u":"entries","min":1,"max":20},{"k":"billsDays","g":"Bills and dates","l":"Bills looks this far ahead","d":30,"u":"days","min":7,"max":120},{"k":"cardSoonDays","g":"Bills and dates","l":"A card bill counts as coming up within","d":10,"u":"days","min":1,"max":60},{"k":"cardDueRed","g":"Bills and dates","l":"A due date turns red within","d":1,"u":"days","min":0,"max":30},{"k":"cardDueWarm","g":"Bills and dates","l":"A due date is marked as soon within","d":5,"u":"days","min":0,"max":30},{"k":"weekDays","g":"Bills and dates","l":"The short total on Recurring covers","d":7,"u":"days","min":1,"max":30},{"k":"monthDays","g":"Bills and dates","l":"The long total on Recurring covers","d":30,"u":"days","min":7,"max":120},{"k":"yearlyDays","g":"Bills and dates","l":"Heads up before a yearly renewal","d":21,"u":"days","min":1,"max":120},{"k":"yearlyWordDays","g":"Bills and dates","l":"A renewal reads in days up to","d":45,"u":"days","min":7,"max":120},{"k":"advTaxDays","g":"Bills and dates","l":"Advance tax turns red within","d":30,"u":"days","min":1,"max":120},{"k":"cardAlertDays","g":"What needs you","l":"A card bill needs you within","d":7,"u":"days","min":1,"max":30},{"k":"cardAlertRed","g":"What needs you","l":"and turns red within","d":2,"u":"days","min":0,"max":30},{"k":"bankNudgeDays","g":"What needs you","l":"Ask you to confirm the bank balance every","d":3,"u":"days","min":1,"max":60},{"k":"splitDays","g":"What needs you","l":"Remind you about a split after","d":14,"u":"days","min":1,"max":120},{"k":"chargeDays","g":"What needs you","l":"Tell you about a bank charge this many days before","d":1,"u":"days","min":0,"max":14},{"k":"wrapDays","g":"What needs you","l":"Offer the monthly wrap up until the","d":10,"u":"day","min":1,"max":28},{"k":"alertBackDays","g":"What needs you","l":"Forget a dismissed alert after","d":120,"u":"days","min":7,"max":730},{"k":"budgetWarnPct","g":"Budget","l":"Warn when a category or the month reaches","d":85,"u":"percent","min":1,"max":100},{"k":"budgetClosePct","g":"Budget","l":"Say cutting it close past","d":90,"u":"percent","min":1,"max":100},{"k":"entryAheadDays","g":"Entries","l":"An entry can be dated this far ahead","d":7,"u":"days","min":0,"max":366},{"k":"entryFirstYear","g":"Entries","l":"No entry can be dated before","d":2015,"u":"year","min":1990,"max":2100},{"k":"entryMax","g":"Entries","l":"Largest entry allowed","d":10000000,"u":"rupees","min":1000,"max":1000000000},{"k":"entryAskOver","g":"Entries","l":"Ask are you sure from","d":500000,"u":"rupees","min":100,"max":1000000000},{"k":"trashDays","g":"Entries","l":"A removed entry waits in Trash for","d":30,"u":"days","min":1,"max":365},{"k":"repDays","g":"Entries","l":"Repeat chips look back","d":60,"u":"days","min":7,"max":365},{"k":"repMin","g":"Entries","l":"and need this many of the same entry","d":2,"u":"times","min":2,"max":20},{"k":"repShow","g":"Entries","l":"and offer up to","d":4,"u":"chips","min":1,"max":12},{"k":"bankAnchorDays","g":"Entries","l":"A bank figure from net worth can start the estimate if no older than","d":45,"u":"days","min":1,"max":365},{"k":"weekendPct","g":"Review and score","l":"Remark on weekends past this share of weekday spending","d":50,"u":"percent","min":1,"max":500},{"k":"outlierPct","g":"Review and score","l":"Flag one purchase at this share of the month","d":25,"u":"percent","min":1,"max":100},{"k":"logBaseDays","g":"Review and score","l":"The logging habit is judged over the first","d":20,"u":"days","min":1,"max":31},{"k":"logQuietPct","g":"Review and score","l":"and logging went quiet below","d":40,"u":"percent","min":1,"max":100},{"k":"scoreA","g":"Review and score","l":"Behaviour score reads Excellent from","d":80,"u":"points","min":0,"max":100},{"k":"scoreB","g":"Review and score","l":"Solid from","d":65,"u":"points","min":0,"max":100},{"k":"scoreC","g":"Review and score","l":"Okay from","d":50,"u":"points","min":0,"max":100},{"k":"scoreD","g":"Review and score","l":"Slipping from","d":35,"u":"points","min":0,"max":100},{"k":"cardOverPct","g":"Review and score","l":"Remark on a card bill this far over the usual","d":15,"u":"percent","min":1,"max":500},{"k":"savePlanPct","g":"Review and score","l":"Saving counts as on plan from","d":90,"u":"percent","min":1,"max":100},{"k":"investPlanPct","g":"Review and score","l":"Investing counts as on plan from","d":98,"u":"percent","min":1,"max":100},{"k":"budStep1","g":"Review and score","l":"Budget scores 100 up to this share of the plan","d":90,"u":"percent","min":1,"max":500},{"k":"budStep2","g":"Review and score","l":"scores 90 up to","d":100,"u":"percent","min":1,"max":500},{"k":"budStep3","g":"Review and score","l":"scores 70 up to","d":110,"u":"percent","min":1,"max":500},{"k":"budStep4","g":"Review and score","l":"scores 50 up to","d":125,"u":"percent","min":1,"max":500},{"k":"gradeAp","g":"Review and score","l":"The month grades A plus from","d":92,"u":"points","min":0,"max":100},{"k":"gradeA","g":"Review and score","l":"A from","d":85,"u":"points","min":0,"max":100},{"k":"gradeAm","g":"Review and score","l":"A minus from","d":80,"u":"points","min":0,"max":100},{"k":"gradeBp","g":"Review and score","l":"B plus from","d":75,"u":"points","min":0,"max":100},{"k":"gradeB","g":"Review and score","l":"B from","d":68,"u":"points","min":0,"max":100},{"k":"gradeBm","g":"Review and score","l":"B minus from","d":62,"u":"points","min":0,"max":100},{"k":"gradeCp","g":"Review and score","l":"C plus from","d":56,"u":"points","min":0,"max":100},{"k":"gradeC","g":"Review and score","l":"C from","d":50,"u":"points","min":0,"max":100},{"k":"earlyDays","g":"Review and score","l":"A month counts as early days before the","d":7,"u":"day","min":1,"max":28},{"k":"mood1","g":"Progress","l":"A pot starts to fill in its picture from","d":5,"u":"percent","min":0,"max":100},{"k":"mood2","g":"Progress","l":"looks half way from","d":35,"u":"percent","min":0,"max":100},{"k":"mood3","g":"Progress","l":"looks nearly there from","d":70,"u":"percent","min":0,"max":100}];
 function rpV(k,d){try{if(RP_V_OFF)return d;const s=UI&&UI.set,v=s&&s.v?s.v[k]:undefined;return (typeof v==='number'&&isFinite(v))?v:d}catch(e){return d}}
 function rpL(k,d){try{if(RP_V_OFF)return d;const s=UI&&UI.set,v=s&&s.l?s.l[k]:undefined;return (Array.isArray(v)||_isObj(v))?v:d}catch(e){return d}}
 function rpDaysWord(n){n=+n||0;return n===1?'a day':n===7?'a week':n===14?'two weeks':n===21?'three weeks':n===28?'four weeks':n+' days'}
@@ -18661,6 +18981,91 @@ setInterval(()=>{bkDaily()},30*60000);
   }
   requestAnimationFrame(tick);
 })();
+
+// ============ v28 · SOFT CARDS ============
+// The look only. No storage key, field, sum or handler changes here. Three pieces:
+//   rpCatTile   an icon for an entry, picked from its kind and the words in its category
+//   rpTxRow     one entry as a row on Today, opening the same edit sheet as Activity
+//   rpCardify   groups the rows of every rebuilt screen into white cards, after each paint
+function rpTileKey(e){
+  if(!e)return 'coin';
+  if(e.type==='income')return 'income';
+  if(e.type==='investment')return 'invest';
+  if(e.type==='payout')return 'out';
+  const w=String(e.who||'').toLowerCase()+' '+(e.type==='fixed'?'':String(e.note||'').toLowerCase());
+  for(const x of RP_TILE_WORDS)if(new RegExp(x[1]).test(w))return x[0];
+  return e.type==='fixed'?'bill':'coin';
+}
+function rpCatTile(e,cls){
+  const k=rpTileKey(e),inc=e&&e.type==='income';
+  return `<span class="${cls?cls+' ':''}rp-tile${inc?' in':''}${e&&e.nt?' nt':''}" aria-hidden="true"><svg class="rp-ico" viewBox="0 0 24 24">${RP_TILE[k]||RP_TILE.coin}</svg></span>`;
+}
+function rpTxRow(e){
+  const inc=e.type==='income',title=rpPayee(e)||String(e.who||'')||'Entry',kind=RP_KIND_WORD[e.type]||'';
+  const cat=e.type==='expense'?String(e.who||''):(kind+((e.who&&title!==e.who)?', '+e.who:''));
+  const pay=CARD_TYPES.indexOf(e.type)>=0?rpPayName(e):'';
+  const ago=daysBetween(e.date,td()),when=ago===0?'Today':ago===1?'Yesterday':dShort(dOf(e.date));
+  return `<div class="rp-tx" data-id="${esc(String(e.id))}" ${rpKey('rpActOpenRow(this)')} title="Open this entry">${rpCatTile(e)}<span class="rp-row-b"><b>${esc(title)}</b><small>${e.nt?'<span class="rp-hl">Needs a tag</span> ':''}${esc([cat,pay].filter(Boolean).join(', '))}</small></span><span class="rp-tx-r"><b class="rp-fig${inc?' in':''}">${inc?'+':''}${fmt(e.amount)}</b><small>${esc(when)}</small></span></div>`;
+}
+// ---- Cards. A rebuilt screen paints a flat run of blocks. Each heading or hero starts a card and
+// takes the blocks after it, until the next heading. Sections and boxes are cards already.
+var RP_C_START=['rp-hero','rp-ink','rp-sec-h','rp-grp','rp-three','rp-empty','rp-jar'];
+var RP_C_SELF=['rp-c','rp-box','rp-foot-nav'];
+var RP_C_BARE=['rp-ttabs','rp-vrow','rp-act-sum','rp-acts','rp-rev-nav','rp-act-cols'];
+function rpHas(el,list){return !!el.classList&&list.some(c=>el.classList.contains(c))}
+function rpIsCol(el){return el.tagName==='DIV'&&(el.classList.contains('rp-col')||!el.className)&&Array.from(el.children).some(c=>c.tagName==='SECTION'||rpHas(c,RP_C_START)||rpHas(c,RP_C_SELF))}
+function rpCardify(host){
+  if(!host||!rpIsNew())return;
+  rpCardGroup(host);
+}
+// The grouping itself, apart from the switch, so the self test checks it the same way under ?ui=old
+function rpCardGroup(host){
+  if(!host)return;
+  const kids=Array.from(host.children);
+  if(!kids.length)return;
+  if(kids.some(rpIsCol)){kids.forEach(k=>{if(rpIsCol(k))rpCardGroup(k)});return}
+  let cur=null;
+  kids.forEach(el=>{
+    if(el.tagName==='SECTION'||rpHas(el,RP_C_SELF)){
+      el.classList.add('rp-c');if(rpHas(el,['rp-foot-nav']))el.classList.add('rp-c-foot');
+      cur=null;return;
+    }
+    if(rpHas(el,RP_C_BARE)||el.tagName==='INPUT'||el.tagName==='STYLE'||el.tagName==='SCRIPT'){cur=null;return}
+    if(!cur||rpHas(el,RP_C_START)){
+      cur=document.createElement('div');cur.className='rp-c rp-c-auto';
+      if(rpHas(el,['rp-hero','rp-ink']))cur.classList.add('rp-c-hero');
+      host.insertBefore(cur,el);
+    }
+    cur.appendChild(el);
+  });
+}
+function rpCardObserve(){
+  document.querySelectorAll('.rp-screen').forEach(h=>{
+    if(h.id==='rp-act'||h.__rpc)return;
+    try{h.__rpc=new MutationObserver(()=>{rpCardify(h);h.__rpc.takeRecords()});h.__rpc.observe(h,{childList:true})}catch(e){}
+    rpCardify(h);
+  });
+}
+try{if(rpIsNew())rpCardObserve()}catch(e){console.error('Cards did not start:',e.message)}
+// iPhone Safari only shows a pressed state when the page listens for touches. This listener does nothing else.
+try{if(rpIsNew())document.addEventListener('touchstart',function(){},{passive:true})}catch(e){}
+
+// ---- Self test: the cards change the look only
+{const _rst28=runSelfTests;runSelfTests=function(){
+  const T=_rst28();const ck=(name,cond,detail)=>T.push({name,ok:!!cond,detail:detail||''});
+  try{
+    const d=document.createElement('div');d.innerHTML='<div class="rp-hero"><b id="x1">1</b></div><div class="rp-row">a</div><div class="rp-sec-h">h</div><div class="rp-row">b</div><section>s</section><div class="rp-acts">c</div>';
+    rpCardGroup(d);
+    const cs=Array.from(d.children).map(c=>c.className);
+    ck('Cards: a screen groups into cards and keeps every block in order',cs.join('|')==='rp-c rp-c-auto rp-c-hero|rp-c rp-c-auto|rp-c|rp-acts'&&d.textContent==='1ahbsc',cs.join('|'));
+    rpCardGroup(d);
+    ck('Cards: grouping twice changes nothing',Array.from(d.children).map(c=>c.className).join('|')===cs.join('|'));
+    ck('Cards: every entry kind gets an icon',['expense','fixed','income','investment','payout'].every(t=>RP_TILE[rpTileKey({type:t,who:'Zz'})]));
+    ck('Cards: categories pick their icon by name',rpTileKey({type:'expense',who:'Food'})==='food'&&rpTileKey({type:'expense',who:'Transport'})==='car'&&rpTileKey({type:'expense',who:'Health & Nutrition'})==='heart');
+  }catch(e){ck('Cards checks ran',false,e.message)}
+  return T;
+}}
+
 </script>
 <script>
 // ==================================================================
