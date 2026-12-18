@@ -6299,6 +6299,190 @@ html[data-lg] .rp-gauge-c{position:static;text-align:left}
 @media(max-width:899px){.lg-cl-sum .lg-link{display:none}.lg-cl-sum .lg-row-n{white-space:normal}}
 .lg-rowfill{align-self:stretch}.lg-rowfill>.lg-payoff{justify-content:center}
 
+/* ==== Round three: folds, day lines, budget dropdowns, lending person by person, cards, funds, top ups ==== */
+/* a line that opens */
+.lg-fold{border-top:1px solid var(--hair);min-width:0}
+.lg-fold>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lg-fold>summary::-webkit-details-marker{display:none}
+.lg-fold-h{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:44px;border-radius:12px}
+.lg-fold-c{width:16px;height:16px;color:var(--lg-text-2);transition:transform .18s ease}
+.lg-fold[open]>summary .lg-fold-c,.lg-bud.is-open .lg-fold-c,.lg-catrow[aria-expanded=true] .lg-fold-c{transform:rotate(180deg)}
+.lg-fold-b{padding-bottom:8px;min-width:0}
+.lg-fold-b>.lg-empty{padding:10px 0}
+.lg-fold.is-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow-soft);border-top:0;padding:2px 16px}
+.lg-fold.is-band{background:var(--paper);border-radius:16px;border-top:0;padding:0 12px;margin:0 -4px 8px}
+.lg-fold.is-band .lg-chip-i.is-plain,.lg-drop .lg-chip-i.is-plain,.lg-drop .lg-chip-d.is-plain{background:var(--card)}
+.lg-fold.is-band .lg-tb tbody tr:hover,.lg-drop .lg-row:hover{background:none}
+.lg-card>.lg-fold:last-child{margin-bottom:-6px}
+.lg-card.is-pad>.lg-fold:last-child .lg-fold-h{padding-bottom:2px}
+.lg-card.is-pad>.lg-fold[open]:last-child .lg-fold-h{padding-bottom:12px}
+@media(prefers-reduced-motion:reduce){.lg-fold-c{transition:none}}
+.lg-btn.is-s{min-height:44px;font-size:12px;padding:0 12px;border-radius:12px}
+.lg-btn.is-s .lg-ico{width:14px;height:14px}
+@media(min-width:900px){.lg-btn.is-s{min-height:34px}}
+.lg-row-n em{font-style:normal;font-weight:500;font-size:12px;color:var(--lg-text-2);margin-left:8px}
+.lg-empty.is-good{color:var(--in-deep);font-weight:600}
+.lg-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:500}
+.lg-check input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
+
+/* everything else: four shortcuts, then groups that open */
+.lg-short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lg-short-t{background:var(--card);border-radius:20px;box-shadow:var(--shadow-soft);padding:14px;display:flex;flex-direction:column;gap:12px;min-height:96px;justify-content:space-between}
+.lg-short-t b{font-size:14px;font-weight:700;line-height:1.2}
+@media(min-width:560px){.lg-short{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* logbook: one line for each day */
+.lg-dayg{display:flex;flex-direction:column;min-width:0}
+.lg-dayh{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;margin:14px -6px 0;background:var(--paper);border-radius:16px;min-height:54px}
+.lg-dayg:first-child>.lg-dayh,.lg-fold+.lg-dayg>.lg-dayh{margin-top:4px}
+.lg-dayh .lg-chip-d,.lg-dayh .lg-chip-i{width:38px;height:38px;background:var(--card)}
+.lg-dayh .lg-chip-d.is-ink,.lg-chip-d.is-ink{background:var(--ink);color:var(--paper)}
+.lg-dayh .lg-row-n{font-size:14px;font-weight:700}
+.lg-dayh .lg-row-n em{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--in-deep);background:var(--in-tint);border-radius:var(--r-pill);padding:2px 8px;vertical-align:1px}
+.lg-dayh-s{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:11px;font-weight:600;flex:none;white-space:nowrap;color:var(--lg-text-2)}
+.lg-dayh-s .lg-num{font-size:14px;font-weight:800}
+.lg-dayh+.lg-row{border-top:0}
+.lg-tb.is-grouped .lg-tb-day td{padding:16px 0 6px;border-bottom:0}
+.lg-tb.is-grouped tbody tr.lg-tb-day{cursor:default}
+.lg-tb.is-grouped tbody tr.lg-tb-day:hover{background:none}
+.lg-tb.is-grouped tbody tr.lg-tb-day:first-child td{padding-top:6px}
+.lg-tb-day .lg-dayh{margin:0}
+@media(min-width:900px){.lg-dayh-s{flex-direction:row;align-items:baseline;gap:16px;font-size:12px}.lg-dayh{padding-right:16px}}
+
+/* month: a budget line opens to show what is behind it */
+#lg button.lg-bud-n{background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;gap:8px;min-height:44px;text-align:left;flex:1;min-width:0}
+.lg-bud-n>span{overflow:hidden;text-overflow:ellipsis}
+.lg-bud.is-open>.lg-bud-t .lg-bud-n,.lg-catrow[aria-expanded=true] .lg-catrow-n{color:var(--wealth-deep)}
+.lg-bud.is-x .lg-bud-s{color:var(--due-deep)}
+.lg-drop{background:var(--paper);border-radius:16px;padding:0 12px;margin:4px 0 6px;min-width:0}
+.lg-drop>.lg-row:first-child,.lg-drop>.lg-empty:first-child{border-top:0}
+.lg-drop-f{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-size:12px;color:var(--lg-text-2);border-top:1px solid var(--hair)}
+.lg-catrow+.lg-drop{margin-bottom:10px}
+.lg-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.lg-plan-t,#lg button.lg-plan-t{background:var(--paper);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;border:0;text-align:left;font:inherit;min-width:0}
+.lg-plan-n{font-size:22px;font-weight:800;line-height:1.1}
+.lg-plan-t small{font-size:11px;color:var(--lg-text-2)}
+.lg-plan-t small .lg-num{font-weight:700;color:var(--text)}
+.lg-plan-l{display:block;margin-top:18px;padding-bottom:4px}
+.lg-plan-l+.lg-bud{border-top:0}
+.lg-kv2{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair);min-height:44px}
+.lg-fold-b>.lg-kv2:first-child{border-top:0}
+.lg-kv2-v{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:14px;font-weight:700;flex:none}
+.lg-kv2-v small{font-size:11px;font-weight:500;color:var(--lg-text-2)}
+@media(min-width:900px){.lg-plan{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* bills: lending, one box for each person */
+.lg-lend .lg-ch{flex-wrap:wrap;align-items:center;gap:4px 12px}
+.lg-lend-g{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.lg-fold-b>.lg-lend-g{margin-top:0}
+.lg-lp{background:var(--paper);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lg-lp-h{display:flex;align-items:center;gap:12px;padding:0 2px 2px}
+.lg-lp-h .lg-chip-i{border-radius:21px;background:var(--card);font-size:13px}
+.lg-lp-h .lg-row-n{font-size:16px;font-weight:700}
+.lg-lp-f{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none;text-align:right}
+.lg-lp-f small{font-size:11px;color:var(--lg-text-2)}
+.lg-lp-n{font-size:22px;font-weight:800;line-height:1.1}
+.lg-lp-f b{font-size:15px;font-weight:700}
+.lg-li{background:var(--card);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-soft);min-width:0}
+.lg-li.is-done{box-shadow:none;background:color-mix(in srgb,var(--card) 60%,var(--paper))}
+.lg-li-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lg-li-t>b{font-size:14px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-li-n{font-size:16px;font-weight:800;flex:none;white-space:nowrap}
+.lg-li-n small{font-family:var(--font-ui);font-size:11px;font-weight:500;color:var(--lg-text-2);letter-spacing:0}
+.lg-li-m{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;font-size:12px;color:var(--lg-text-2);flex-wrap:wrap}
+.lg-li-m b{color:var(--text);font-weight:700}
+.lg-li-m .lg-num{font-weight:700;color:var(--text)}
+.lg-li-a{display:flex;gap:8px;flex-wrap:wrap}
+.lg-li>.lg-bar{flex:none;width:100%}
+.lg-mchips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#lg .lg-mchip{min-height:44px;border-radius:12px;border:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;min-width:0}
+.lg-mchip span{font-size:12px;font-weight:700;line-height:1.1}
+.lg-mchip small{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;opacity:.75}
+#lg .lg-mchip.is-in{background:var(--in-tint);color:var(--in-deep)}
+#lg .lg-mchip.is-out{background:var(--out-tint);color:var(--out-deep)}
+#lg .lg-mchip.is-due{background:var(--due-tint);color:var(--due-deep)}
+@media(min-width:900px){.lg-mchips{grid-template-columns:repeat(12,minmax(0,1fr))}#lg .lg-mchip{min-height:40px}#lg .lg-mchip:hover{box-shadow:inset 0 0 0 1.5px var(--track)}}
+
+/* bills: cards, and the standing list of EMIs and subscriptions */
+.lg-cc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-top:1px solid var(--hair)}
+.lg-ch+.lg-cc{border-top:0}
+.lg-cc-b{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px}
+.lg-cc>.lg-bar{flex:none;width:100%}
+.lg-cc .lg-row-r{gap:6px}
+.lg-emi .lg-bar{flex:none;width:100%;margin-top:6px}
+.lg-fold-b>.lg-row:first-child{border-top:0}
+
+/* clients: the amount for one month can be changed */
+#lg button.lg-cl-x{background:none;border:0;padding:4px 8px;margin:-4px -8px;border-radius:12px;font:inherit;min-height:44px;justify-content:center}
+#lg button.lg-cl-x:hover{background:var(--paper)}
+.lg-cl-x .lg-tag{display:inline-flex;align-items:center;gap:4px}
+.lg-cl-x .lg-tag .lg-ico{width:11px;height:11px;opacity:.7}
+.lg-cl-tip{padding:10px 0 12px;border-top:1px solid var(--hair);margin:0}
+
+/* wealth: funds, top ups, named accounts */
+.lg-fund{padding:12px 0;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:8px;min-width:0}
+.lg-ch+.lg-fund{border-top:0}
+#lg button.lg-fund-b{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;text-align:left;width:100%;min-height:44px}
+.lg-fund-b .lg-row-m{white-space:normal}
+.lg-fund>.lg-bar{flex:none;width:100%}
+.lg-fund .lg-actions{gap:8px}
+.lg-wrow{display:flex;gap:8px;align-items:center}
+.lg-wrow .lg-inp{flex:1;min-width:0}
+.lg-wrow .lg-inp[data-wn]{flex:1.7}
+.lg-wrow .lg-rb{box-shadow:none;background:transparent}
+.lg-sheet .lg-big{margin-top:0}
+.lg-sheet .lg-card .lg-row-m{white-space:normal}
+.lg-ask{background:var(--due-tint);box-shadow:none}
+.lg-ask .lg-row-m{white-space:normal}
+.lg-ask .lg-chip-i{background:var(--card)}
+.lg-ask .lg-btn.is-flat{background:var(--card)}
+.lg-ask .lg-row{border-top-color:color-mix(in srgb,var(--due-deep) 14%,transparent)}
+.lg-ask .lg-ch+.lg-row{border-top:0}
+#lg button.lg-bud-n,#lg button.lg-plan-t{justify-content:flex-start;align-items:center}
+#lg button.lg-plan-t{align-items:flex-start;justify-content:flex-start}
+#lg .lg-btn.is-tick[aria-pressed=true],#lg-sheets .lg-btn.is-tick[aria-pressed=true]{background:var(--in-tint);color:var(--in-deep)}
+.lg-btn.is-tick .lg-ico{width:14px;height:14px}
+.lg-row[data-a="nw-part"] .lg-row-m,.lg-lp-h .lg-row-m,.lg-cc .lg-row-m,.lg-emi .lg-row-m{white-space:normal}
+.lg-sheet .lg-card>.lg-fold:first-child{border-top:0}
+
+/* ==== Round four: EMIs and subscriptions as three figures and one list, a plainer emergency fund, pending salary you can trim ==== */
+.lg-rts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+#lg button.lg-rt{background:var(--paper);border:0;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;font:inherit;min-width:0;min-height:76px;transition:background .15s ease}
+.lg-rt .lg-lab{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-rt-n{font-size:20px;font-weight:800;line-height:1.15}
+.lg-rt small{font-size:11px;color:var(--lg-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#lg .lg-rt.is-due[aria-pressed=true]{background:var(--due-tint)}#lg .lg-rt.is-due[aria-pressed=true] .lg-lab,#lg .lg-rt.is-due[aria-pressed=true] small{color:var(--due-deep)}
+#lg .lg-rt.is-wealth[aria-pressed=true]{background:var(--wealth-tint)}#lg .lg-rt.is-wealth[aria-pressed=true] .lg-lab,#lg .lg-rt.is-wealth[aria-pressed=true] small{color:var(--wealth-deep)}
+#lg .lg-rt.is-in[aria-pressed=true]{background:var(--in-tint)}#lg .lg-rt.is-in[aria-pressed=true] .lg-lab,#lg .lg-rt.is-in[aria-pressed=true] small{color:var(--in-deep)}
+@media(min-width:900px){#lg button.lg-rt:hover{box-shadow:inset 0 0 0 1.5px var(--track)}}
+@media(max-width:899px){.lg-rts{gap:6px}.lg-rt-n{font-size:17px}#lg button.lg-rt{padding:10px 9px}.lg-rt .lg-lab{letter-spacing:0;font-size:11px;text-transform:none}}
+.lg-sheet>.lg-row .lg-row-m{white-space:normal}
+.lg-card>.lg-p.lg-rt-s{margin:14px 0 2px}
+.lg-rt-s b{font-family:var(--font-num);letter-spacing:-0.03em;font-weight:700}
+.lg-ems{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#lg button.lg-em{display:flex;align-items:center;gap:12px;background:var(--paper);border:0;border-radius:16px;padding:10px 14px 10px 10px;text-align:left;font:inherit;width:100%;min-height:62px;min-width:0}
+@media(min-width:900px){#lg button.lg-em:hover{box-shadow:inset 0 0 0 1.5px var(--track)}}
+.lg-em .lg-chip-d.is-plain{background:var(--card)}
+.lg-chip-d.is-n b{font-size:17px}
+.lg-chip-d.is-n small{margin-top:2px;letter-spacing:.04em}
+.lg-em .lg-row-m{white-space:normal}
+.lg-em .lg-bar{flex:none;width:100%;margin-top:6px;background:var(--card)}
+.lg-em .lg-row-r{gap:2px}
+.lg-ems>.lg-empty{border-top:0}
+.lg-ems+.lg-drop-f{border-top:0;margin-top:4px}
+/* emergency fund */
+.lg-ef .lg-big b{font-size:36px}
+.lg-ef-l{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--lg-text-2);margin-top:8px}
+.lg-ef-l b{color:var(--text);font-weight:700}.lg-ef-l b.lg-in{color:var(--in-deep)}
+.lg-plan.is-3{margin-top:14px}
+.lg-plan.is-3>:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:900px){.lg-plan.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-plan.is-3>:last-child:nth-child(odd){grid-column:auto}}
+.lg-plan-t .lg-bud-in{background:var(--card);align-self:flex-start;min-height:34px;margin:1px 0}
+#lg .lg-plan-t .lg-bud-in input{font-size:17px;font-weight:800;min-height:34px;max-width:11ch}
+/* pending salary */
+.lg-row.is-cut .lg-row-t,.lg-row.is-cut .lg-row-a{opacity:.4}
+.lg-row.is-cut .lg-row-a{text-decoration:line-through}
+
 </style>
 <script>(function(){try{var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()}catch(e){}})();</script>
 </head>
@@ -19981,7 +20165,9 @@ if (!E.lg || !E.main || !E.head) return;
 const MQ = window.matchMedia('(min-width:900px)');
 const isDesk = () => MQ.matches;
 const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) { return false } };
-const testing = () => { try { return !!_TESTING } catch (e) { return false } };
+// True while the app's own self tests run. Some of them run after the old flag is lowered, so the layer keeps a flag of its own.
+let _lgSelf = false;
+const testing = () => { try { return _lgSelf || !!_TESTING } catch (e) { return _lgSelf } };
 
 // ---------- drawing helpers
 const SVG = {
@@ -20227,6 +20413,20 @@ function ask(title, body, yes, fn) {
   ACT['ask-yes'] = () => { closeSheet('ask'); fn() };
 }
 
+// ---------- folds: a line that opens to show what is inside it. Open or closed is kept until the app is reloaded.
+const FOLD = {};
+const isOpen = (k, d) => (k in FOLD) ? !!FOLD[k] : !!d;
+function fold(k, head, body, o) {
+  o = o || {};
+  return `<details class="lg-fold${o.cls ? ' ' + o.cls : ''}" data-fold="${H(k)}"${isOpen(k, o.open) ? ' open' : ''}><summary class="lg-fold-h">${head}${ico('down', 'lg-fold-c')}</summary><div class="lg-fold-b">${body}</div></details>`;
+}
+{ const onFold = (e) => { const d = e.target; if (d && d.tagName === 'DETAILS' && d.dataset && d.dataset.fold) FOLD[d.dataset.fold] = d.open }; E.lg.addEventListener('toggle', onFold, true); E.sheets.addEventListener('toggle', onFold, true) }
+// A screen opened at one of its parts (#/bills/cards) comes to rest on that part
+function jumpTo(id) { const el = $(id); if (!el) return; setTimeout(() => { try { const y = el.getBoundingClientRect().top + window.scrollY - (isDesk() ? 16 : 12); window.scrollTo({ top: Math.max(0, y), behavior: 'auto' }) } catch (e) { } }, 0) }
+const uid = (p) => (p || 'x') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const initials = (n) => String(n || '').replace(/[^A-Za-z0-9 ]/g, '').trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join('').toUpperCase() || '?';
+const dayName = (d) => { const D = new Date(String(d).slice(0, 10) + 'T00:00'); return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][D.getDay()] };
+
 // ---------- taps
 const ACT = {
   log: (v) => openLog(v),
@@ -20256,44 +20456,58 @@ function onTap(e) {
 }
 E.lg.addEventListener('click', onTap); E.sheets.addEventListener('click', onTap);
 
-// ---------- everything else: the old pages and tools, one tap away
+// ---------- everything else: the old pages and tools, in a few groups that open when you want them
 const MENU = [
-  ['Pages', [
+  ['Cards and bills', [
     ['Cards', 'Bills, cycles and payments for each card', '#/page/cards'],
-    ['Monthly report', 'The score, the calendar and the biggest spends', '#/page/performance'],
-    ['Budget plan', 'Income, fixed costs, spending lines and savings', '#/page/budget'],
     ['EMIs and subscriptions', 'The full list, with what is still to pay', '#/page/emis:recurring'],
     ['Bank forecast', 'The next 30 days of bills against the bank balance', '#/page/emis:bills'],
-    ['Lending', 'Who owes you, and what has come back', '#/page/flat'],
-    ['Goals and wishlist', 'What you are saving towards', '#/page/goals'],
-    ['Investments and funds', 'SIPs, pots and what went into each', '#/page/investments'],
+    ['Budget plan', 'Income, fixed costs, spending lines and savings', '#/page/budget']
+  ]],
+  ['Wealth', [
     ['Net worth', 'Every balance and the history', '#/page/networth'],
+    ['Investments and funds', 'SIPs, pots and what went into each', '#/page/investments'],
+    ['Goals and wishlist', 'What you are saving towards', '#/page/goals'],
     ['SIP calculator', 'Project a monthly amount forward', '#/page/calculator'],
+    ['Lending', 'Who owes you, and what has come back', '#/page/flat']
+  ]],
+  ['Work and tax', [
     ['Agency', 'Clients, retainers and who has paid', '#/page/agency'],
-    ['Tax and ITR', 'The full tax working and the tax pack', '#/page/tax'],
+    ['Tax and ITR', 'The full tax working and the tax pack', '#/page/tax']
+  ]],
+  ['Reports and earlier views', [
+    ['Monthly report', 'The score, the calendar and the biggest spends', '#/page/performance'],
     ['Transactions, earlier view', 'The entry list with every filter it had', '#/page/logbook'],
     ['Today, earlier view', 'The home page as it was', '#/page/overview:now']
   ]],
-  ['Tools', [
+  ['Find and sort', [
     ['Search', 'Find any entry, page or action', 'cmdOpen()'],
-    ['Hide or show amounts', 'Blur every figure on screen', 'togglePriv()'],
     ['Needs you', 'Bills due and anything over budget', 'openAlerts()'],
-    ['Sort the inbox', 'Entries that still need a category', 'rpInboxOpen()'],
-    ['Streaks and trophies', 'Your level and what you have kept up', 'gxOpen()'],
-    ['Settings', 'Sounds, your name, lists and limits', 'openSettings()'],
+    ['Sort the inbox', 'Entries that still need a category', 'rpInboxOpen()']
+  ]],
+  ['Your data', [
     ['Backups, sync and security', 'Copies, restore, encryption and the app lock', 'openBackups()'],
     ['Export', 'A report, spreadsheets, the tax pack or the backup file', 'openExport()'],
     ['Import', 'Bring entries in from a statement or a backup', 'openImport()'],
-    ['Trash', 'Deleted entries, kept for a while', 'openTrash()'],
+    ['Trash', 'Deleted entries, kept for a while', 'openTrash()']
+  ]],
+  ['The app', [
+    ['Settings', 'Sounds, your name, lists and limits', 'openSettings()'],
+    ['Hide or show amounts', 'Blur every figure on screen', 'togglePriv()'],
+    ['Streaks and trophies', 'Your level and what you have kept up', 'gxOpen()'],
     ['Lock now', 'Put the app behind its PIN', 'rpLock()'],
     ['Self test', 'Checks the money maths and the sync bookkeeping', '#/page/test']
   ]]
 ];
+// The four screens asked for most sit at the top as tiles. Everything else is a group that stays shut until tapped.
+const MENU_TOP = [['Cards', '#/bills/cards', 'card'], ['Budget plan', '#/month/plan', 'trend'], ['EMIs and subscriptions', '#/bills/emis', 'repeat'], ['Lending', '#/bills/lending', 'wallet']];
 function openMenu() {
   const row = ([n, m, to]) => to.charAt(0) === '#'
     ? `<a class="lg-row" href="${H(to)}" data-a="menu-go"><span class="lg-row-t"><span class="lg-row-n">${H(n)}</span><span class="lg-row-m">${H(m)}</span></span>${ico('right', 'lg-chev')}</a>`
     : `<button type="button" class="lg-row" data-a="run" data-fn="${H(to)}"><span class="lg-row-t"><span class="lg-row-n">${H(n)}</span><span class="lg-row-m">${H(m)}</span></span>${ico('right', 'lg-chev')}</button>`;
-  openSheet(sheetHead('Everything else') + MENU.map(([t, rows]) => `<section class="lg-card"><div class="lg-ch"><h2>${t}</h2></div>${rows.map(row).join('')}</section>`).join(''), { label: 'Everything else', id: 'menu' });
+  const top = `<div class="lg-short">${MENU_TOP.map(([n, to, ic]) => `<a class="lg-short-t" href="${to}" data-a="menu-go"><span class="lg-chip-i is-plain">${ico(ic)}</span><b>${n}</b></a>`).join('')}</div>`;
+  const groups = MENU.map(([t, rows]) => fold('menu:' + t, `<span class="lg-row-t"><span class="lg-row-n">${t}</span><span class="lg-row-m">${H(rows.map((r) => r[0]).join(', '))}</span></span>`, rows.map(row).join(''), { cls: 'is-card' })).join('');
+  openSheet(sheetHead('Everything else') + top + groups, { label: 'Everything else', id: 'menu' });
 }
 ACT['menu-go'] = (v, el) => { closeSheet('menu'); location.hash = el.getAttribute('href') };
 
@@ -20414,19 +20628,19 @@ function cardNeedsYou(n) {
 function cardMore() {
   let nw = 0, ag = null, tx = '';
   try { nw = nwTotal(NWL()) } catch (e) { }
-  try { ag = rpAgStats(cm()) } catch (e) { }
+  try { const C = clStats(cm()); ag = { contracted: C.con, collected: C.got } } catch (e) { }
   try { const fy = (typeof TAX_FY !== 'undefined' && TAX_FY) || null; tx = 'Set aside, advance tax and the working' } catch (e) { }
   const row = (to, n, m) => `<a class="lg-row" href="${to}"><span class="lg-row-t"><span class="lg-row-n">${n}</span><span class="lg-row-m">${m}</span></span>${ico('right', 'lg-chev')}</a>`;
   return `<section class="lg-card lg-more lg-phone"><div class="lg-ch"><h2>More</h2></div>
 ${row('#/wealth', 'Wealth', 'Net worth ' + amt(nw))}
 ${row('#/tax', 'Tax', H(tx))}
 ${row('#/clients', 'Clients', ag && ag.contracted > 0 ? amt(ag.collected) + ' in of ' + amt(ag.contracted) + ' this month' : 'Retainers and who has paid')}
-<button type="button" class="lg-row" data-a="menu"><span class="lg-row-t"><span class="lg-row-n">Everything else</span><span class="lg-row-m">Cards, reports, goals, settings, backups</span></span>${ico('right', 'lg-chev')}</button>
+<button type="button" class="lg-row" data-a="menu"><span class="lg-row-t"><span class="lg-row-n">Everything else</span><span class="lg-row-m">Reports, goals, search, settings, backups</span></span>${ico('right', 'lg-chev')}</button>
 <button type="button" class="lg-row" data-a="priv"><span class="lg-row-t"><span class="lg-row-n">${privOn() ? 'Show amounts' : 'Hide amounts'}</span><span class="lg-row-m">Blur every figure on screen</span></span>${ico(privOn() ? 'eyeoff' : 'eye', 'lg-chev')}</button></section>`;
 }
 VIEWS.today = {
   pin: true,
-  render() { const m = cm(); return heroLeft(m) + tilesToday(m) + cardNextUp(2) + cardLoggedToday() + cardNeedsYou(2) + cardMore() }
+  render() { const m = cm(); return heroLeft(m) + tilesToday(m) + askedCard() + cardNextUp(2) + cardLoggedToday() + cardsCard({ short: true }) + cardNeedsYou(2) + cardMore() }
 };
 
 // ==== LEDGER · Log a spend ====
@@ -20696,28 +20910,48 @@ function budgetLines(m) {
   const extra = Object.keys(s.cats).filter((k) => !used[canon(k)] && s.cats[k] > 0).map((k) => ({ name: k, got: rnd(s.cats[k]) })).sort((a, b) => b.got - a.got);
   return { lines, extra, s };
 }
+// The entries behind one spending line of a month, newest first
+function catEntries(m, name) { const c = canon(name); return monthStats(m).f.filter((e) => e.type === 'expense' && !e.fund && canon(e.who) === c).sort(byNewest) }
+function catDrop(m, name) {
+  const rows = catEntries(m, name);
+  return `<div class="lg-drop">${rows.length ? rows.map((e) => entryRow(e, { date: true })).join('') : `<div class="lg-empty">Nothing is logged under ${H(name)} in ${H(monthName(m))}.</div>`}<div class="lg-drop-f"><span>${plural(rows.length, 'entry', 'entries')}</span><a class="lg-link" href="#/log/cat:${encodeURIComponent(name)}">Open these in the logbook</a></div></div>`;
+}
+// The plan in one card: money in, each spending line with what is behind it, fixed costs, and what is put away.
+// Tap a line and its entries open under it. Nothing leaves this screen.
 function budgetCard(m) {
   const B = budgetLines(m), act = bgActivity(m), sum = (o) => Object.keys(o || {}).reduce((t, k) => t + rpBgVal(o[k]), 0), plan = (k) => (BG[k] || []).reduce((t, x) => t + (+x.amount || 0), 0);
-  const row = (l) => { const over = l.got > l.plan && l.plan > 0, p = l.plan > 0 ? pct(l.got, l.plan) : (l.got > 0 ? 100 : 0);
-    return `<div class="lg-bud"><div class="lg-bud-t"><a class="lg-bud-n" href="#/log/cat:${encodeURIComponent(l.name)}">${H(l.name)}</a><span class="lg-bud-v">${amt(l.got, over ? 'lg-out' : '')} of <span class="lg-bud-in"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" class="lg-num lg-amt" value="${H(fmt(l.plan).replace('₹', ''))}" data-bud="${l.i}" aria-label="Budget for ${H(l.name)}, in rupees" size="${Math.max(3, fmt(l.plan).length - 1)}"></span></span></div><div class="lg-bar is-s"><i class="${over ? '' : 'is-ink'}" style="width:${p}%"></i></div><div class="lg-bud-s">${over ? 'Over by ' + H(fmt(l.got - l.plan)) : l.plan > 0 ? H(fmt(l.plan - l.got)) + ' left' : 'No budget set'}</div></div>` };
-  return `<section class="lg-card is-pad"><div class="lg-ch"><h2>Budget</h2><button type="button" class="lg-link" onclick="openBudgetModal()">Edit the plan</button></div>
+  const row = (l) => { const over = l.got > l.plan && l.plan > 0, p = l.plan > 0 ? pct(l.got, l.plan) : (l.got > 0 ? 100 : 0), k = 'bud:' + canon(l.name), open = isOpen(k);
+    return `<div class="lg-bud${open ? ' is-open' : ''}"><div class="lg-bud-t"><button type="button" class="lg-bud-n" data-a="bud-open" data-v="${H(k)}" aria-expanded="${open}" aria-label="${H(l.name)}. ${open ? 'Hide' : 'Show'} the entries">${ico('down', 'lg-fold-c')}<span>${H(l.name)}</span></button><span class="lg-bud-v">${amt(l.got, over ? 'lg-out' : '')} of <span class="lg-bud-in"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" class="lg-num lg-amt" value="${H(fmt(l.plan).replace('₹', ''))}" data-bud="${l.i}" aria-label="Budget for ${H(l.name)}, in rupees" size="${Math.max(3, fmt(l.plan).length - 1)}"></span></span></div><div class="lg-bar is-s"><i class="${over ? '' : 'is-ink'}" style="width:${p}%"></i></div><div class="lg-bud-s">${over ? 'Over by ' + H(fmt(l.got - l.plan)) : l.plan > 0 ? H(fmt(l.plan - l.got)) + ' left' : 'No budget set'}</div>${open ? catDrop(m, l.name) : ''}</div>` };
+  const xrow = (x) => { const k = 'bud:' + canon(x.name), open = isOpen(k); return `<div class="lg-bud is-x${open ? ' is-open' : ''}"><div class="lg-bud-t"><button type="button" class="lg-bud-n" data-a="bud-open" data-v="${H(k)}" aria-expanded="${open}">${ico('down', 'lg-fold-c')}<span>${H(x.name)}</span></button><span class="lg-bud-v">${amt(x.got)}</span></div><div class="lg-bud-s">Spent under a name the plan does not have</div>${open ? catDrop(m, x.name) : ''}</div>` };
+  // fixed costs and savings, line by line
+  const kv = (n, got, pl, meta) => `<div class="lg-kv2"><span class="lg-row-t"><span class="lg-row-n">${H(n)}</span>${meta ? `<span class="lg-row-m">${H(meta)}</span>` : ''}</span><span class="lg-kv2-v">${amt(got, pl > 0 && got >= pl ? 'lg-in' : '')}<small>of ${H(fmt(pl))}</small></span></div>`;
+  const fixedRows = (BG.fixed || []).map((x) => kv(x.name, rnd(rpBgVal(act.fixed[x.name])), rnd(x.amount), '')).join('') + Object.keys(act.extraFixed || {}).map((k) => kv(k, rnd(act.extraFixed[k]), 0, 'Paid, but not a line in the plan')).join('');
+  const saveRows = (BG.savings || []).map((x) => { const v = act.savings[x.name] || {}; return kv(x.name, rnd(rpBgVal(v)), rnd(x.amount), v.src === 'ticked' ? 'Marked as done' : v.src === 'logged' ? 'Logged' : 'Not done yet') }).join('');
+  const edit = `<div class="lg-drop-f"><span></span><button type="button" class="lg-link" onclick="openBudgetModal()">Edit these lines</button></div>`;
+  const fHead = (n, m2, a) => `<span class="lg-row-t"><span class="lg-row-n">${n}</span><span class="lg-row-m">${m2}</span></span>${a}`;
+  const inc = rnd(+BG.income || 0), got = rnd(B.s.inc), spendPlan = rnd(totalCatBudget()), fixedPlan = rnd(plan('fixed')), savePlan = rnd(plan('savings')), free = inc - spendPlan - fixedPlan - savePlan;
+  return `<section class="lg-card is-pad" id="lg-sec-plan"><div class="lg-ch"><h2>Budget plan</h2><button type="button" class="lg-link" onclick="openBudgetModal()">Edit the plan</button></div>
+<div class="lg-plan"><button type="button" class="lg-plan-t" onclick="openBudgetModal()"><span class="lg-lab">Income planned</span>${amtS(inc, 'lg-plan-n')}<small>${amt(got)} in so far</small></button><div class="lg-plan-t"><span class="lg-lab">Spending</span>${amtS(spendPlan, 'lg-plan-n')}<small>${amt(rnd(B.s.exp))} used</small></div><div class="lg-plan-t"><span class="lg-lab">Fixed</span>${amtS(fixedPlan, 'lg-plan-n')}<small>${amt(sum(act.fixed) + sum(act.extraFixed))} paid</small></div><div class="lg-plan-t"><span class="lg-lab">Put away</span>${amtS(savePlan, 'lg-plan-n')}<small>${amt(sum(act.savings))} done</small></div></div>
+${inc > 0 ? `<p class="lg-p">${free >= 0 ? `The plan leaves <b class="lg-amt">${H(fmt(free))}</b> of your planned income with no job.` : `The plan is <b class="lg-amt lg-out">${H(fmt(-free))}</b> more than your planned income.`}</p>` : ''}
+<span class="lg-lab lg-plan-l">Spending lines · tap one to see its entries</span>
 ${B.lines.length ? B.lines.map(row).join('') : `<div class="lg-empty">No spending lines in the budget yet.<button type="button" class="lg-btn is-flat" onclick="openBudgetModal()">Set a budget</button></div>`}
-${B.extra.length ? `<div class="lg-bud-x"><span class="lg-lab">Not in the budget</span>${B.extra.map((x) => `<a class="lg-row" href="#/log/cat:${encodeURIComponent(x.name)}"><span class="lg-row-t"><span class="lg-row-n">${H(x.name)}</span><span class="lg-row-m">Spent under a name the plan does not have</span></span>${amt(x.got, 'lg-row-a')}</a>`).join('')}</div>` : ''}
-<a class="lg-row" href="#/page/budget"><span class="lg-row-t"><span class="lg-row-n">Fixed costs</span><span class="lg-row-m">${amt(sum(act.fixed) + sum(act.extraFixed))} paid of ${amt(plan('fixed'))} planned</span></span>${ico('right', 'lg-chev')}</a>
-<a class="lg-row" href="#/page/budget"><span class="lg-row-t"><span class="lg-row-n">Saving and investing</span><span class="lg-row-m">${amt(sum(act.savings))} done of ${amt(plan('savings'))} planned</span></span>${ico('right', 'lg-chev')}</a></section>`;
+${B.extra.length ? `<span class="lg-lab lg-plan-l">Not in the budget</span>${B.extra.map(xrow).join('')}` : ''}
+${fold('plan:fixed', fHead('Fixed costs', `${amt(sum(act.fixed) + sum(act.extraFixed))} paid of ${amt(fixedPlan)} planned`, ''), (fixedRows || '<div class="lg-empty">No fixed lines in the plan yet.</div>') + edit)}
+${fold('plan:save', fHead('Saving and investing', `${amt(sum(act.savings))} done of ${amt(savePlan)} planned`, ''), (saveRows || '<div class="lg-empty">No saving lines in the plan yet.</div>') + edit)}
+<a class="lg-link lg-catmore" href="#/page/budget">The earlier budget page</a></section>`;
 }
 // Everyday spending by category, biggest first, each with its share of the total
 function catReview(m) {
   const s = monthStats(m), ks = Object.keys(s.cats).filter((k) => s.cats[k] > 0), tot = ks.reduce((t, k) => t + s.cats[k], 0);
   return ks.map((k) => { const v = rnd(s.cats[k]); return { name: k, v, share: tot > 0 ? Math.round(v / tot * 100) : 0 } }).sort((a, b) => b.v - a.v);
 }
-function catRows(rows, max) {
+function catRows(rows, max, m) {
   const top = rows.length ? rows[0].v : 0;
-  return rows.slice(0, max || rows.length).map((r) => `<a class="lg-catrow" href="#/log/cat:${encodeURIComponent(r.name)}" aria-label="${H(r.name)}, ${H(fmt(r.v))}, ${r.share} percent of everyday spending"><span class="lg-catrow-n">${H(r.name)}</span><span class="lg-bar"><i style="width:${Math.max(2, pct(r.v, top))}%"></i></span>${amt(r.v, 'lg-catrow-a')}<span class="lg-catrow-d">${r.share}%</span></a>`).join('');
+  return rows.slice(0, max || rows.length).map((r) => { const k = 'cat:' + canon(r.name), open = isOpen(k); return `<button type="button" class="lg-catrow" data-a="bud-open" data-v="${H(k)}" aria-expanded="${open}" aria-label="${H(r.name)}, ${H(fmt(r.v))}, ${r.share} percent of everyday spending. ${open ? 'Hide' : 'Show'} the entries"><span class="lg-catrow-n">${H(r.name)}</span><span class="lg-bar"><i style="width:${Math.max(2, pct(r.v, top))}%"></i></span>${amt(r.v, 'lg-catrow-a')}<span class="lg-catrow-d">${r.share}%</span></button>${open ? catDrop(m, r.name) : ''}` }).join('');
 }
 function catCard(m, max) {
   const rows = catReview(m), tot = rows.reduce((t, r) => t + r.v, 0), more = max && rows.length > max ? rows.length - max : 0;
-  return `<section class="lg-card is-pad"><div class="lg-ch"><h2>Where it went</h2><span class="lg-sub">everyday spending · ${H(mon3(m))}</span></div>${rows.length ? catRows(rows, max) + `<div class="lg-cat-f"><span>${plural(rows.length, 'category', 'categories')} · <b class="lg-num lg-amt">${H(fmt(tot))}</b> in all</span><a class="lg-link" href="#/month">${more ? more + ' more in the budget' : 'against the budget'}</a></div>` : `<div class="lg-empty">No everyday spending logged in ${H(monthName(m))}.<button type="button" class="lg-btn is-flat" data-a="log">Log a spend</button></div>`}</section>`;
+  return `<section class="lg-card is-pad"><div class="lg-ch"><h2>Where it went</h2><span class="lg-sub">everyday spending · ${H(mon3(m))}</span></div>${rows.length ? catRows(rows, max, m) + `<div class="lg-cat-f"><span>${plural(rows.length, 'category', 'categories')} · <b class="lg-num lg-amt">${H(fmt(tot))}</b> in all</span><a class="lg-link" href="#/month">${more ? more + ' more in the budget' : 'against the budget'}</a></div>` : `<div class="lg-empty">No everyday spending logged in ${H(monthName(m))}.<button type="button" class="lg-btn is-flat" data-a="log">Log a spend</button></div>`}</section>`;
 }
 // One sentence, worked out from the month. Shown only once the month has 14 days of entries.
 function insight(m) {
@@ -20742,7 +20976,8 @@ VIEWS.month = {
     if (!MV.day || MV.day.slice(0, 7) !== m) { const t = td(); if (m === cm()) MV.day = t; else { const ds = monthStats(m).f.map((e) => e.date).sort(); MV.day = ds.length ? ds[ds.length - 1] : '' } }
     return `<h1 class="lg-h1">${H(monthName(m))}<small>${H(monthSub(m))}</small></h1><div class="lg-grid"><div class="lg-stack lg-c5">${calCard(m)}${dayCard(m)}${insight(m)}</div><div class="lg-stack lg-c7">${budgetCard(m)}</div></div>`;
   },
-  after() {
+  after(arg) {
+    if (arg === 'plan') jumpTo('lg-sec-plan');
     E.main.querySelectorAll('input[data-bud]').forEach((inp) => {
       const save = () => { const i = +inp.dataset.bud, l = (BG.variable || [])[i]; if (!l) return; const v = toP(inp.value); if (!(v >= 0) || rnd(v) === rnd(l.amount)) return; const was = l.amount; l.amount = v; S(K.bg, BG); ST.need = true; toast('Budget for ' + l.name + ' is now ' + fmt(v), null, 'Undo', () => { const x = (BG.variable || [])[i]; if (x) { x.amount = was; S(K.bg, BG); renderAll() } }, 5000); renderAll() };
       inp.addEventListener('change', save);
@@ -20753,6 +20988,7 @@ VIEWS.month = {
   }
 };
 Object.assign(ACT, {
+  'bud-open': (v) => { FOLD[v] = !isOpen(v); render() },
   'month-day': (v) => { MV.day = v; if (ST.sec !== 'month') go('month'); else render() },
   'month-logday': () => { openLog(); if (MV.day) { LS.date = MV.day; logPaintAll() } },
   'month-tints': () => {
@@ -20777,17 +21013,17 @@ function billSel() {
   return best;
 }
 function owedToYou(m) {
-  let inv = [], S = { owed: 0, overdue: 0, dueNow: 0, splits: 0, splitN: 0 }, L = { flatRows: [] };
-  try { inv = AG.clients.filter((c) => c && isActiveClient(c) && (+c.amount || 0) > 0 && !isClientPaid(c, m)) } catch (e) { }
-  try { S = rpOwedStats(); L = lendLive() } catch (e) { }
-  const invAmt = inv.reduce((t, c) => t + (+c.amount || 0), 0);
-  return { inv, invAmt: rnd(invAmt), lend: rnd(S.owed), overdue: rnd(S.overdue), people: (L.flatRows || []).length + (S.splitN || 0), total: rnd(invAmt + S.owed) };
+  let inv = [], S = { owed: 0 }, P = [];
+  try { inv = invoices(m).filter((x) => !x.paid) } catch (e) { }
+  try { S = rpOwedStats(); P = lendPeople() } catch (e) { }
+  const invAmt = inv.reduce((t, x) => t + x.amt, 0), overdue = P.reduce((t, p) => t + p.behind, 0);
+  return { inv, invAmt: rnd(invAmt), lend: rnd(S.owed), overdue: rnd(overdue), people: P.filter((p) => p.left > 0).length, total: rnd(invAmt + S.owed) };
 }
 function billTiles(m) {
   const all = billItems(m), open = all.filter((r) => r.open), paid = all.filter((r) => r.st === 'paid').length, due = open.reduce((s, r) => s + r.amt, 0), O = owedToYou(m);
-  const oSub = [O.inv.length ? plural(O.inv.length, 'invoice') : '', O.overdue > 0 ? short(O.overdue) + ' overdue' : (O.people ? plural(O.people, 'person', 'people') : '')].filter(Boolean).join(' · ') || 'Nobody owes you';
+  const oSub = [O.inv.length ? plural(O.inv.length, 'invoice') : '', O.overdue > 0 ? short(O.overdue) + ' lent and overdue' : (O.people ? plural(O.people, 'person', 'people') : '')].filter(Boolean).join(' · ') || 'Nobody owes you';
   return `<div class="lg-g2"><a class="lg-tint is-due" href="#/bills" data-a="bills-top"><span class="lg-lab">Still due · ${H(mon3(m))}</span>${amt(due, 'lg-tint-n')}<span class="lg-tint-s">${open.length ? plural(open.length, 'bill') + ' left' : 'All paid'}${paid ? ' · ' + paid + ' paid' : ''}</span></a>
-<a class="lg-tint is-wealth" href="${O.inv.length ? '#/clients' : '#/page/flat'}"><span class="lg-lab">Owed to you</span>${amtS(O.total, 'lg-tint-n')}<span class="lg-tint-s">${H(oSub)}</span></a></div>`;
+<a class="lg-tint is-wealth" href="#/bills/lending"><span class="lg-lab">Owed to you</span>${amtS(O.total, 'lg-tint-n')}<span class="lg-tint-s">${H(oSub)}</span></a></div>`;
 }
 function billList(m) {
   const sort = sortPref('bills', 'date'), ord = { due: 0, auto: 1, skipped: 2, paid: 3 };
@@ -20797,7 +21033,10 @@ function billList(m) {
   const row = (r) => r.kind === 'emi' && r.i >= 0 ? billRow(r, { tag: true }).replace(/onclick="[^"]*"/, `data-a="bill-emi" data-v="${r.i}" aria-pressed="${r.i === sel}"`) : billRow(r, { tag: true });
   let miss = []; try { miss = upcomingCharges().missing || [] } catch (e) { }
   const missRows = miss.map((x) => `<button type="button" class="lg-row" onclick="${x.kind === 'emi' ? 'editEMI' : 'editSub'}(${+x.i})"><span class="lg-chip-d is-plain"><small>day</small><b>?</b></span><span class="lg-row-t"><span class="lg-row-n">${H(x.name)}</span><span class="lg-row-m">No day of the month is set, so it cannot be placed</span></span><span class="lg-row-r">${amt(((x.kind === 'emi' ? EMIS : SUBS)[x.i] || {}).amount || 0, 'lg-row-a')}<span class="lg-tag lg-due">set a day</span></span></button>`).join('');
-  return `<section class="lg-card" id="lg-bill-list"><div class="lg-ch"><h2>${m === cm() ? 'This month' : H(monthName(m))}</h2><button type="button" class="lg-link" data-a="bill-sort" aria-label="Sort, now ${H((BILL_SORTS.find((s) => s[0] === sort) || BILL_SORTS[0])[1])}">${H((BILL_SORTS.find((s) => s[0] === sort) || BILL_SORTS[0])[1])}</button></div>${rows.map(row).join('')}${missRows}${rows.length || miss.length ? '' : `<div class="lg-empty">No bills are set up yet.<button type="button" class="lg-btn is-flat" data-a="bill-add">Add a bill</button></div>`}</section>`;
+  const todo = rows.filter((r) => r.st !== 'paid'), paid = rows.filter((r) => r.st === 'paid'), paidAmt = paid.reduce((t, r) => t + r.amt, 0), todoAmt = todo.filter((r) => r.open).reduce((t, r) => t + r.amt, 0);
+  const sl = (BILL_SORTS.find((x) => x[0] === sort) || BILL_SORTS[0])[1];
+  const paidFold = paid.length ? fold('bills:paid:' + m, `<span class="lg-chip-i is-in">${ico('check')}</span><span class="lg-row-t"><span class="lg-row-n">${plural(paid.length, 'bill')} already paid</span><span class="lg-row-m">Tap to see them</span></span>${amt(paidAmt, 'lg-row-a')}`, paid.map(row).join('')) : '';
+  return `<section class="lg-card" id="lg-bill-list"><div class="lg-ch"><h2>${m === cm() ? 'This month' : H(monthName(m))}</h2><span class="lg-sub">${todo.length ? amt(todoAmt) + ' still to go out' : rows.length ? 'all paid' : ''}</span><span class="lg-grow"></span><button type="button" class="lg-link" data-a="bill-sort" aria-label="Sort, now ${H(sl)}">${H(sl)}</button></div>${todo.map(row).join('')}${missRows}${rows.length && !todo.length && !miss.length ? `<div class="lg-empty is-good">Nothing left to pay in ${H(monthName(m))}.</div>` : ''}${paidFold}${rows.length || miss.length ? '' : `<div class="lg-empty">No bills are set up yet.<button type="button" class="lg-btn is-flat" data-a="bill-add">Add a bill</button></div>`}</section>`;
 }
 // The payoff card for one EMI, from its start month, end month and day
 function emiPayoff(i, m) {
@@ -20818,19 +21057,112 @@ function payoffCard(m) {
 <div class="lg-seg2" role="img" aria-label="${P.total ? P.paidN + ' of ' + P.total + ' paid' : P.leftN + ' payments left'}"><i class="on is-due" style="flex:${p == null ? 50 : Math.max(p, 1)}"></i>${p == null || p < 100 ? `<i style="flex:${p == null ? 50 : 100 - p}"></i>` : ''}</div>
 <div class="lg-hero-f"><span>${amt(P.left)} left · ${P.total ? P.paidN + ' of ' + P.total + ' paid' : plural(P.leftN, 'payment') + ' to go'}</span><b class="lg-po-free">${P.done ? 'paid off' : 'free on ' + H(freeTxt)}</b></div></section>`;
 }
-function lendCard() {
-  const now = cm(), rows = [];
-  (FLAT.people || []).forEach((p, pi) => (p && p.items || []).forEach((it, ii) => {
-    if (!isMonthStr(it.startMonth) || !isMonthStr(it.endMonth)) { rows.push({ pi, ii, name: p.name || 'Someone', label: it.label || '', meta: 'No months set', bal: 0, tag: 'set the months' }); return }
-    const ms = genMonths(it.startMonth, it.endMonth), a = +it.amount || 0, got = ms.filter((x) => it.payments && it.payments[x]).length, dueN = ms.filter((x) => x <= now && !(it.payments && it.payments[x])).length, later = ms.length - got - dueN;
-    rows.push({ pi, ii, name: p.name || 'Someone', label: it.label || '', meta: `${mon3(it.startMonth)} ${it.startMonth.slice(0, 4)} to ${mon3(it.endMonth)} ${it.endMonth.slice(0, 4)} · ${fmt(a)} a month · ${got} of ${ms.length} in`, bal: rnd(a * dueN), later: rnd(a * later), tag: dueN ? (dueN > 1 ? dueN + ' months owed' : 'owed now') : later ? 'up to date' : 'settled' });
-  }));
-  let splits = []; try { splits = splitsOwed() } catch (e) { }
-  const sRows = splits.map((e) => { const sp = splitOf(e); return `<button type="button" class="lg-row" onclick="openEditEntry(${J(e.id)})"><span class="lg-chip-i is-wealth">${H(String(sp.who).slice(0, 2).toUpperCase())}</span><span class="lg-row-t"><span class="lg-row-n">${H(sp.who)}</span><span class="lg-row-m">Their share of ${H(String(e.note || e.who || 'a bill'))} · ${H(niceDate(e.date))}</span></span><span class="lg-row-r">${amt(sp.amt, 'lg-row-a')}<span class="lg-tag lg-wealth">split</span></span></button>` }).join('');
-  const pRows = rows.map((r) => `<button type="button" class="lg-row" data-a="lend-open" data-v="${r.pi}-${r.ii}"><span class="lg-chip-i is-wealth">${H(String(r.name).slice(0, 2).toUpperCase())}</span><span class="lg-row-t"><span class="lg-row-n">${H(r.name)}${r.label ? ' · ' + H(r.label) : ''}</span><span class="lg-row-m">${H(r.meta)}</span></span><span class="lg-row-r">${amt(r.bal, 'lg-row-a')}<span class="lg-tag ${r.bal > 0 ? 'lg-out' : 'lg-in'}">${H(r.tag)}</span></span></button>`).join('');
-  const x = rnd(+(AUTO && AUTO.lendX) || 0);
-  return `<section class="lg-card"><div class="lg-ch"><h2>Lending</h2><button type="button" class="lg-link" onclick="openFlatEdit()">Edit people</button></div>${pRows}${sRows}${x > 0 ? `<a class="lg-row" href="#/page/flat"><span class="lg-row-t"><span class="lg-row-n">Other money lent</span><span class="lg-row-m">Kept as one figure on the Lending page</span></span>${amt(x, 'lg-row-a')}</a>` : ''}${rows.length || splits.length || x > 0 ? '' : `<div class="lg-empty">Nobody owes you anything right now.<button type="button" class="lg-btn is-flat" onclick="addFlatPerson()">Add a person</button></div>`}</section>`;
+// ---------- lending, person by person. Every figure comes from the same people, amounts and month ticks as before.
+// One thing is new: an item can be marked "not sure when", so it stops being called overdue. It is still owed and still counted.
+function lendPeople() {
+  const now = cm(), out = [], low = (x) => String(x || '').trim().toLowerCase();
+  (FLAT.people || []).forEach((p, pi) => {
+    if (!p) return; const items = [];
+    (p.items || []).forEach((it, ii) => {
+      if (!it) return;
+      const a = rnd(it.amount), ok = isMonthStr(it.startMonth) && isMonthStr(it.endMonth), ms = ok ? genMonths(it.startMonth, it.endMonth) : [], tick = (x) => !!(it.payments && it.payments[x]);
+      const un = ms.filter((x) => !tick(x)), wait = !!it.open;
+      items.push({ pi, ii, it, a, ok, ms, tick, wait, once: ms.length === 1, paidN: ms.length - un.length, leftN: un.length, behind: wait ? [] : un.filter((x) => x < now), now: wait ? [] : un.filter((x) => x === now), got: a * (ms.length - un.length), left: a * un.length, owed: a * un.filter((x) => x <= now).length });
+    });
+    const t = (k) => items.reduce((s, x) => s + x[k], 0);
+    out.push({ pi, name: p.name || 'Someone', items, splits: [], left: t('left'), owed: t('owed'), got: t('got'), behind: items.reduce((s, x) => s + x.a * x.behind.length, 0) });
+  });
+  let sp = []; try { sp = splitsOwed() } catch (e) { }
+  sp.forEach((e) => { const x = splitOf(e); if (!x) return; let P = out.find((q) => low(q.name) === low(x.who)); if (!P) { P = { pi: -1, name: x.who, items: [], splits: [], left: 0, owed: 0, got: 0, behind: 0 }; out.push(P) } P.splits.push({ e, sp: x }); P.left += x.amt; P.owed += x.amt });
+  return out.sort((a, b) => b.left - a.left || String(a.name).localeCompare(String(b.name)));
 }
+function lendItem(x) {
+  const it = x.it, id = x.pi + '-' + x.ii, label = H(it.label || 'Untitled');
+  if (!x.ok) return `<div class="lg-li"><div class="lg-li-t"><b>${label}</b><span class="lg-pill is-due">no months set</span></div><div class="lg-li-m">Set a start and an end month so this can be followed.</div><div class="lg-li-a"><button type="button" class="lg-btn is-flat is-s" onclick="openFlatEdit()">Set the months</button></div></div>`;
+  const end = x.ms[x.ms.length - 1], done = x.leftN === 0;
+  const flag = `<button type="button" class="lg-btn is-flat is-s is-tick" data-a="lend-wait" data-v="${id}" aria-pressed="${x.wait}" title="Stops this being called overdue. It is still owed and still counted">Not sure when</button>`;
+  if (x.once) {
+    const m = x.ms[0], st = done ? ['received', 'is-in'] : x.wait ? ['no date, whenever', ''] : x.behind.length ? ['overdue since ' + mon3(m), 'is-out'] : x.now.length ? ['due this month', 'is-due'] : ['due in ' + monY(m), ''];
+    return `<div class="lg-li${done ? ' is-done' : ''}"><div class="lg-li-t"><b>${label}</b>${amt(x.a, 'lg-li-n')}</div><div class="lg-li-m"><span>One time · ${H(monY(m))}</span><span class="lg-pill ${st[1]}">${H(st[0])}</span></div><div class="lg-li-a"><button type="button" class="lg-btn is-s${done ? ' is-flat' : ' is-ink'}" data-a="lend-tick" data-v="${id}-${m}">${done ? 'Mark as not received' : 'Got it back'}</button>${done ? '' : flag}</div></div>`;
+  }
+  const st = done ? ['settled', 'is-in'] : x.wait ? ['no date, whenever', ''] : x.behind.length ? [plural(x.behind.length, 'month') + ' behind', 'is-out'] : x.now.length ? [mon3(x.now[0]) + ' due now', 'is-due'] : ['up to date', 'is-in'];
+  const now = cm(), chips = x.ms.map((m) => { const t = x.tick(m), c = t ? 'is-in' : (!x.wait && m < now) ? 'is-out' : (!x.wait && m === now) ? 'is-due' : ''; return `<button type="button" class="lg-mchip ${c}" data-a="lend-tick" data-v="${id}-${m}" aria-pressed="${t}" aria-label="${H(monthName(m))}: ${t ? 'received' : 'not received yet'}"><span>${mon3(m)}</span><small>${t ? 'in' : m < now && !x.wait ? 'late' : m === now && !x.wait ? 'due' : m.slice(2, 4)}</small></button>` }).join('');
+  return `<div class="lg-li${done ? ' is-done' : ''}"><div class="lg-li-t"><b>${label}</b><span class="lg-li-n">${amt(x.a)}<small> a month</small></span></div>
+<div class="lg-li-m"><span>${done ? 'All ' + x.ms.length + ' received' : `<b>${x.leftN} of ${x.ms.length}</b> EMIs left · ${amt(x.left)} to come · ends ${H(monY(end))}`}</span><span class="lg-pill ${st[1]}">${H(st[0])}</span></div>
+<div class="lg-bar is-s" role="img" aria-label="${x.paidN} of ${x.ms.length} received"><i class="is-in" style="width:${pct(x.paidN, x.ms.length)}%"></i></div>
+<div class="lg-mchips" role="group" aria-label="Tap a month once the money has come in">${chips}</div>${!done && (x.behind.length || x.wait) ? `<div class="lg-li-a">${flag}</div>` : ''}</div>`;
+}
+function lendPerson(P) {
+  const n = P.items.length + P.splits.length, clear = P.left <= 0;
+  const splits = P.splits.map(({ e, sp }) => `<div class="lg-li"><div class="lg-li-t"><b>${H(String(e.note || '').trim() || e.who || 'A bill')}</b>${amt(sp.amt, 'lg-li-n')}</div><div class="lg-li-m"><span>Their share of a bill you paid · ${H(niceDate(e.date))}</span><span class="lg-pill is-wealth">split</span></div><div class="lg-li-a"><button type="button" class="lg-btn is-ink is-s" onclick="splitBack(${J(e.id)})">Got it back</button><button type="button" class="lg-btn is-flat is-s" onclick="openEditEntry(${J(e.id)})">Open the entry</button></div></div>`).join('');
+  return `<article class="lg-lp${clear ? ' is-clear' : ''}"><header class="lg-lp-h"><span class="lg-chip-i ${clear ? 'is-in' : 'is-wealth'}">${H(initials(P.name))}</span><span class="lg-row-t"><span class="lg-row-n">${H(P.name)}</span><span class="lg-row-m">${plural(n, 'thing')}${P.got > 0 ? ' · ' + fmt(P.got) + ' received so far' : ''}</span></span><span class="lg-lp-f"><small>${clear ? 'settled up' : 'still owes'}</small>${clear ? '<b class="lg-in">All clear</b>' : amt(P.left, 'lg-lp-n')}${!clear && P.owed !== P.left ? `<small>${H(fmt(P.owed))} of it due by now</small>` : ''}</span></header>${P.items.map(lendItem).join('')}${splits}</article>`;
+}
+function lendCard() {
+  const P = lendPeople(), open = P.filter((p) => p.left > 0), clear = P.filter((p) => p.left <= 0 && (p.items.length || p.splits.length));
+  const x = rnd(+(AUTO && AUTO.lendX) || 0), owed = open.reduce((t, p) => t + p.owed, 0) + x, left = open.reduce((t, p) => t + p.left, 0) + x, late = open.reduce((t, p) => t + p.behind, 0);
+  const sub = !open.length && !x ? 'Nobody owes you anything right now' : `${amt(owed)} due by now${left > owed ? ' · ' + amt(left) + ' to come in all' : ''}${late > 0 ? ` · <span class="lg-out">${amt(late)} overdue</span>` : ''}`;
+  return `<section class="lg-card is-pad lg-lend" id="lg-sec-lending"><div class="lg-ch"><h2>Lending</h2><span class="lg-sub">${sub}</span><span class="lg-grow"></span><button type="button" class="lg-link" onclick="addFlatPerson()">Add a person</button><button type="button" class="lg-link" onclick="openFlatEdit()">Edit people</button></div>
+<div class="lg-lend-g">${open.map(lendPerson).join('')}</div>
+${x > 0 ? `<a class="lg-row" href="#/page/flat"><span class="lg-row-t"><span class="lg-row-n">Other money lent</span><span class="lg-row-m">Kept as one figure on the earlier Lending page</span></span>${amt(x, 'lg-row-a')}</a>` : ''}
+${clear.length ? fold('lend:clear', `<span class="lg-chip-i is-in">${ico('check')}</span><span class="lg-row-t"><span class="lg-row-n">Settled up</span><span class="lg-row-m">${H(clear.map((p) => p.name).join(', '))}</span></span>`, `<div class="lg-lend-g">${clear.map(lendPerson).join('')}</div>`) : ''}
+${open.length || clear.length || x > 0 ? '' : `<div class="lg-empty">Add someone and what they owe, and it is followed here month by month.<button type="button" class="lg-btn is-flat" onclick="addFlatPerson()">Add a person</button></div>`}</section>`;
+}
+
+// ---------- cards: what each one wants paid, by when, and what is building on the next bill
+function cardRows() {
+  const m = cm(), t = td(); let bills = [];
+  try { bills = pfCardBills(m).concat(pfCardBills(ymAdd(m, 1))) } catch (e) { }
+  return tryV(() => activeCards(), []).map((c) => {
+    const L = tryV(() => cardLedger(c), null) || {}, b = bills.find((x) => x.c.id === c.id && !x.full && x.cy && x.cy.due), due = b ? b.cy.due : '';
+    return { c, due, days: due ? daysBetween(t, due) : null, pay: rnd(L.dueNow), next: rnd(L.building), all: rnd(L.toPay), limit: rnd(c.limit) };
+  });
+}
+function cardsCard(o) {
+  o = o || {}; const rows = cardRows(), tot = rows.reduce((t, r) => t + r.pay, 0);
+  const row = (r) => {
+    const when = r.pay > 0 ? (r.due ? `pay by ${niceDate(r.due)} · ${r.days < 0 ? 'overdue' : r.days === 0 ? 'today' : 'in ' + plural(r.days, 'day')}` : 'billed, no due date set') : 'nothing to pay right now';
+    const used = r.limit > 0 ? pct(Math.max(0, r.all), r.limit) : null;
+    return `<div class="lg-cc"><a class="lg-cc-b" href="#/page/cards" aria-label="${H(r.c.name)}. Open cards"><span class="lg-chip-i ${r.pay > 0 ? (r.days != null && r.days <= 5 ? 'is-due' : 'is-plain') : 'is-in'}">${ico('card')}</span><span class="lg-row-t"><span class="lg-row-n">${H(r.c.name)}${r.c.last4 ? `<em>•••• ${H(r.c.last4)}</em>` : ''}</span><span class="lg-row-m${r.pay > 0 && r.days != null && r.days < 0 ? ' lg-out' : ''}">${H(when)}</span><span class="lg-row-m">${r.next > 0 ? fmt(r.next) + ' on the next bill so far' : 'Nothing on the next bill yet'}${used != null ? ' · ' + used + '% of the limit used' : ''}</span></span></a><span class="lg-row-r">${amt(r.pay, 'lg-row-a')}${r.pay > 0 ? `<button type="button" class="lg-btn is-ink is-s" onclick="openPay(${J(r.c.id)})">Pay</button>` : '<span class="lg-tag lg-in">clear</span>'}</span>${used != null ? `<div class="lg-bar is-s" role="img" aria-label="${used} percent of the limit used"><i class="${used >= 80 ? '' : 'is-ink'}" style="width:${Math.max(1, used)}%"></i></div>` : ''}</div>`;
+  };
+  return `<section class="lg-card is-pad" id="lg-sec-cards"><div class="lg-ch"><h2>Cards</h2><span class="lg-sub">${rows.length ? (tot > 0 ? amt(tot) + ' to pay' : 'nothing to pay') : ''}</span><span class="lg-grow"></span><a class="lg-link" href="#/page/cards">${o.short ? 'open' : 'Statements and past bills'}</a></div>${rows.map(row).join('') || `<div class="lg-empty">No cards yet. Add one and its bill and due date are followed here.<button type="button" class="lg-btn is-flat" onclick="openCardsManager(true)">Add a card</button></div>`}${rows.length && !o.short ? `<div class="lg-actions"><button type="button" class="lg-btn is-flat" onclick="openCardsManager()">Edit cards</button><a class="lg-btn is-flat" href="#/page/cards">Import a statement</a></div>` : ''}</section>`;
+}
+
+// ---------- EMIs, subscriptions and yearly renewals: the standing list, apart from this month's dates.
+// Three figures on top. Tap one and its list shows under it.
+const RC = { tab: 'emi' };
+function recurCard() {
+  const now = cm(), src = (x) => x.card ? cardLabel(x.card) + ' card' : 'from the bank';
+  const emis = EMIS.map((e, i) => ({ e, i, P: tryV(() => emiPayoff(i, now), null) })).filter((x) => x.e && (+x.e.amount || 0) > 0 && !(isMonthStr(x.e.end) && x.e.end < now) && !(isMonthStr(x.e.start) && x.e.start > now) && !(x.P && x.P.done));
+  emis.sort((a, b) => String((a.e.end || '9999')).localeCompare(String(b.e.end || '9999')));
+  const eTot = emis.reduce((t, x) => t + rnd(x.e.amount), 0), eLeft = emis.reduce((t, x) => t + (x.P && !x.P.open ? x.P.left : 0), 0);
+  const subs = SUBS.map((x, i) => ({ x, i })).filter((r) => r.x && (+r.x.amount || 0) > 0).sort((a, b) => (+b.x.amount || 0) - (+a.x.amount || 0)), sTot = subs.reduce((t, r) => t + rnd(r.x.amount), 0);
+  const Y = +now.slice(0, 4), yrs = tryV(() => yrList(), []).filter((y) => +y.amount > 0), yTot = yrs.reduce((t, y) => t + rnd(y.amount), 0);
+  const tab = RC.tab === 'sub' || RC.tab === 'yr' ? RC.tab : 'emi';
+  const tile = (k, tone, lab, a, sub) => `<button type="button" class="lg-rt ${tone}" data-a="recur-tab" data-v="${k}" aria-pressed="${tab === k}"><span class="lg-lab">${lab}</span>${amt(a, 'lg-rt-n')}<small>${sub}</small></button>`;
+  const row = (attr, chip, n, meta, bar, a, tag) => `<button type="button" class="lg-em" ${attr}>${chip}<span class="lg-row-t"><span class="lg-row-n">${n}</span><span class="lg-row-m">${meta}</span>${bar || ''}</span><span class="lg-row-r">${amt(a, 'lg-row-a')}${tag ? `<span class="lg-tag lg-mute">${tag}</span>` : ''}</span></button>`;
+  const num = (b, sm, tone) => `<span class="lg-chip-d is-n ${tone}"><b>${b}</b><small>${sm}</small></span>`;
+  let line, list, add;
+  if (tab === 'emi') {
+    const first = emis.find((x) => x.P && !x.P.open);
+    line = emis.length ? `<b class="lg-amt">${H(fmt(eLeft))}</b> still to pay${first ? ' · the next one ends ' + H(monY(first.e.end)) : ''}` : '';
+    list = emis.map(({ e, i, P }) => { const open = !P || P.open, n = open ? 0 : P.leftN;
+      return row(`onclick="editEMI(${i})" aria-label="${H(e.name || 'EMI')}. Edit"`, num(open ? '?' : n, 'left', open ? 'is-plain' : n <= 3 ? 'is-in' : n <= 12 ? 'is-due' : 'is-plain'), H(e.name || 'EMI'), (open ? 'no end month set' : (n === 1 ? 'last one' : 'ends ' + H(monY(e.end)))) + ' · ' + H(src(e)), !open && P.total ? `<span class="lg-bar is-s" role="img" aria-label="${P.paidN} of ${P.total} paid"><i class="is-due" style="width:${Math.max(2, pct(P.paidN, P.total))}%"></i></span>` : '', e.amount, open ? 'a month' : H(fmt(P.left)) + ' to go') }).join('') || '<div class="lg-empty">No EMIs are running.</div>';
+    add = ['Add an EMI', 'openEMIAdd()'];
+  } else if (tab === 'sub') {
+    line = subs.length ? `<b class="lg-amt">${H(fmt(sTot * 12))}</b> over a year` : '';
+    list = subs.map(({ x, i }) => row(`onclick="editSub(${i})" aria-label="${H(x.name || 'Subscription')}. Edit"`, num(clampDay(x.day) || '?', 'day', 'is-plain'), H(x.name || 'Subscription'), H(src(x)), '', x.amount, 'a month')).join('') || '<div class="lg-empty">No subscriptions yet.</div>';
+    add = ['Add a subscription', 'openEMIAdd()'];
+  } else {
+    line = yrs.length ? `<b class="lg-amt">${H(fmt(Math.round(yTot / 12)))}</b> a month if you spread it over the year` : '';
+    list = yrs.map((y) => { const d = tryV(() => yrDateIn(y, Y), ''), paid = (+y.done || 0) >= Y; return row(`onclick="openYearly(${J(y.id)})" aria-label="${H(y.name || 'Renewal')}. Edit"`, d ? dateChip(d, paid ? 'is-in' : 'is-plain') : num('?', 'date', 'is-plain'), H(y.name || 'Renewal'), d ? 'renews ' + H(niceDate(d)) : 'once a year', '', y.amount, paid ? 'paid for ' + Y : 'a year') }).join('') || '<div class="lg-empty">Nothing renews once a year yet.</div>';
+    add = ['Add a yearly renewal', 'openYearly(-1)'];
+  }
+  return `<section class="lg-card is-pad" id="lg-sec-emis"><div class="lg-ch"><h2>EMIs and subscriptions</h2><span class="lg-sub">${amt(eTot + sTot)} a month</span></div>
+<div class="lg-rts" role="group" aria-label="Which list to show">${tile('emi', 'is-due', 'EMIs', eTot, plural(emis.length, 'loan'))}${tile('sub', 'is-wealth', 'Subscriptions', sTot, subs.length + ' running')}${tile('yr', 'is-in', 'Yearly', yTot, plural(yrs.length, 'renewal'))}</div>
+${line ? `<p class="lg-p lg-rt-s">${line}</p>` : ''}<div class="lg-ems">${list}</div>
+<div class="lg-drop-f"><a class="lg-link" href="#/page/emis:recurring">the earlier page</a><button type="button" class="lg-link" onclick="${add[1]}">${add[0]}</button></div></section>`;
+}
+ACT['recur-tab'] = (v) => { RC.tab = v; render() };
 function fixedLine() {
   let f = 0; try { f = emisThisMonth(ST.m) + subsThisMonth() } catch (e) { }
   const inc = +BG.income || 0;
@@ -20842,8 +21174,11 @@ VIEWS.bills = {
   pinHtml: () => payoffCard(ST.m),
   render() {
     const m = ST.m, po = payoffCard(m);
-    return `<h1 class="lg-h1">Bills and EMIs<small>${H(fixedLine())}</small><button type="button" class="lg-btn is-ink lg-h1-a" data-a="bill-add">${ico('plus')}Add a bill</button></h1>${po ? `<div class="lg-grid"><div class="lg-c7">${billTiles(m)}</div><div class="lg-c5 lg-deskonly lg-fill lg-rowfill">${po}</div><div class="lg-c7">${billList(m)}</div><div class="lg-c5">${lendCard()}</div></div>` : `<div class="lg-grid"><div class="lg-stack lg-c7">${billTiles(m)}${billList(m)}</div><div class="lg-stack lg-c5">${lendCard()}</div></div>`}`;
-  }
+    return `<h1 class="lg-h1">Bills and EMIs<small>${H(fixedLine())}</small><button type="button" class="lg-btn is-ink lg-h1-a" data-a="bill-add">${ico('plus')}Add a bill</button></h1>
+<div class="lg-grid">${po ? `<div class="lg-c7">${billTiles(m)}</div><div class="lg-c5 lg-deskonly lg-fill lg-rowfill">${po}</div>` : `<div class="lg-c7">${billTiles(m)}</div>`}
+<div class="lg-stack lg-c7">${billList(m)}${lendCard()}</div><div class="lg-stack lg-c5">${cardsCard()}${recurCard()}</div></div>`;
+  },
+  after(arg) { if (arg === 'cards' || arg === 'emis' || arg === 'lending') jumpTo('lg-sec-' + arg) }
 };
 Object.assign(ACT, {
   'bills-top': () => { const l = $('lg-bill-list'); if (l) l.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }) },
@@ -20854,15 +21189,10 @@ Object.assign(ACT, {
     const row = (n, m, fn) => `<button type="button" class="lg-row" data-a="run" data-fn="${fn}"><span class="lg-row-t"><span class="lg-row-n">${n}</span><span class="lg-row-m">${m}</span></span>${ico('right', 'lg-chev')}</button>`;
     openSheet(`${sheetHead('Add a bill')}<section class="lg-card">${row('EMI or subscription', 'A loan instalment, or something charged every month', 'openEMIAdd()')}${row('Yearly renewal', 'Insurance, a domain, a membership', 'openYearly(-1)')}${row('Credit card', 'So its bill and due date are tracked', 'openCardsManager(true)')}${row('Someone who owes you', 'A loan to a friend, or their share of a bill', 'addFlatPerson()')}</section>`, { label: 'Add a bill', id: 'billadd' });
   },
-  // one lent item: tick each month off as it comes in
-  'lend-open': (v) => {
-    const [pi, ii] = String(v).split('-').map(Number), p = (FLAT.people || [])[pi], it = p && p.items && p.items[ii]; if (!it) return;
-    const now = cm(), ms = isMonthStr(it.startMonth) && isMonthStr(it.endMonth) ? genMonths(it.startMonth, it.endMonth) : [];
-    const chips = ms.map((x) => `<button type="button" class="lg-chip is-s" data-a="lend-tick" data-v="${pi}-${ii}-${x}" aria-pressed="${!!(it.payments && it.payments[x])}"${x > now ? ' data-later="1"' : ''}>${mon3(x)} ${x.slice(2, 4)}</button>`).join('');
-    const html = `${sheetHead((p.name || 'Someone') + (it.label ? ' · ' + it.label : ''))}<p>${H(fmt(+it.amount || 0))} a month${ms.length ? ', ' + H(monthName(it.startMonth)) + ' to ' + H(monthName(it.endMonth)) : ''}. Tap a month once the money has come in.</p><div class="lg-chipwrap">${chips || '<span class="lg-sub">No months are set for this yet.</span>'}</div><div class="lg-actions"><button type="button" class="lg-btn" data-a="run" data-fn="openFlatEdit()">Change the amount or the dates</button><span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="sheet-close">Done</button></div>`;
-    const top = sheetTop(); if (top && top.id === 'lend') top.el.innerHTML = html; else openSheet(html, { label: 'Lending', id: 'lend' });
-  },
-  'lend-tick': (v) => { const p = String(v).split('-'), pi = +p[0], ii = +p[1], m = p[2] + '-' + p[3]; const it = ((FLAT.people || [])[pi] || {}).items; if (!it || !it[ii]) return; if (!it[ii].payments || typeof it[ii].payments !== 'object') it[ii].payments = {}; togglePersonPay(pi, ii, m); ACT['lend-open'](pi + '-' + ii) }
+  // a month of a lent item: tap it once the money has come in, tap again to take the tick off
+  'lend-tick': (v) => { const p = String(v).split('-'), pi = +p[0], ii = +p[1], m = p[2] + '-' + p[3]; const it = ((FLAT.people || [])[pi] || {}).items; if (!it || !it[ii] || !isMonthStr(m)) return; if (!it[ii].payments || typeof it[ii].payments !== 'object') it[ii].payments = {}; togglePersonPay(pi, ii, m) },
+  // "not sure when": the item stops being called overdue. The amount, the months and the ticks are untouched.
+  'lend-wait': (v) => { const p = String(v).split('-'), it = (((FLAT.people || [])[+p[0]] || {}).items || [])[+p[1]]; if (!it) return; if (it.open) delete it.open; else it.open = true; S(K.flat, FLAT); renderAll() }
 });
 
 // ==== LEDGER · Overview (the desktop home) and the figures the desktop screens share ====
@@ -20885,14 +21215,40 @@ function nwSeries(months) {
 }
 // Client invoices for a month: the retainer, the day it is paid on, and whether it has come in
 function payDay(c) { const x = String((c && c.payDates) || '').match(/(\d{1,2})/), d = x ? +x[1] : 0; return d >= 1 && d <= 31 ? d : 0 }
+// One month of one client can be an exception: a different amount (a part month) or not due at all (they start later).
+// Kept in AG.ex[month][clientId] as { amt } or { skip: 1 }. Absent on data made before this. The earlier pages ignore it.
+function clEx(c, m) { const x = (AG && AG.ex && AG.ex[m] && c && c.id) ? AG.ex[m][c.id] : null; return x && typeof x === 'object' ? x : null }
+function setClEx(id, m, x) {
+  if (!id || !isMonthStr(m)) return;
+  if (!AG.ex || typeof AG.ex !== 'object' || Array.isArray(AG.ex)) AG.ex = {};
+  if (x) { if (!AG.ex[m] || typeof AG.ex[m] !== 'object') AG.ex[m] = {}; AG.ex[m][id] = x } else if (AG.ex[m]) { delete AG.ex[m][id]; if (!Object.keys(AG.ex[m]).length) delete AG.ex[m] }
+  if (!Object.keys(AG.ex).length) delete AG.ex;
+  S(K.ag, AG);
+}
+// "Joined" is free text such as "Nov, 2026". When it names a month, earlier months are not due.
+const MON_RE = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,.\-/]*((?:19|20)\d{2})/i;
+function joinedYm(c) { const x = String((c && c.joined) || '').match(MON_RE); return x ? x[2] + '-' + pad2(MON3.map((s) => s.toLowerCase()).indexOf(x[1].toLowerCase()) + 1) : '' }
+function clSkip(c, m) { const x = clEx(c, m); if (x) return !!x.skip; const j = joinedYm(c); return !!j && m < j }
+function clDue(c, m) { const x = clEx(c, m); return clSkip(c, m) ? 0 : (x && +x.amt > 0) ? rnd(x.amt) : rnd(c.amount) }
 function invoices(m) {
   const t = td(); let list = [];
-  try { list = AG.clients.filter((c) => c && c.name && isActiveClient(c) && (+c.amount || 0) > 0) } catch (e) { }
+  try { list = AG.clients.filter((c) => c && c.name && isActiveClient(c) && (+c.amount || 0) > 0 && !clSkip(c, m)) } catch (e) { }
   return list.map((c) => {
     let paid = false; try { paid = !!isClientPaid(c, m) } catch (e) { }
-    const d = payDay(c), date = m + '-' + pad2(Math.min(d || dimYM(m), dimYM(m)));
-    return { c, id: c.id || '', name: c.name, amt: rnd(c.amount), date, paid, overdue: !paid && date < t, days: daysBetween(t, date) };
+    const d = payDay(c), date = m + '-' + pad2(Math.min(d || dimYM(m), dimYM(m))), a = clDue(c, m), unsure = !paid && !!(clEx(c, m) || {}).unsure;
+    return { c, id: c.id || '', name: c.name, amt: a, full: rnd(c.amount), part: a !== rnd(c.amount), date, paid, unsure, overdue: !paid && !unsure && date < t, days: daysBetween(t, date) };
   }).sort((a, b) => a.date.localeCompare(b.date));
+}
+// Salary still to come: this month's and last month's invoices that are not in yet, less anything already logged against them.
+// Each one can be left out by hand (AUTO.pend.cut[month|client] = 1). One marked "not sure" is left out unless it is put back (= 0).
+function pendRows() {
+  const now = cm(), out = [], cut = (AUTO && AUTO.pend && AUTO.pend.cut && typeof AUTO.pend.cut === 'object') ? AUTO.pend.cut : {};
+  [ymAdd(now, -1), now].forEach((m) => { if (m < firstMonth()) return; invoices(m).forEach((x) => {
+    if (x.paid) return; const got = tryV(() => agLoggedFor(x.c, m), 0), left = Math.max(0, x.amt - got); if (!(left > 0)) return;
+    const key = m + '|' + (x.id || x.name), c = cut[key];
+    out.push({ key, name: x.name, m, amt: rnd(left), late: x.overdue, unsure: x.unsure, on: c === 0 ? true : c === 1 ? false : !x.unsure });
+  }) });
+  return out;
 }
 // The emergency fund: the fund with that name, against what a month really costs
 function efState() {
@@ -20974,10 +21330,10 @@ VIEWS.overview = {
     const m = ST.m, V = verdict(m), cur = m === cm(), sub = verdictSub(m);
     const line = cur ? rpDateLine() + ' · ' + plural(V.L.days, 'day') + ' left in the month' : monthName(m);
     return `<div class="lg-ov-top"><div><span class="lg-sub">${H(line)}</span><h1 class="lg-h1">${H(V.h)}</h1></div>${sub ? `<span class="lg-sub">${H(sub)}</span>` : ''}</div>
-<div class="lg-ov-tiles">${heroLeft(m, 'lg-hero is-tile')}${tilesOverview(m)}</div>
+<div class="lg-ov-tiles">${heroLeft(m, 'lg-hero is-tile')}${tilesOverview(m)}</div>${askedCard()}
 <div class="lg-grid is-even"><div class="lg-c6 lg-fill">${inOutCard(m)}</div><div class="lg-c6 lg-fill">${catCard(m, 7)}</div>
 <div class="lg-c4 lg-fill">${calCard(m, true)}</div><div class="lg-c4 lg-fill">${comingUp()}</div><div class="lg-c4 lg-fill">${pulseCard(m)}</div>
-<div class="lg-fill">${logCard(m, { max: 8 })}</div></div>`;
+<div class="lg-c4 lg-fill">${cardsCard({ short: true })}</div><div class="lg-c8 lg-fill">${logCard(m, { max: 8 })}</div></div>`;
   }
 };
 ACT['month-set'] = (v) => setMonth(v);
@@ -21008,33 +21364,74 @@ function logPills(m) {
   const un = logRows(m, { f: 'untagged', q: LGV.q, cat: '' }).length;
   return `<div class="lg-fpills" role="group" aria-label="Show">${LOG_F.map(([k, l]) => `<button type="button" class="lg-fpill" data-a="log-f" data-v="${k}" aria-pressed="${LGV.f === k}">${l}${k === 'untagged' && un ? ' · ' + un : ''}</button>`).join('')}<button type="button" class="lg-fpill" data-a="log-csv">Export CSV</button></div>`;
 }
-function logTr(e, year) {
+// ---------- a day at a time. Each day has a line of its own with what went out and what came in.
+function groupBy(rows, keyFn) { const g = [], by = {}; rows.forEach((e) => { const k = keyFn(e); if (!by[k]) { by[k] = { k, rows: [] }; g.push(by[k]) } by[k].rows.push(e) }); return g }
+function sumRows(rows) { let out = 0, inc = 0, inv = 0; rows.forEach((e) => { if (e.type === 'income') inc += (+e.amount || 0); else if (e.type === 'investment') inv += (+e.amount || 0); else if (isSpend(e) && !e.fund) out += myAmt(e) }); return { out: rnd(out), inc: rnd(inc), inv: rnd(inv) } }
+function sumHtml(T) { return [T.out ? `<span class="lg-out">${amt(T.out)} out</span>` : '', T.inc ? `<span class="lg-in">${amt(T.inc)} in</span>` : '', T.inv ? `<span class="lg-wealth">${amt(T.inv)} invested</span>` : ''].filter(Boolean).join('') || '<span>nothing out</span>' }
+function dayHead(d, rows) {
+  const t = td(), gap = daysBetween(d, t), rel = gap === 0 ? 'Today' : gap === 1 ? 'Yesterday' : '';
+  return `<div class="lg-dayh">${dateChip(d, gap === 0 ? 'is-ink' : 'is-plain')}<span class="lg-row-t"><span class="lg-row-n">${H(dayName(d))}${rel ? `<em>${rel}</em>` : ''}</span><span class="lg-row-m">${+d.slice(8, 10)} ${H(monthName(d.slice(0, 7)))} · ${plural(rows.length, 'entry', 'entries')}</span></span><span class="lg-dayh-s">${sumHtml(sumRows(rows))}</span></div>`;
+}
+function catHead(k, rows) {
+  const T = sumRows(rows);
+  return `<div class="lg-dayh"><span class="lg-chip-i is-plain">${H(initials(k || 'Untagged'))}</span><span class="lg-row-t"><span class="lg-row-n">${H(k || 'Untagged')}</span><span class="lg-row-m">${plural(rows.length, 'entry', 'entries')}</span></span><span class="lg-dayh-s">${sumHtml(T)}</span></div>`;
+}
+function logTr(e, o) {
   const note = String(e.note || '').trim(), what = note || String(e.who || '') || 'No note';
   const tone = e.type === 'income' ? 'is-in' : e.type === 'investment' ? 'is-wealth' : e.type === 'fixed' ? 'is-due' : e.type === 'payout' ? '' : 'is-out';
   const sp = splitOf(e);
-  return `<tr onclick="openEditEntry(${J(e.id)})"><td class="lg-tb-d">${pad2(+e.date.slice(8, 10))} ${mon3(e.date)}${year ? ' ' + e.date.slice(2, 4) : ''}</td><td class="lg-tb-w"><button type="button">${H(what)}</button>${sp ? `<small>${H(sp.who)} owes ${H(fmt(sp.amt))}</small>` : ''}</td><td><span class="lg-pill ${tone}">${H(String(e.who || '').trim() || 'Untagged')}</span></td><td class="lg-tb-m">${H(logAcct(e))}</td><td class="is-r">${amt(e.amount, 'lg-tb-a' + (e.type === 'income' ? ' lg-in' : ''))}</td></tr>`;
+  const when = o.day ? (entryTime(e) || '') : `${pad2(+e.date.slice(8, 10))} ${mon3(e.date)}${o.year ? ' ' + e.date.slice(2, 4) : ''}`;
+  return `<tr onclick="openEditEntry(${J(e.id)})"><td class="lg-tb-d">${when}</td><td class="lg-tb-w"><button type="button">${H(what)}</button>${sp ? `<small>${H(sp.who)} owes ${H(fmt(sp.amt))}</small>` : ''}</td><td><span class="lg-pill ${tone}">${H(String(e.who || '').trim() || 'Untagged')}</span></td><td class="lg-tb-m">${H(logAcct(e))}</td><td class="is-r">${amt(e.amount, 'lg-tb-a' + (e.type === 'income' ? ' lg-in' : ''))}</td></tr>`;
 }
-function logTable(rows, year) {
-  const s = sortPref('log', 'date');
+// A short list (Overview) may cut a day part way. Its line still counts the whole day.
+const dayAll = (o, g) => o.all ? o.all.filter((e) => e.date === g.k) : g.rows;
+// by: 'day' puts a line before each date, 'cat' before each category, '' is one flat list
+function logTable(rows, o) {
+  o = o || {}; const s = sortPref('log', 'date');
   const th = (k, l, cls) => `<th scope="col"${cls ? ` class="${cls}"` : ''} aria-sort="${s === k ? (k === 'category' ? 'ascending' : 'descending') : 'none'}"><button type="button" data-a="log-sort" data-v="${k}" title="Sort by ${l.toLowerCase()}">${l}${s === k ? ico('down') : ''}</button></th>`;
-  return `<table class="lg-tb"><thead><tr>${th('date', 'Date')}<th scope="col">What</th>${th('category', 'Category')}<th scope="col">Account</th>${th('amount', 'Amount', 'is-r')}</tr></thead><tbody>${rows.map((e) => logTr(e, year)).join('')}</tbody></table>`;
+  const head = o.bare ? '' : `<thead><tr>${th('date', o.by === 'day' ? 'Time' : 'Date')}<th scope="col">What</th>${th('category', 'Category')}<th scope="col">Account</th>${th('amount', 'Amount', 'is-r')}</tr></thead>`;
+  let body;
+  if (o.by === 'day') body = groupBy(rows, (e) => e.date).map((g) => `<tr class="lg-tb-day"><td colspan="5">${dayHead(g.k, dayAll(o, g))}</td></tr>` + g.rows.map((e) => logTr(e, { day: true })).join('')).join('');
+  else if (o.by === 'cat') body = groupBy(rows, (e) => String(e.who || '').trim()).map((g) => `<tr class="lg-tb-day"><td colspan="5">${catHead(g.k, g.rows)}</td></tr>` + g.rows.map((e) => logTr(e, { year: o.year })).join('')).join('');
+  else body = rows.map((e) => logTr(e, { year: o.year })).join('');
+  return `<table class="lg-tb${o.by ? ' is-grouped' : ''}">${head}<tbody>${body}</tbody></table>`;
+}
+function logList(rows, o) {
+  o = o || {};
+  if (o.by === 'day') return groupBy(rows, (e) => e.date).map((g) => `<div class="lg-dayg">${dayHead(g.k, dayAll(o, g))}${g.rows.map((e) => entryRow(e)).join('')}</div>`).join('');
+  if (o.by === 'cat') return groupBy(rows, (e) => String(e.who || '').trim()).map((g) => `<div class="lg-dayg">${catHead(g.k, g.rows)}${g.rows.map((e) => entryRow(e, { date: true })).join('')}</div>`).join('');
+  return rows.map((e) => entryRow(e, { date: true })).join('');
+}
+// Spends paid out of a fund sit in one line for each fund, shut until tapped. They are not part of everyday spending,
+// so they are kept out of the day lines. Nothing about the entries themselves changes.
+const isFundSpend = (e) => !!(e && e.fund && e.type === 'expense');
+function fundFolds(rows, scope) {
+  return groupBy(rows.filter(isFundSpend), (e) => e.fund).map((g) => {
+    const tot = rnd(g.rows.reduce((t, e) => t + (+e.amount || 0), 0)), name = tryV(() => fundName(g.k), 'Fund');
+    const head = `<span class="lg-chip-i is-wealth">${ico('wallet')}</span><span class="lg-row-t"><span class="lg-row-n">Paid from the ${H(name)}</span><span class="lg-row-m">${plural(g.rows.length, 'entry', 'entries')} · kept apart from the days below</span></span>${amt(tot, 'lg-row-a')}`;
+    return fold('fund:' + scope + ':' + g.k, head, isDesk() ? logTable(g.rows, { bare: true, year: true }) : g.rows.map((e) => entryRow(e, { date: true })).join(''), { cls: 'is-band' });
+  }).join('');
 }
 // The card. On Overview it shows the latest few; on the Logbook screen it shows them all.
 function logCard(m, o) {
   o = o || {};
-  const q = String(LGV.q || '').trim(), all = logRows(m), rows = all.slice(0, o.max || LGV.show);
-  const out = all.filter(isSpend).reduce((t, e) => t + myAmt(e), 0), inc = all.filter((e) => e.type === 'income').reduce((t, e) => t + (+e.amount || 0), 0);
-  const sort = sortPref('log', 'date'), sl = (LOG_SORT.find((x) => x[0] === sort) || LOG_SORT[0])[1];
-  const sum = `${plural(all.length, 'entry', 'entries')}${q ? ' in the whole logbook' : ''}${out ? ' · ' + amt(out, 'lg-out') + ' out' : ''}${inc ? ' · ' + amt(inc, 'lg-in') + ' in' : ''}`;
+  const q = String(LGV.q || '').trim(), sort = sortPref('log', 'date'), sl = (LOG_SORT.find((x) => x[0] === sort) || LOG_SORT[0])[1];
+  const every = logRows(m);
+  // on the Logbook screen, with nothing searched for and no single category picked, fund spends move into their own lines
+  const apart = !o.max && !q && !LGV.cat && (LGV.f === 'all' || LGV.f === 'spend') && every.some(isFundSpend);
+  const all = apart ? every.filter((e) => !isFundSpend(e)) : every, rows = all.slice(0, o.max || LGV.show);
+  const out = every.filter(isSpend).reduce((t, e) => t + myAmt(e), 0), inc = every.filter((e) => e.type === 'income').reduce((t, e) => t + (+e.amount || 0), 0);
+  const sum = `${plural(every.length, 'entry', 'entries')}${q ? ' in the whole logbook' : ''}${out ? ' · ' + amt(out, 'lg-out') + ' out' : ''}${inc ? ' · ' + amt(inc, 'lg-in') + ' in' : ''}`;
   const empty = q ? `<div class="lg-empty">Nothing in the logbook matches “${H(q)}”.<button type="button" class="lg-btn is-flat" data-a="log-clear">Clear the search</button></div>`
     : LGV.f === 'untagged' ? `<div class="lg-empty">Every entry in ${H(monthName(m))} has a category.</div>`
       : `<div class="lg-empty">Nothing ${LGV.f === 'income' ? 'came in' : LGV.f === 'spend' ? 'was spent' : 'is logged'}${LGV.cat ? ' under ' + H(LGV.cat) : ''} in ${H(monthName(m))}.<button type="button" class="lg-btn is-flat" data-a="log"${LGV.f === 'income' ? ' data-v="income"' : ''}>${LGV.f === 'income' ? 'Log income' : 'Log a spend'}</button></div>`;
-  const body = !rows.length ? empty : isDesk() ? logTable(rows, !!q) : rows.map((e) => entryRow(e, { date: true })).join('');
+  const by = sort === 'date' ? 'day' : sort === 'category' ? 'cat' : '';
+  const body = !rows.length ? (apart ? '' : empty) : isDesk() ? logTable(rows, { by, year: !!q, all }) : logList(rows, { by, all });
   let more = '';
-  if (all.length > rows.length) more = o.max ? `<a class="lg-btn is-flat lg-log-all" href="#/log">All ${all.length} entries</a>` : `<button type="button" class="lg-btn is-flat lg-log-all" data-a="log-more">Show ${Math.min(60, all.length - rows.length)} more of ${all.length}</button>`;
+  if (all.length > rows.length) more = o.max ? `<a class="lg-btn is-flat lg-log-all" href="#/log">All ${every.length} entries</a>` : `<button type="button" class="lg-btn is-flat lg-log-all" data-a="log-more">Show ${Math.min(60, all.length - rows.length)} more of ${all.length}</button>`;
   let inbox = 0; try { inbox = rpNtList().length } catch (e) { }
   return `<section class="lg-card is-pad lg-logcard"><div class="lg-ch lg-log-ch2"><h2>${o.max ? 'Logbook' : H(q ? 'Search' : monthName(m))}</h2>${o.max ? '' : `<span class="lg-sub">${sum}</span>`}<span class="lg-grow"></span>${o.max ? '' : `<button type="button" class="lg-link lg-log-sortb" data-a="log-sort" aria-label="Sort, now ${sl}">${sl}</button>`}${logPills(m)}</div>
-${LGV.f === 'untagged' && inbox ? `<div class="lg-empty">${plural(inbox, 'entry', 'entries')} still ${inbox === 1 ? 'needs' : 'need'} a category.<button type="button" class="lg-btn is-flat" onclick="rpInboxOpen()">Sort them now</button></div>` : ''}${body}${more}</section>`;
+${LGV.f === 'untagged' && inbox ? `<div class="lg-empty">${plural(inbox, 'entry', 'entries')} still ${inbox === 1 ? 'needs' : 'need'} a category.<button type="button" class="lg-btn is-flat" onclick="rpInboxOpen()">Sort them now</button></div>` : ''}${apart ? fundFolds(every, m) : ''}${body}${more}</section>`;
 }
 function logSub(m) { const n = logRows(m, { f: 'all', q: '', cat: '' }).length; return monthName(m) + ' · ' + plural(n, 'entry', 'entries') }
 VIEWS.log = {
@@ -21095,28 +21492,102 @@ function nwHero() {
 <div class="lg-nwbars" role="img" aria-label="Net worth at the end of each month on record">${S.map((x, i) => `<i class="${x.v == null ? 'is-none' : ''}${i === last ? ' is-now' : ''}" style="height:${h(x.v)}%" title="${H(monY(x.m))}${x.v == null ? ': no snapshot' : ''}"></i>`).join('')}</div>
 <div class="lg-hero-f"><span>${H(monY(ms[0]))} to ${H(monY(now))}</span>${d == null ? '' : `<b class="lg-nw-d">${d >= 0 ? 'up' : 'down'} <span class="lg-amt">${H(fmt(Math.abs(d)))}</span> ${dec.v != null ? 'this year' : 'since ' + H(mon3(base.m))}</b>`}</div></section>`;
 }
-const NW_TONE = { inv: 'is-wealth', bank: 'is-ink', lend: 'is-mute', funds: 'is-in', cash: 'is-due', res: 'is-out' };
-const NW_FN = { lend: "location.hash='#/bills'", funds: "location.hash='#/page/investments'" };
+// ---------- four things kept inside the settings record the app already syncs and backs up (pf2_auto). Each is absent until used.
+// AUTO.pend   { own, off, cut }             your own figure for salary still to come, that line switched off, invoices left out
+// AUTO.nwDebt false                         stops EMIs still to pay being taken off net worth
+// AUTO.where  { part: [{ id, n, a }] }      the named accounts a balance sits in
+// AUTO.tops   [{ id, k, a, d, ts, n, ac, nb, nw, adj }]   top ups made by hand
+function autoSave() { saveAuto(); try { v16Fresh() } catch (e) { } }
+const debtOn = () => !(AUTO && AUTO.nwDebt === false);
+function pendState() {
+  const p = (AUTO && AUTO.pend && typeof AUTO.pend === 'object') ? AUTO.pend : {}, rows = tryV(pendRows, []), auto = rnd(rows.reduce((t, r) => t + (r.on ? r.amt : 0), 0));
+  const own = (typeof p.own === 'number' && p.own >= 0) ? rnd(p.own) : null;
+  return { on: !p.off, own, auto, rows, v: p.off ? 0 : (own != null ? own : auto) };
+}
+// EMIs still to pay as they stood at the end of an earlier month, so the months on record can be compared like for like
+function debtAt(m) {
+  let t = 0;
+  try { EMIS.forEach((e) => { if (!e || !(+e.amount > 0) || !isMonthStr(e.end) || e.end <= m || (isMonthStr(e.start) && e.start > m)) return; t += (+e.amount) * genMonths(ymAdd(m, 1), e.end).length }) } catch (e) { }
+  return rnd(t);
+}
+// Worked out once for each save, since net worth is asked for in many places
+let _nwx = { k: '' };
+function nwExtra() {
+  const k = _rev + '|' + td(); if (_nwx.k === k) return _nwx;
+  let pend = 0, debt = 0; try { pend = pendState().v } catch (e) { } try { debt = debtOn() ? emiLeft().t : 0 } catch (e) { }
+  return (_nwx = { k, pend, debt });
+}
+const NW_TONE = { inv: 'is-wealth', bank: 'is-ink', lend: 'is-mute', funds: 'is-in', cash: 'is-due', res: 'is-out', pend: 'is-in' };
 function emiLeft() { let t = 0, n = 0; try { EMIS.forEach((e, i) => { const P = emiPayoff(i, cm()); if (P && !P.open && P.left > 0) { t += P.left; n++ } }) } catch (e) { } return { t: rnd(t), n } }
+
+// ---------- where a balance sits: named accounts under a figure
+const WHERE_NAME = { inv: 'Investments', bank: 'Bank', cash: 'Cash in hand', res: 'Things you could sell' }, WHERE_NW = { inv: 'investments', cash: 'cash', res: 'resellables' };
+function whereOf(k) { const w = AUTO && AUTO.where && AUTO.where[k]; return Array.isArray(w) ? w.filter((x) => x && x.id) : [] }
+function whereSet(k, rows) { AUTO = normAuto(AUTO); if (!AUTO.where || typeof AUTO.where !== 'object' || Array.isArray(AUTO.where)) AUTO.where = {}; if (rows.length) AUTO.where[k] = rows; else delete AUTO.where[k] }
+function whereLine(k) { const w = whereOf(k); return w.length ? w.map((x) => (x.n || 'Account') + ' ' + fmt(x.a)).join(' · ') : '' }
+function whereTotal(k) {
+  if (k.indexOf('f:') === 0) return rnd(Math.max(0, tryV(() => fundAvail(k.slice(2)), 0)));
+  const NV = tryV(() => NWL(), {}); return rnd(k === 'inv' ? NV.investments : k === 'bank' ? NV.bank : k === 'cash' ? NV.cash : k === 'res' ? NV.resellables : 0);
+}
+function whereTitle(k) { return k.indexOf('f:') === 0 ? tryV(() => fundName(k.slice(2)), 'Fund') : (WHERE_NAME[k] || 'Balance') }
+
 function nwCard() {
-  const parts = tryV(() => rpNwParts(), []), pos = parts.filter((p) => p.v > 0), L = emiLeft();
-  const row = (p) => `<button type="button" class="lg-row" onclick="${H(NW_FN[p.k] || p.fn)}"><i class="lg-dotc ${NW_TONE[p.k] || 'is-mute'}"></i><span class="lg-row-t"><span class="lg-row-n">${H(p.l)}</span></span>${amt(p.v, 'lg-row-a')}</button>`;
+  const base = tryV(() => rpNwParts(), []), X = nwExtra(), P = tryV(pendState, { on: true, v: 0, rows: [], own: null }), L = emiLeft(), tot = tryV(() => nwTotal(NWL()), 0);
+  const parts = base.slice(); if (P.on) parts.push({ k: 'pend', l: 'Pending salary', v: P.v });
+  parts.sort((x, y) => y.v - x.v);
+  const pos = parts.filter((p) => p.v > 0);
+  const meta = (p) => p.k === 'pend' ? (P.own != null ? 'Your own figure' : P.rows.some((r) => r.on) ? plural(P.rows.filter((r) => r.on).length, 'invoice') + ' still to come' : P.rows.length ? 'Every invoice is left out' : 'Every invoice is in') + ' · tap to change'
+    : p.k === 'funds' ? tryV(() => INV.contrib.filter((c) => c && c.key).map((c) => (c.name || 'Fund').replace(/\s*fund\s*$/i, '') + ' ' + fmt(Math.max(0, fundAvail(c.key)))).join(' · '), '')
+      : p.k === 'lend' ? 'Money lent, month by month on Bills' : (whereLine(p.k) || 'Tap to name the accounts it sits in');
+  const row = (p) => `<button type="button" class="lg-row" data-a="nw-part" data-v="${H(p.k)}"><i class="lg-dotc ${NW_TONE[p.k] || 'is-mute'}"></i><span class="lg-row-t"><span class="lg-row-n">${H(p.l)}</span><span class="lg-row-m">${H(meta(p))}</span></span>${amt(p.v, 'lg-row-a')}${ico('right', 'lg-chev')}</button>`;
   return `<section class="lg-card is-pad"><div class="lg-ch"><h2>What makes it up</h2><button type="button" class="lg-link" onclick="openNWModal()">Update balances</button></div>
 ${parts.map(row).join('') || `<div class="lg-empty">No balances are entered yet.<button type="button" class="lg-btn is-flat" onclick="openNWModal()">Enter your balances</button></div>`}
-${L.t > 0 ? `<a class="lg-row" href="#/bills"><i class="lg-dotc is-out"></i><span class="lg-row-t"><span class="lg-row-n">EMIs still to pay</span><span class="lg-row-m">${plural(L.n, 'loan')}. Shown beside the total, not taken off it</span></span><span class="lg-num lg-amt lg-row-a lg-out">−${H(fmt(L.t))}</span></a>` : ''}
-${pos.length ? `<div class="lg-stackbar" role="img" aria-label="Share of each part">${pos.map((p) => `<i class="${NW_TONE[p.k] || 'is-mute'}" style="flex:${Math.max(1, Math.round(p.v / 100))}" title="${H(p.l)}"></i>`).join('')}</div>` : ''}</section>`;
+${!P.on ? `<button type="button" class="lg-row" data-a="nw-part" data-v="pend"><i class="lg-dotc is-mute"></i><span class="lg-row-t"><span class="lg-row-n">Pending salary</span><span class="lg-row-m">Switched off, so it is not counted · tap to change</span></span>${ico('right', 'lg-chev')}</button>` : ''}
+${L.t > 0 ? `<div class="lg-row"><i class="lg-dotc is-out"></i><a class="lg-row-t" href="#/bills/emis"><span class="lg-row-n">EMIs still to pay</span><span class="lg-row-m">${plural(L.n, 'loan')} · ${debtOn() ? 'taken off the total' : 'shown here, not taken off the total'}</span></a><span class="lg-num lg-amt lg-row-a lg-out">−${H(fmt(L.t))}</span><button type="button" class="lg-sw" role="switch" aria-checked="${debtOn()}" data-a="nw-debt" aria-label="Take EMIs still to pay off net worth"><i></i></button></div>` : ''}
+${pos.length ? `<div class="lg-stackbar" role="img" aria-label="Share of each part">${pos.map((p) => `<i class="${NW_TONE[p.k] || 'is-mute'}" style="flex:${Math.max(1, Math.round(p.v / 100))}" title="${H(p.l)}"></i>`).join('')}</div>` : ''}
+<div class="lg-kv is-total"><span>Net worth</span>${amt(tot)}</div></section>`;
 }
 
+// ---------- funds: every pot, what is in it, the set amount each month, and a top up whenever you want one
+function fundList() { return tryV(() => (INV.contrib || []).map((c, i) => ({ c, i })).filter((x) => x.c && x.c.key), []) }
+function fundTops(k) { return ((AUTO && Array.isArray(AUTO.tops)) ? AUTO.tops : []).filter((t) => t && !t.adj && t.k === k).sort((a, b) => String(b.d).localeCompare(String(a.d)) || (+b.ts || 0) - (+a.ts || 0)) }
+function fundsCard() {
+  const m = cm(), mn = mon3(m), list = fundList();
+  const row = ({ c }) => {
+    const bal = Math.max(0, tryV(() => fundAvail(c.key), 0)), done = tryV(() => contribDone(c.key, m), false), tgt = rnd(c.target), w = whereLine('f:' + c.key), tops = fundTops(c.key).filter((t) => String(t.d).slice(0, 7) === m).reduce((t, x) => t + (+x.a || 0), 0);
+    return `<div class="lg-fund"><button type="button" class="lg-fund-b" data-a="fund-open" data-v="${H(c.key)}" aria-label="${H(c.name || 'Fund')}. Open it"><span class="lg-row-t"><span class="lg-row-n">${H(c.name || 'Fund')}</span><span class="lg-row-m">${H(fmt(c.monthly))} set for each month · ${mn} ${done ? 'is in' : 'not put in yet'}${tops > 0 ? ' · ' + H(fmt(tops)) + ' topped up' : ''}</span>${w ? `<span class="lg-row-m">${H(w)}</span>` : ''}</span><span class="lg-row-r">${amt(bal, 'lg-row-a')}${tgt > 0 ? `<span class="lg-tag lg-mute">${pct(bal, tgt)}% of ${H(short(tgt))}</span>` : ''}</span></button>${tgt > 0 ? `<div class="lg-bar is-s"><i class="is-in" style="width:${Math.max(1, pct(bal, tgt))}%"></i></div>` : ''}<div class="lg-actions"><button type="button" class="lg-btn is-ink is-s" data-a="top-open" data-v="${H(c.key)}">${ico('plus')}Top up</button><button type="button" class="lg-btn is-flat is-s is-tick" data-a="fund-tick" data-v="${H(c.key)}" aria-pressed="${done}">${done ? ico('check') + mn + ' is in' : 'Mark ' + mn + ' as put in'}</button><button type="button" class="lg-btn is-flat is-s" data-a="where-open" data-v="f:${H(c.key)}">Where it sits</button></div></div>`;
+  };
+  return `<section class="lg-card is-pad" id="lg-sec-funds"><div class="lg-ch"><h2>Funds</h2><span class="lg-sub">${amt(tryV(nwFundsTotal, 0))} in all</span><span class="lg-grow"></span><a class="lg-link" href="#/page/investments">the earlier page</a></div>${list.map(row).join('') || `<div class="lg-empty">No funds yet.<a class="lg-btn is-flat" href="#/page/investments">Set up a fund</a></div>`}</section>`;
+}
+// The set amount each month. Months already ticked took the old amount out of the bank figure, so when the amount changes
+// the difference for those months is kept as a quiet adjustment. The bank balance stays exactly where it was.
+function setFundMonthly(key, v) {
+  const c = tryV(() => INV.contrib.find((x) => x && x.key === key), null); if (!c) return false;
+  const old = rnd(c.monthly); v = rnd(v); if (!(v >= 0) || v === old) return false;
+  try {
+    const a = bankAnchor();
+    if (a) { const seen = new Set(a.seen && Array.isArray(a.seen.fund) ? a.seen.fund : []), am = a.on.slice(0, 7); let n = 0; Object.keys(INV.done || {}).forEach((m) => { if (INV.done[m] && INV.done[m][key] && m >= am && !seen.has(m + '|' + key)) n++ });
+      if (n) { AUTO = normAuto(AUTO); if (!Array.isArray(AUTO.tops)) AUTO.tops = []; AUTO.tops.push({ id: uid('t'), k: key, a: (old - v) * n, d: td(), ts: Date.now(), adj: 1 }); autoSave() } }
+  } catch (e) { console.error(e) }
+  c.monthly = v; S(K.inv, INV); return true;
+}
 // ---------- emergency fund
 function efCard() {
   const F = efState(), mo = F.months, full = mo == null ? 0 : Math.floor(Math.min(6, mo)), part = mo != null && mo < 6 && mo - full >= 0.15;
   const seg = Array.from({ length: 6 }, (x, i) => `<i class="${i < full ? 'on' : i === full && part ? 'part' : ''}"></i>`).join('');
-  const edit = F.fund ? `openFundEdit(${F.idx})` : `location.hash='#/page/investments'`;
-  return `<section class="lg-card is-pad"><div class="lg-ch"><h2>Emergency fund</h2><span class="lg-sub">six months is the target</span></div>
-<div class="lg-big"><b class="lg-num">${mo == null ? '0' : mo >= 10 ? Math.round(mo) : mo.toFixed(1)}</b><span>of 6 months covered</span></div>
-<div class="lg-seg6" role="img" aria-label="${mo == null ? 'Nothing' : mo.toFixed(1) + ' of 6 months'} covered">${seg}</div>
-<p class="lg-p"><span class="lg-amt">${H(fmt(F.saved))}</span> ${F.liquid ? 'in the bank, cash and funds' : 'saved'} against <span class="lg-bud-in"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" class="lg-num lg-amt" data-ef-cost value="${H(fmt(F.cost).replace('₹', ''))}" size="${Math.max(4, fmt(F.cost).length - 1)}" aria-label="What a month costs, in rupees"></span> a month ${F.own ? 'that you set' : 'of real cost' + (F.src ? ', from ' + H(F.src) : '')}. ${F.gap > 0 ? `<span class="lg-amt">${H(fmt(F.gap))}</span> to go.` : 'Six months are covered.'} ${F.gap > 0 && F.top > 0 && F.doneBy ? `At <span class="lg-amt">${H(fmt(F.top))}</span> a month you are done by <b>${H(monY(F.doneBy))}</b>.` : F.gap > 0 ? 'No monthly top up is set, so there is no finish date.' : ''}${F.liquid ? ' No fund is named Emergency yet, so this counts the money you can reach.' : ''}</p>
-<div class="lg-actions"><button type="button" class="lg-btn is-flat" onclick="${edit}">${F.fund ? 'Change monthly top up' : 'Set up a fund'}</button>${F.own ? `<button type="button" class="lg-btn is-flat" data-a="ef-reset">Use the 3 month average</button>` : ''}</div></section>`;
+  const m = cm(), key = F.fund ? F.fund.key : '', done = key ? tryV(() => contribDone(key, m), false) : false, cover = mo == null ? '0' : mo >= 10 ? String(Math.round(mo)) : mo.toFixed(1);
+  const spends = key ? tryV(() => fundSpends(key), []).slice().sort(byNewest) : [], spent = rnd(spends.reduce((t, e) => t + (+e.amount || 0), 0));
+  const inp = (attr, v, label) => `<span class="lg-bud-in"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" class="lg-num lg-amt" ${attr} value="${H(fmt(v).replace('₹', ''))}" size="${Math.max(4, fmt(v).length - 1)}" aria-label="${label}"></span>`;
+  return `<section class="lg-card is-pad lg-ef"><div class="lg-ch"><h2>Emergency fund</h2><span class="lg-sub">six months of costs is the target</span></div>
+<div class="lg-big"><b class="lg-num lg-amt">${H(fmt(F.saved))}</b><span>${F.liquid ? 'within reach' : 'saved'} against a target of <span class="lg-amt">${H(fmt(F.goal))}</span></span></div>
+<div class="lg-seg6" role="img" aria-label="${H(cover)} of 6 months covered">${seg}</div>
+<div class="lg-ef-l"><span>covers <b>${H(cover)}</b> of 6 months</span><span>${F.gap > 0 ? `<b class="lg-amt">${H(fmt(F.gap))}</b> to go` : '<b class="lg-in">fully covered</b>'}</span></div>
+<div class="lg-plan is-3"><label class="lg-plan-t"><span class="lg-lab">A month costs</span>${inp('data-ef-cost', F.cost, 'What a month costs, in rupees')}<small>${F.own ? 'the figure you set' : F.src ? 'from ' + H(F.src) : 'from what you really spend'}</small></label>
+${F.fund ? `<label class="lg-plan-t"><span class="lg-lab">Goes in each month</span>${inp('data-fund-monthly="' + H(key) + '"', F.top, 'The set amount each month, in rupees')}<small>${H(mon3(m))} ${done ? 'is in' : 'is not in yet'}</small></label>` : ''}
+<div class="lg-plan-t"><span class="lg-lab">Done by</span><span class="lg-num lg-plan-n">${F.gap <= 0 ? 'Done' : F.doneBy ? H(monY(F.doneBy)) : 'Not set'}</span><small>${F.gap <= 0 ? 'six months are covered' : F.doneBy ? 'at this pace' : 'set an amount to see a date'}</small></div></div>
+${F.liquid ? '<p class="lg-p">No fund is named Emergency yet, so this counts the bank, cash and funds.</p>' : ''}
+<div class="lg-actions">${F.fund ? `<button type="button" class="lg-btn is-ink" data-a="top-open" data-v="${H(key)}">${ico('plus')}Add money</button><button type="button" class="lg-btn is-flat is-tick" data-a="fund-tick" data-v="${H(key)}" aria-pressed="${done}">${done ? ico('check') + mon3(m) + ' is in' : 'Mark ' + mon3(m) + ' as put in'}</button><button type="button" class="lg-btn is-flat" data-a="fund-open" data-v="${H(key)}">Open the fund</button>` : `<a class="lg-btn is-flat" href="#/page/investments">Set up a fund</a>`}${F.own ? `<button type="button" class="lg-btn is-flat" data-a="ef-reset">Use the 3 month average</button>` : ''}</div>
+${spends.length ? fold('ef:spent', `<span class="lg-row-t"><span class="lg-row-n">Taken out of it</span><span class="lg-row-m">${plural(spends.length, 'spend')} paid from this fund, kept together here</span></span>${amt(spent, 'lg-row-a')}`, spends.map((e) => entryRow(e, { date: true })).join('')) : ''}</section>`;
 }
 
 // ---------- SIPs, with the calculator folded inside
@@ -21135,7 +21606,7 @@ function sipCard() {
 ${rows || `<div class="lg-empty">No SIPs are set up yet.<button type="button" class="lg-btn is-flat" onclick="openInvEdit()">Add a SIP</button></div>`}
 ${list.length ? `<button type="button" class="lg-row" onclick="openSipGoal()"><span class="lg-row-t"><span class="lg-row-n">Worth now</span><span class="lg-row-m">${amt(put)} put in${put > 0 && worth > 0 ? ' · ' + (worth >= put ? 'up ' : 'down ') + Math.abs((worth - put) / put * 100).toFixed(1) + '%' : ''}</span></span>${amt(worth, 'lg-row-a lg-wealth')}</button>
 <div class="lg-note"><span class="lg-lab">If you bump to ${H(fmt(bump))}</span><p>About <b class="lg-amt">${H(short(more))}</b> more by ${+m.slice(0, 4) + yrs} at ${ret}%. A projection, not a promise.</p></div>
-<div class="lg-actions"><button type="button" class="lg-btn is-flat" onclick="sipQuickDone(${J(m)})" aria-pressed="${done}">${done ? H(mon3(m)) + ' has gone out' : 'Mark ' + H(mon3(m)) + ' as done'}</button><button type="button" class="lg-btn is-flat" onclick="openInvEdit()">Edit SIPs</button></div>` : ''}
+<div class="lg-actions"><button type="button" class="lg-btn is-ink" data-a="top-open" data-v="sip">${ico('plus')}Top up</button><button type="button" class="lg-btn is-flat is-tick" onclick="sipQuickDone(${J(m)})" aria-pressed="${done}">${done ? H(mon3(m)) + ' has gone out' : 'Mark ' + H(mon3(m)) + ' as done'}</button><button type="button" class="lg-btn is-flat" onclick="openInvEdit()">Edit SIPs</button></div>` : ''}
 <details class="lg-calc"${WV.calc ? ' open' : ''}><summary>SIP calculator${ico('down')}</summary><div class="lg-calc-g">${f('sipAmt', 'Monthly (₹)', rsIn(CALC.sipAmt))}${f('sipStep', 'Step up a year (%)', +CALC.sipStep || 0)}${f('sipRet', 'Return a year (%)', +CALC.sipRet || 0)}${f('sipYr', 'Years', +CALC.sipYr || 1)}</div><p class="lg-p" id="lg-calc-out">${calcLine()}</p><a class="lg-link" href="#/page/calculator">Year by year table</a></details></section>`;
 }
 
@@ -21184,11 +21655,11 @@ function goalsCard() {
 function owedCard(max) {
   const now = cm(), rows = [];
   invoices(now).filter((x) => !x.paid).forEach((x) => rows.push({ w: x.overdue ? 0 : 2, html: `<a class="lg-row" href="#/clients"><span class="lg-row-t"><span class="lg-row-n">${H(x.name)}</span><span class="lg-row-m${x.overdue ? ' lg-out' : ''}">${x.overdue ? 'invoice overdue ' + plural(-x.days, 'day') : 'invoice due ' + H(niceDate(x.date))}</span></span>${amt(x.amt, 'lg-row-a lg-wealth')}</a>` }));
-  tryV(() => flatOwedNow().rows, []).forEach((r) => rows.push({ w: 1, html: `<a class="lg-row" href="#/bills"><span class="lg-row-t"><span class="lg-row-n">${H(r.name)}</span><span class="lg-row-m">lent · owed up to ${H(mon3(now))}</span></span>${amt(r.a, 'lg-row-a')}</a>` }));
+  tryV(() => flatOwedNow().rows, []).forEach((r) => rows.push({ w: 1, html: `<a class="lg-row" href="#/bills/lending"><span class="lg-row-t"><span class="lg-row-n">${H(r.name)}</span><span class="lg-row-m">lent · owed up to ${H(mon3(now))}</span></span>${amt(r.a, 'lg-row-a')}</a>` }));
   tryV(() => splitsOwed(), []).forEach((e) => { const sp = splitOf(e); if (sp) rows.push({ w: 1, html: `<button type="button" class="lg-row" onclick="openEditEntry(${J(e.id)})"><span class="lg-row-t"><span class="lg-row-n">${H(sp.who)}</span><span class="lg-row-m">their share of ${H(String(e.note || e.who || 'a bill'))}</span></span>${amt(sp.amt, 'lg-row-a')}</button>` }) });
   rows.sort((a, b) => a.w - b.w);
   const n = max || rows.length;
-  return `<section class="lg-card is-pad"><div class="lg-ch"><h2>Lending and client money</h2><span class="lg-sub">who owes what</span></div>${rows.slice(0, n).map((r) => r.html).join('') || `<div class="lg-empty">Nobody owes you anything right now.<button type="button" class="lg-btn is-flat" data-a="bill-add">Add someone</button></div>`}${rows.length > n ? `<a class="lg-link lg-catmore" href="#/bills">${rows.length - n} more on Bills</a>` : ''}</section>`;
+  return `<section class="lg-card is-pad"><div class="lg-ch"><h2>Lending and client money</h2><span class="lg-sub">who owes what</span></div>${rows.slice(0, n).map((r) => r.html).join('') || `<div class="lg-empty">Nobody owes you anything right now.<button type="button" class="lg-btn is-flat" data-a="bill-add">Add someone</button></div>`}${rows.length > n ? `<a class="lg-link lg-catmore" href="#/bills/lending">${rows.length - n} more on Bills</a>` : ''}</section>`;
 }
 
 function moreWealth() {
@@ -21200,13 +21671,13 @@ VIEWS.wealth = {
   title: () => 'Wealth', sub: () => 'Net worth ' + fmt(tryV(() => nwTotal(NWL()), 0)),
   render() {
     const m = cm(), fy = currentFY();
-    return `<h1 class="lg-h1">Wealth<small>as of today</small><button type="button" class="lg-btn lg-h1-a" onclick="openNWModal()">Update balances</button></h1>
+    return `<h1 class="lg-h1">Wealth<small>as of today</small><span class="lg-h1-a"><button type="button" class="lg-btn" onclick="openNWModal()">Update balances</button><button type="button" class="lg-btn is-ink" data-a="top-open">${ico('plus')}Top up</button></span></h1>
 <div class="lg-grid is-even"><div class="lg-c6 lg-fill">${nwHero()}</div><div class="lg-c6 lg-fill">${nwCard()}</div>
-<div class="lg-c4 lg-fill">${efCard()}</div><div class="lg-c4 lg-fill">${sipCard()}</div><div class="lg-c4 lg-fill">${taxCard(fy, { link: true })}</div>
-<div class="lg-c4 lg-fill">${hourlyCard(m, { max: 5 })}</div><div class="lg-c4 lg-fill">${goalsCard()}</div><div class="lg-c4 lg-fill">${owedCard(6)}</div>
-<div class="lg-fill">${moreWealth()}</div></div>`;
+<div class="lg-stack lg-c7">${efCard()}${fundsCard()}</div><div class="lg-c5 lg-fill">${sipCard()}</div>
+<div class="lg-c4 lg-fill">${taxCard(fy, { link: true })}</div><div class="lg-c4 lg-fill">${hourlyCard(m, { max: 5 })}</div><div class="lg-c4 lg-fill">${goalsCard()}</div>
+<div class="lg-c6 lg-fill">${owedCard(6)}</div><div class="lg-c6 lg-fill">${moreWealth()}</div></div>`;
   },
-  after() { wireWealth() }
+  after(arg) { wireWealth(); if (arg === 'funds') jumpTo('lg-sec-funds') }
 };
 // Inline numbers on this screen save as you leave the field
 function wireWealth() {
@@ -21216,6 +21687,11 @@ function wireWealth() {
     ef.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ef.blur() } });
     ef.addEventListener('change', () => { const v = Math.round(toP(ef.value) / 100), F = efState(); if (!(v > 0) || v === Math.round(F.avg / 100)) { try { localStorage.removeItem('pft_ui_ef_cost') } catch (e) { } } else setPref('pft_ui_ef_cost', v); ST.need = true; setTimeout(() => render(), 0) });
   }
+  E.main.querySelectorAll('[data-fund-monthly]').forEach((inp) => {
+    inp.addEventListener('focus', () => { try { inp.select() } catch (e) { } });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur() } });
+    inp.addEventListener('change', () => { const k = inp.dataset.fundMonthly, c = tryV(() => INV.contrib.find((x) => x && x.key === k), null); if (!c) return; const was = rnd(c.monthly), v = toP(inp.value); ST.need = true; if (setFundMonthly(k, v)) { toast('The set amount is now ' + fmt(v) + ' a month', 'It was ' + fmt(was), 'Undo', () => { setFundMonthly(k, was); renderAll() }, 6000); renderAll() } else setTimeout(() => render(), 0) });
+  });
   const d = E.main.querySelector('.lg-calc');
   if (d) {
     d.addEventListener('toggle', () => { WV.calc = d.open });
@@ -21244,6 +21720,141 @@ ${rows ? `<span class="lg-lab">Hours for each client, a month</span><div class="
     try { if (std > 0 && std !== stdHours()) saveStdHours(std); const raw = $('lg-hr-floor').value; if (rnd(toP(raw)) !== rnd(HRS.target)) saveHourTarget(raw) } catch (e) { console.error(e) }
     closeSheet('hrs'); render();
   }
+});
+
+// ---------- where it sits: name the accounts under a figure
+const WS = { k: '' };
+function whereRead() { const top = sheetTop(); if (!top) return []; return [...top.el.querySelectorAll('[data-wrow]')].map((r) => ({ id: r.dataset.wrow, n: r.querySelector('[data-wn]').value.trim(), a: rnd(toP(r.querySelector('[data-wa]').value)) })) }
+function whereSheet(k, rows) {
+  const tot = whereTotal(k), sum = rows.reduce((t, r) => t + (+r.a || 0), 0), gap = tot - sum, live = k === 'bank' && tryV(nwAuto, true), fund = k.indexOf('f:') === 0, nwf = WHERE_NW[k] || (k === 'bank' && !live ? 'bank' : '');
+  const row = (r) => `<div class="lg-wrow" data-wrow="${H(r.id)}"><input type="text" class="lg-inp" data-wn value="${H(r.n)}" placeholder="Account name" aria-label="Account name"><input type="text" inputmode="decimal" class="lg-inp lg-num" data-wa value="${H(rsIn(r.a))}" placeholder="0" aria-label="Amount in rupees"><button type="button" class="lg-rb" data-a="where-del" data-v="${H(r.id)}" aria-label="Remove this account">${ico('x')}</button></div>`;
+  const say = !rows.length ? 'Name the accounts this sits in, with how much is in each. Add as many as you like.' : gap === 0 ? 'The accounts add up to the figure.' : gap > 0 ? `${fmt(gap)} is not placed in an account yet.` : `The accounts add up to ${fmt(-gap)} more than the figure.`;
+  return `${sheetHead(whereTitle(k))}<div class="lg-big"><b class="lg-num lg-amt">${H(fmt(tot))}</b><span>${fund ? 'in the fund now' : live ? 'kept up to date from your entries' : 'as you last set it'}</span></div>
+<span class="lg-lab">Where it sits</span>${rows.map(row).join('')}
+<button type="button" class="lg-btn is-flat" data-a="where-add">${ico('plus')}Add an account</button>
+<p id="lg-w-say">${H(say)}</p>
+${nwf && rows.length ? `<label class="lg-check"><input type="checkbox" id="lg-w-match"><span>Make the figure the total of these accounts</span></label>` : ''}
+<div class="lg-actions">${fund ? '' : `<button type="button" class="lg-btn" data-a="where-fig" data-v="${H(k)}">Change the figure</button>`}<span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="where-save">Save</button></div>`;
+}
+function wherePaint(rows, focusLast) { const top = sheetTop(), h = whereSheet(WS.k, rows); if (top && top.id === 'where') top.el.innerHTML = h; else openSheet(h, { label: 'Where it sits', id: 'where' }); if (focusLast) setTimeout(() => { const t = sheetTop(); const all = t ? t.el.querySelectorAll('[data-wn]') : []; if (all.length) all[all.length - 1].focus() }, 30) }
+
+// ---------- pending salary
+function pendSheet() {
+  const P = pendState();
+  const rows = P.rows.map((r, i) => `<div class="lg-row${i ? '' : ' is-first'}${r.on ? '' : ' is-cut'}" data-prow="${H(r.key)}" data-amt="${r.amt}" data-def="${r.unsure ? 0 : 1}"><span class="lg-row-t"><span class="lg-row-n">${H(r.name)}</span><span class="lg-row-m${r.late ? ' lg-out' : ''}">${H(monthName(r.m))}${r.unsure ? ' · not sure' : r.late ? ' · overdue' : ''}</span></span>${amt(r.amt, 'lg-row-a')}<button type="button" class="lg-sw" role="switch" aria-checked="${r.on}" data-a="pend-row" aria-label="Count ${H(r.name)}, ${H(monthName(r.m))}"><i></i></button></div>`).join('');
+  return `${sheetHead('Pending salary')}<p>Invoices for this month and last month that are not in yet. Switch one off and it is left out. A client marked as received leaves the list.</p>
+<section class="lg-card">${rows || '<div class="lg-empty">Every invoice for this month and last month is in.</div>'}<div class="lg-kv is-total"><span>Counted</span><span class="lg-num lg-amt" id="lg-pend-sum">${H(fmt(P.auto))}</span></div></section>
+<label class="lg-field"><span class="lg-lab">Or use your own figure (₹)</span><input type="text" inputmode="decimal" id="lg-pend-own" value="${P.own != null ? H(rsIn(P.own) || '0') : ''}" placeholder="Leave empty to use the figure above"></label>
+<div class="lg-row is-first"><span class="lg-row-t"><span class="lg-row-n">Count it in net worth</span><span class="lg-row-m">Money you have earned that has not landed yet</span></span><button type="button" class="lg-sw" role="switch" aria-checked="${P.on}" data-a="pend-on" aria-label="Count pending salary in net worth"><i></i></button></div>
+<div class="lg-actions"><a class="lg-btn" href="#/clients" data-a="menu-go">Open clients</a><span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="pend-save">Save</button></div>`;
+}
+
+// ---------- one fund: the set amount, this month, top ups, and what was taken out
+function fundSheet(key) {
+  const x = fundList().find((f) => f.c.key === key); if (!x) return '';
+  const c = x.c, m = cm(), bal = Math.max(0, tryV(() => fundAvail(key), 0)), put = tryV(() => fundIn(key), 0), spends = tryV(() => fundSpends(key), []).slice().sort(byNewest), spent = rnd(spends.reduce((t, e) => t + (+e.amount || 0), 0)), tops = fundTops(key), done = tryV(() => contribDone(key, m), false), w = whereLine('f:' + key);
+  const topRows = tops.map((t) => `<div class="lg-row"><span class="lg-chip-d is-in"><small>${H(mon3(t.d))}</small><b>${+String(t.d).slice(8, 10)}</b></span><span class="lg-row-t"><span class="lg-row-n">Top up${t.n ? ' · ' + H(t.n) : ''}</span><span class="lg-row-m">${H([t.acn || '', t.nb ? 'not from the bank' : 'from the bank'].filter(Boolean).join(' · '))}</span></span>${amt(t.a, 'lg-row-a lg-in')}<button type="button" class="lg-rb" data-a="top-del" data-v="${H(t.id)}" aria-label="Remove this top up">${ico('x')}</button></div>`).join('');
+  return `${sheetHead(c.name || 'Fund')}<div class="lg-big"><b class="lg-num lg-amt">${H(fmt(bal))}</b><span>in it now · ${H(fmt(put))} put in${spent > 0 ? ', ' + H(fmt(spent)) + ' taken out' : ''}</span></div>${w ? `<p>${H(w)}</p>` : ''}
+<div class="lg-actions"><button type="button" class="lg-btn is-ink" data-a="top-open" data-v="${H(key)}">${ico('plus')}Top up</button><button type="button" class="lg-btn" data-a="where-open" data-v="f:${H(key)}">Where it sits</button><button type="button" class="lg-btn" data-a="run" data-fn="openFundEdit(${x.i})">Name, target, total</button></div>
+<label class="lg-field"><span class="lg-lab">Set amount each month (₹)</span><input type="text" inputmode="decimal" id="lg-fund-mo" data-key="${H(key)}" value="${H(rsIn(c.monthly) || '0')}"></label>
+<div class="lg-row is-first"><span class="lg-row-t"><span class="lg-row-n">${H(monthName(m))}</span><span class="lg-row-m">${done ? 'The set amount is marked as put in' : 'The set amount is not put in yet'}</span></span><button type="button" class="lg-sw" role="switch" aria-checked="${done}" data-a="fund-tick" data-v="${H(key)}" aria-label="${H(monthName(m))} set amount put in"><i></i></button></div>
+<section class="lg-card"><div class="lg-ch"><h2>Top ups</h2><span class="lg-sub">${tops.length ? amt(tops.reduce((t, r) => t + (+r.a || 0), 0)) : ''}</span></div>${topRows || '<div class="lg-empty">No top ups yet. The set amount is ticked month by month, a top up is anything you add on top of it.</div>'}</section>
+${spends.length ? `<section class="lg-card">${fold('fund:sheet:' + key, `<span class="lg-row-t"><span class="lg-row-n">Taken out of it</span><span class="lg-row-m">${plural(spends.length, 'spend')}</span></span>${amt(spent, 'lg-row-a')}`, spends.map((e) => entryRow(e, { date: true })).join(''))}</section>` : ''}
+<div class="lg-actions"><span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="fund-save">Done</button></div>`;
+}
+function fundPaint(key) { const h = fundSheet(key); if (!h) return; const top = sheetTop(); if (top && top.id === 'fund') top.el.innerHTML = h; else openSheet(h, { label: 'Fund', id: 'fund' }); const s = sheetTop(); if (s) s.el.dataset.key = key }
+function fundMonthlyFromSheet() { const i = $('lg-fund-mo'); if (!i) return; const k = i.dataset.key, c = tryV(() => INV.contrib.find((x) => x && x.key === k), null); if (c && rnd(toP(i.value)) !== rnd(c.monthly)) setFundMonthly(k, toP(i.value)) }
+
+// ---------- top up: any amount, any day, into any fund or the SIPs
+const TS = { k: '', ac: '', nb: false, nw: true, sip: '' };
+const topPart = (k) => k === SIP_KEY ? 'inv' : 'f:' + k;
+function topSheet(keep) {
+  const funds = fundList(), isSip = TS.k === SIP_KEY, accts = whereOf(topPart(TS.k)), sips = isSip ? (INV.sips || []).filter((x) => x && x.name) : [];
+  const chip = (a, v, l, on) => `<button type="button" class="lg-chip is-s" data-a="${a}" data-v="${H(v)}" aria-pressed="${on}">${H(l)}</button>`;
+  const sw = (a, on, n, m2) => `<div class="lg-row is-first"><span class="lg-row-t"><span class="lg-row-n">${n}</span><span class="lg-row-m">${m2}</span></span><button type="button" class="lg-sw" role="switch" aria-checked="${on}" data-a="${a}" aria-label="${n}"><i></i></button></div>`;
+  return `${sheetHead('Top up')}<p>Money you put in by hand, on top of the set amount for the month. Any amount, any day.</p>
+<span class="lg-lab">Into</span><div class="lg-chipwrap">${funds.map(({ c }) => chip('top-k', c.key, c.name || 'Fund', TS.k === c.key)).join('')}${chip('top-k', SIP_KEY, 'SIPs and investments', isSip)}</div>
+<div class="lg-frow"><label class="lg-field"><span class="lg-lab">Amount (₹)</span><input type="text" inputmode="decimal" id="lg-top-amt" value="${H(keep.amt || '')}" placeholder="0" data-focus></label><label class="lg-field"><span class="lg-lab">Day</span><input type="date" id="lg-top-d" value="${H(keep.d || td())}" max="${td()}"></label></div>
+${sips.length ? `<span class="lg-lab">Which one</span><div class="lg-chipwrap">${chip('top-sip', '', 'All of them', !TS.sip)}${sips.map((x) => chip('top-sip', x.name, x.name, TS.sip === x.name)).join('')}</div>` : ''}
+<span class="lg-lab">Where it sits</span><div class="lg-chipwrap">${chip('top-ac', '', 'Not saying', !TS.ac)}${accts.map((x) => chip('top-ac', x.id, x.n || 'Account', TS.ac === x.id)).join('')}${chip('top-ac', '+', 'A new account', TS.ac === '+')}</div>
+${TS.ac === '+' ? `<label class="lg-field"><span class="lg-lab">Name of the account</span><input type="text" id="lg-top-acn" value="${H(keep.acn || '')}" placeholder="For example, HDFC savings"></label>` : ''}
+<label class="lg-field"><span class="lg-lab">Note</span><input type="text" id="lg-top-n" value="${H(keep.n || '')}" placeholder="Optional"></label>
+${sw('top-nb', !TS.nb, 'Take it off the bank balance', 'On when the money came out of your bank')}
+${isSip ? sw('top-nw', TS.nw, 'Add it to what the investments are worth', 'So net worth does not dip until you update the value') : ''}
+<div class="lg-actions"><button type="button" class="lg-btn" data-a="sheet-close">Cancel</button><span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="top-save">Save the top up</button></div>`;
+}
+function topKeep() { const g = (id) => { const e = $(id); return e ? e.value : '' }; return { amt: g('lg-top-amt'), d: g('lg-top-d'), n: g('lg-top-n'), acn: g('lg-top-acn') } }
+function topPaint(keep) { const top = sheetTop(), h = topSheet(keep || (top && top.id === 'top' ? topKeep() : {})); if (top && top.id === 'top') top.el.innerHTML = h; else openSheet(h, { label: 'Top up', id: 'top' }) }
+// The fund's own total (INV.funds) goes up by the amount, exactly as a ticked month does. The record is what lets it be listed and removed.
+function topApply(t, sign) {
+  const a = sign * rnd(t.a);
+  if (t.k === SIP_KEY) { setSipCorpus(Math.max(0, sipCorpus() + a)); if (t.nw) { NW.investments = Math.max(0, rnd((+NW.investments || 0) + a)); S(K.nw, NW) } }
+  else { if (!INV.funds || typeof INV.funds !== 'object') INV.funds = {}; INV.funds[t.k] = Math.max(0, rnd((+INV.funds[t.k] || 0) + a)); S(K.inv, INV); const c = tryV(() => fundByKey(t.k), null); if (c) { try { syncGoalFor(c, fundAvail(t.k), sign > 0) } catch (e) { } } }
+  if (t.ac) { const part = topPart(t.k), rows = whereOf(part).map((x) => Object.assign({}, x)), r = rows.find((x) => x.id === t.ac); if (r) { r.a = Math.max(0, rnd((+r.a || 0) + a)); whereSet(part, rows) } else if (sign > 0) { rows.push({ id: t.ac, n: t.acn || 'Account', a: Math.max(0, a) }); whereSet(part, rows) } }
+}
+function topRemove(id) {
+  const list = (AUTO && Array.isArray(AUTO.tops)) ? AUTO.tops : [], t = list.find((x) => x && x.id === id); if (!t || t.adj) return null;
+  topApply(t, -1); AUTO.tops = list.filter((x) => x !== t); autoSave(); return t;
+}
+
+Object.assign(ACT, {
+  'nw-part': (v) => {
+    if (v === 'lend') return go('bills/lending');
+    if (v === 'funds') return jumpTo('lg-sec-funds');
+    if (v === 'pend') return openSheet(pendSheet(), { label: 'Pending salary', id: 'pend' });
+    ACT['where-open'](v);
+  },
+  'nw-debt': () => { AUTO = normAuto(AUTO); if (debtOn()) AUTO.nwDebt = false; else delete AUTO.nwDebt; autoSave(); renderAll() },
+  'where-open': (v) => { WS.k = v; wherePaint(whereOf(v).map((x) => Object.assign({}, x))) },
+  'where-add': () => { const rows = whereRead(); rows.push({ id: uid('a'), n: '', a: 0 }); wherePaint(rows, true) },
+  'where-del': (v) => wherePaint(whereRead().filter((r) => r.id !== v)),
+  'where-fig': (v) => { closeSheet('where'); if (v === 'bank') callText(tryV(nwAuto, true) ? 'openBankSheet()' : 'openNWModal()'); else callText("openNWModal('" + (v === 'inv' ? 'inv' : v === 'cash' ? 'cash' : 'res') + "')") },
+  'where-save': () => {
+    const k = WS.k, rows = whereRead().filter((r) => r.n || r.a > 0).map((r) => ({ id: r.id, n: r.n || 'Account', a: r.a })), match = $('lg-w-match'), f = WHERE_NW[k] || (k === 'bank' ? 'bank' : '');
+    whereSet(k, rows);
+    if (match && match.checked && f) { NW[f] = rnd(rows.reduce((t, r) => t + r.a, 0)); NW.updatedAt = new Date().toISOString(); S(K.nw, NW) }
+    autoSave(); closeSheet('where'); renderAll(); const t = sheetTop(); if (t && t.id === 'fund') fundPaint(t.el.dataset.key);
+  },
+  'pend-on': (v, el) => { el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true') },
+  // one invoice in or out of the figure. Nothing is saved until Save.
+  'pend-row': (v, el) => {
+    const on = el.getAttribute('aria-checked') !== 'true', row = el.closest('[data-prow]'); el.setAttribute('aria-checked', String(on)); if (row) row.classList.toggle('is-cut', !on);
+    let t = 0; sheetTop().el.querySelectorAll('[data-prow]').forEach((r) => { if (r.querySelector('.lg-sw').getAttribute('aria-checked') === 'true') t += +r.dataset.amt || 0 });
+    const s2 = $('lg-pend-sum'); if (s2) s2.textContent = fmt(t);
+  },
+  'pend-save': () => {
+    const top = sheetTop().el, raw = String($('lg-pend-own').value).trim(), sw = top.querySelector('[data-a="pend-on"]'), on = !sw || sw.getAttribute('aria-checked') === 'true', o = {}, cut = {};
+    if (raw !== '') o.own = Math.max(0, rnd(toP(raw))); if (!on) o.off = 1;
+    top.querySelectorAll('[data-prow]').forEach((r) => { const is = r.querySelector('.lg-sw').getAttribute('aria-checked') === 'true', def = r.dataset.def === '1'; if (is !== def) cut[r.dataset.prow] = is ? 0 : 1 });
+    if (Object.keys(cut).length) o.cut = cut;
+    AUTO = normAuto(AUTO); if (Object.keys(o).length) AUTO.pend = o; else delete AUTO.pend;
+    autoSave(); closeSheet('pend'); renderAll();
+  },
+  'fund-open': (v) => fundPaint(v),
+  'fund-save': () => { fundMonthlyFromSheet(); closeSheet('fund'); renderAll() },
+  // this month's set amount: the same tick the Investments page has always used
+  'fund-tick': (v) => { try { const el = $('inv-cm'); if (el && el.value !== cm()) el.value = cm(); fundMonthlyFromSheet(); toggleContrib(v) } catch (e) { console.error(e) } const t = sheetTop(); if (t && t.id === 'fund') fundPaint(v) },
+  'top-open': (v) => { const f = fundList(); TS.k = v || (tryV(() => efState().fund, null) || (f[0] && f[0].c) || { key: SIP_KEY }).key; TS.ac = ''; TS.nb = false; TS.nw = true; TS.sip = ''; topPaint({}) },
+  'top-k': (v) => { TS.k = v; TS.ac = ''; TS.sip = ''; topPaint() },
+  'top-ac': (v) => { TS.ac = v; topPaint(); if (v === '+') setTimeout(() => { const a = $('lg-top-acn'); if (a) a.focus() }, 30) },
+  'top-sip': (v) => { TS.sip = v; topPaint() },
+  'top-nb': () => { TS.nb = !TS.nb; topPaint() },
+  'top-nw': () => { TS.nw = !TS.nw; topPaint() },
+  'top-save': () => {
+    const K0 = topKeep(), a = rnd(toP(K0.amt)), d = /^\d{4}-\d{2}-\d{2}$/.test(K0.d) && K0.d <= td() ? K0.d : td();
+    if (!(a > 0)) { toast('Enter an amount to top up', null, null, null, 3000); return }
+    if (TS.ac === '+' && !String(K0.acn).trim()) { toast('Give the new account a name', null, null, null, 3000); return }
+    const isSip = TS.k === SIP_KEY, acc = TS.ac === '+' ? { id: uid('a'), n: String(K0.acn).trim() } : TS.ac ? whereOf(topPart(TS.k)).find((x) => x.id === TS.ac) : null;
+    const t = { id: uid('t'), k: TS.k, a, d, ts: Date.now() };
+    if (String(K0.n).trim() || TS.sip) t.n = [TS.sip, String(K0.n).trim()].filter(Boolean).join(', ');
+    if (acc) { t.ac = acc.id; t.acn = acc.n } if (TS.nb) t.nb = 1; if (isSip && TS.nw) t.nw = 1;
+    AUTO = normAuto(AUTO); if (!Array.isArray(AUTO.tops)) AUTO.tops = [];
+    topApply(t, 1); AUTO.tops.push(t); autoSave(); closeSheet('top');
+    const name = isSip ? 'the SIPs' : tryV(() => fundName(TS.k), 'the fund');
+    renderAll(); const s = sheetTop(); if (s && s.id === 'fund') fundPaint(s.el.dataset.key);
+    toast(fmt(a) + ' topped up into ' + name, t.nb ? 'The bank balance was left alone' : 'Taken off the bank balance', 'Undo', () => { topRemove(t.id); renderAll(); const s2 = sheetTop(); if (s2 && s2.id === 'fund') fundPaint(s2.el.dataset.key) }, 7000);
+  },
+  'top-del': (v) => { const t = topRemove(v); if (!t) return; renderAll(); const s = sheetTop(); if (s && s.id === 'fund') fundPaint(s.el.dataset.key); toast('Top up of ' + fmt(t.a) + ' removed', null, 'Undo', () => { AUTO = normAuto(AUTO); if (!Array.isArray(AUTO.tops)) AUTO.tops = []; topApply(t, 1); AUTO.tops.push(t); autoSave(); renderAll() }, 7000) }
 });
 
 // ==== LEDGER · Tax: the same working the app always did, laid out as cards ====
@@ -21312,20 +21923,37 @@ function clList(m) {
   const pm = ymAdd(m, -1), hasPm = pm >= firstMonth(), back = CV.back && hasPm, lm = back ? pm : m, mn = (x) => monthName(x).split(' ')[0];
   const all = tryV(() => AG.clients.filter((c) => c && c.name), []), inv = invoices(lm), by = {}; inv.forEach((x) => { by[x.id || x.name] = x });
   const sort = sortPref('clients', 'date'), SORTS = [['date', 'by pay day'], ['amount', 'by amount'], ['status', 'by status']];
-  const rows = all.map((c) => ({ c, on: isActiveClient(c), x: by[c.id || c.name] || null, logged: tryV(() => agLoggedFor(c, lm), 0), early: tryV(() => agEarlyNote(c, lm), ''), was: hasPm && !back && isActiveClient(c) && c.id ? { paid: tryV(() => !!isClientPaid(c, pm), false), logged: tryV(() => agLoggedFor(c, pm), 0) } : null }));
-  const rank = (r) => !r.on ? 3 : r.x && r.x.overdue ? 0 : r.x && !r.x.paid ? 1 : 2;
+  const rows = all.map((c) => ({ c, on: isActiveClient(c), skip: isActiveClient(c) && clSkip(c, lm), x: by[c.id || c.name] || null, logged: tryV(() => agLoggedFor(c, lm), 0), early: tryV(() => agEarlyNote(c, lm), ''), was: hasPm && !back && isActiveClient(c) && c.id ? { skip: clSkip(c, pm), unsure: !!(clEx(c, pm) || {}).unsure, paid: tryV(() => !!isClientPaid(c, pm), false), logged: tryV(() => agLoggedFor(c, pm), 0) } : null }));
+  const rank = (r) => !r.on ? 4 : r.skip ? 3 : r.x && r.x.overdue ? 0 : r.x && !r.x.paid ? 1 : 2;
   rows.sort((a, b) => (a.on ? 0 : 1) - (b.on ? 0 : 1) || (sort === 'amount' ? (+b.c.amount || 0) - (+a.c.amount || 0) : sort === 'status' ? rank(a) - rank(b) : (payDay(a.c) || 99) - (payDay(b.c) || 99)) || String(a.c.name).localeCompare(String(b.c.name)));
   const row = (r) => {
-    const c = r.c, x = r.x, paid = !!(x && x.paid), tag = !r.on ? ['not signed', 'lg-mute'] : paid ? ['received', 'lg-in'] : x && x.overdue ? ['overdue', 'lg-out'] : ['waiting', 'lg-due'];
-    const meta = [c.payDates ? 'pays ' + c.payDates : '', r.early || (r.logged > 0 ? fmt(r.logged) + ' logged for ' + mon3(lm) : ''), !r.on && c.joined ? c.joined : ''].filter(Boolean).join(' · ');
-    const was = !r.was ? '' : r.was.paid ? `<span class="lg-row-m lg-in">${H(mn(pm))} received</span>` : r.was.logged > 0 ? `<span class="lg-row-m lg-due">${H(fmt(r.was.logged))} logged for ${H(mn(pm))}, not ticked</span>` : `<span class="lg-row-m lg-out">${H(mn(pm))} not received</span>`;
-    return `<div class="lg-row lg-cl${r.on ? '' : ' is-off'}"><button type="button" class="lg-cl-b" onclick="openAgencyModal()" aria-label="${H(c.name)}. Edit clients"><span class="lg-chip-i ${paid ? 'is-in' : x && x.overdue ? '' : r.on ? 'is-due' : 'is-plain'}">${H(String(c.name).replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?')}</span><span class="lg-row-t"><span class="lg-row-n">${H(c.name)}</span><span class="lg-row-m">${H(meta || 'No pay day set')}</span>${was}</span></button><span class="lg-row-r">${amt(+c.amount || 0, 'lg-row-a')}<span class="lg-tag ${tag[1]}">${tag[0]}</span></span>${r.on && c.id ? `<button type="button" class="lg-sw" role="switch" aria-checked="${paid}" data-a="cl-paid" data-v="${H(c.id)}" aria-label="${H(c.name)}, ${H(monthName(lm))}: ${paid ? 'received' : 'not received yet'}"><i></i></button>` : '<span class="lg-sw-gap"></span>'}</div>`;
+    const c = r.c, x = r.x, paid = !!(x && x.paid), tag = !r.on ? ['not signed', 'lg-mute'] : r.skip ? ['not due', 'lg-mute'] : paid ? ['received', 'lg-in'] : x && x.unsure ? ['not sure', 'lg-mute'] : x && x.overdue ? ['overdue', 'lg-out'] : ['waiting', 'lg-due'];
+    const due = r.skip ? 0 : x ? x.amt : rnd(c.amount);
+    const meta = [c.payDates ? 'pays ' + c.payDates : '', x && x.part ? 'part month, the retainer is ' + fmt(x.full) : '', r.skip ? 'nothing expected for ' + mn(lm) : '', r.early || (r.logged > 0 ? fmt(r.logged) + ' logged for ' + mon3(lm) : ''), !r.on && c.joined ? c.joined : ''].filter(Boolean).join(' · ');
+    const was = !r.was || r.was.skip ? '' : r.was.paid ? `<span class="lg-row-m lg-in">${H(mn(pm))} received</span>` : r.was.logged > 0 ? `<span class="lg-row-m lg-due">${H(fmt(r.was.logged))} logged for ${H(mn(pm))}, not ticked</span>` : r.was.unsure ? `<span class="lg-row-m lg-due">${H(mn(pm))} not sure</span>` : `<span class="lg-row-m lg-out">${H(mn(pm))} not received</span>`;
+    const fig = r.on && c.id ? `<button type="button" class="lg-row-r lg-cl-x" data-a="cl-ex" data-v="${H(c.id)}" aria-label="${H(c.name)}, ${H(monthName(lm))}: ${H(fmt(due))}, ${tag[0]}. Change this month" title="Change this month only">${amt(due, 'lg-row-a')}<span class="lg-tag ${tag[1]}">${tag[0]}${ico('pen')}</span></button>` : `<span class="lg-row-r">${amt(due, 'lg-row-a')}<span class="lg-tag ${tag[1]}">${tag[0]}</span></span>`;
+    return `<div class="lg-row lg-cl${r.on && !r.skip ? '' : ' is-off'}"><button type="button" class="lg-cl-b" onclick="openAgencyModal()" aria-label="${H(c.name)}. Edit clients"><span class="lg-chip-i ${paid ? 'is-in' : x && x.overdue ? '' : r.on && !r.skip && !(x && x.unsure) ? 'is-due' : 'is-plain'}">${H(String(c.name).replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?')}</span><span class="lg-row-t"><span class="lg-row-n">${H(c.name)}</span><span class="lg-row-m">${H(meta || 'No pay day set')}</span>${was}</span></button>${fig}${r.on && c.id && !r.skip ? `<button type="button" class="lg-sw" role="switch" aria-checked="${paid}" data-a="cl-paid" data-v="${H(c.id)}" aria-label="${H(c.name)}, ${H(monthName(lm))}: ${paid ? 'received' : 'not received yet'}"><i></i></button>` : '<span class="lg-sw-gap"></span>'}</div>`;
   };
-  const prev = hasPm ? invoices(pm) : [], got = prev.filter((x) => x.paid), miss = prev.filter((x) => !x.paid), missAmt = miss.reduce((t, x) => t + x.amt, 0);
-  const sum = !hasPm || !prev.length ? '' : `<button type="button" class="lg-cl-sum${miss.length ? ' is-miss' : ''}" data-a="cl-month" data-v="${back ? 0 : 1}"><span class="lg-chip-i ${miss.length ? '' : 'is-in'}">${ico(miss.length ? 'bell' : 'check')}</span><span class="lg-row-t"><span class="lg-row-n">${got.length} of ${prev.length} received for ${H(mn(pm))}</span><span class="lg-row-m">${miss.length ? H(fmt(missAmt)) + ' still to come from ' + H(miss.slice(0, 2).map((x) => x.name).join(' and ')) + (miss.length > 2 ? ' and ' + (miss.length - 2) + ' more' : '') : 'Every payment for ' + H(mn(pm)) + ' is in'}</span></span><span class="lg-link">${back ? 'Back to ' + H(mn(m)) : 'Tick ' + H(mn(pm))}</span></button>`;
+  const prev = hasPm ? invoices(pm) : [], got = prev.filter((x) => x.paid), miss = prev.filter((x) => !x.paid && !x.unsure), maybe = prev.filter((x) => !x.paid && x.unsure), missAmt = miss.reduce((t, x) => t + x.amt, 0), names = (a) => a.slice(0, 2).map((x) => x.name).join(' and ') + (a.length > 2 ? ' and ' + (a.length - 2) + ' more' : '');
+  const sum = !hasPm || !prev.length ? '' : `<button type="button" class="lg-cl-sum${miss.length ? ' is-miss' : ''}" data-a="cl-month" data-v="${back ? 0 : 1}"><span class="lg-chip-i ${miss.length ? '' : 'is-in'}">${ico(miss.length ? 'bell' : 'check')}</span><span class="lg-row-t"><span class="lg-row-n">${got.length} of ${prev.length} received for ${H(mn(pm))}</span><span class="lg-row-m">${miss.length ? H(fmt(missAmt)) + ' still to come from ' + H(names(miss)) + (maybe.length ? ' · ' + H(names(maybe)) + ' not sure' : '') : maybe.length ? H(fmt(maybe.reduce((t, x) => t + x.amt, 0))) + ' from ' + H(names(maybe)) + ' is not sure' : 'Every payment for ' + H(mn(pm)) + ' is in'}</span></span><span class="lg-link">${back ? 'Back to ' + H(mn(m)) : 'Tick ' + H(mn(pm))}</span></button>`;
   const seg = hasPm ? `<div class="lg-seg is-s" role="group" aria-label="Which month to tick"><button type="button" data-a="cl-month" data-v="1" aria-pressed="${back}">${H(mn(pm))}</button><button type="button" data-a="cl-month" data-v="0" aria-pressed="${!back}">${H(mn(m))}</button></div>` : '';
-  return `<section class="lg-card"><div class="lg-ch lg-cl-h"><h2>Who has paid · ${H(monthName(lm))}</h2><span class="lg-grow"></span>${seg}<button type="button" class="lg-link" data-a="cl-sort" aria-label="Sort, now ${(SORTS.find((s) => s[0] === sort) || SORTS[0])[1]}">${(SORTS.find((s) => s[0] === sort) || SORTS[0])[1]}</button></div>${sum}${rows.map(row).join('') || `<div class="lg-empty">No clients yet.<button type="button" class="lg-btn is-flat" onclick="openAgencyModal()">Add a client</button></div>`}</section>`;
+  return `<section class="lg-card"><div class="lg-ch lg-cl-h"><h2>Who has paid · ${H(monthName(lm))}</h2><span class="lg-grow"></span>${seg}<button type="button" class="lg-link" data-a="cl-sort" aria-label="Sort, now ${(SORTS.find((s) => s[0] === sort) || SORTS[0])[1]}">${(SORTS.find((s) => s[0] === sort) || SORTS[0])[1]}</button></div>${sum}${rows.map(row).join('') || `<div class="lg-empty">No clients yet.<button type="button" class="lg-btn is-flat" onclick="openAgencyModal()">Add a client</button></div>`}<p class="lg-p lg-cl-tip">Tap an amount to change one month only. It can be a part month, a month where nothing is due, or one you are not sure of.</p></section>`;
 }
+// ---------- one client, one month: the full retainer, a different amount, or nothing due
+const CX = { id: '', m: '', mode: 'full', amt: 0, unsure: false };
+function clExSheet() {
+  const c = tryV(() => AG.clients.find((x) => x && x.id === CX.id), null); if (!c) return '';
+  const logged = tryV(() => agLoggedFor(c, CX.m), 0), paid = tryV(() => !!isClientPaid(c, CX.m), false), mn = monthName(CX.m);
+  const chip = (k, l) => `<button type="button" class="lg-chip" data-a="cx-mode" data-v="${k}" aria-pressed="${CX.mode === k}">${l}</button>`;
+  return `${sheetHead(c.name)}<p>${H(mn)} only. The retainer stays ${H(fmt(c.amount))} for every other month.</p>
+<div class="lg-chipwrap">${chip('full', 'Full retainer')}${chip('part', 'A different amount')}${chip('skip', 'Not due this month')}</div>
+${CX.mode === 'part' ? `<label class="lg-field"><span class="lg-lab">Due for ${H(mn)} (₹)</span><input type="text" inputmode="decimal" id="lg-cx-amt" value="${H(rsIn(CX.amt))}" placeholder="${H(rsIn(c.amount))}" data-focus></label>${logged > 0 ? `<div class="lg-actions"><span class="lg-sub">${H(fmt(logged))} is logged as income from them for ${H(mn)}</span><span class="lg-grow"></span><button type="button" class="lg-btn is-flat" data-a="cx-use" data-v="${logged}">Use that</button></div>` : ''}` : ''}
+${CX.mode === 'skip' ? `<p>Nothing is expected from ${H(c.name)} for ${H(mn)}. They leave that month's list, the contracted total and the salary still to come.</p>` : ''}
+${CX.mode !== 'skip' && !paid ? `<div class="lg-row is-first"><span class="lg-row-t"><span class="lg-row-n">Not sure it will come</span><span class="lg-row-m">Still owed and still shown. It stops being called overdue and is left out of pending salary</span></span><button type="button" class="lg-sw" role="switch" aria-checked="${CX.unsure}" data-a="cx-unsure" aria-label="Not sure it will come"><i></i></button></div>` : ''}
+${CX.mode !== 'skip' ? `<div class="lg-row${paid ? ' is-first' : ''}"><span class="lg-row-t"><span class="lg-row-n">Received</span><span class="lg-row-m">${paid ? 'Ticked as in for ' + H(mn) : 'Not in yet'}</span></span><button type="button" class="lg-sw" role="switch" aria-checked="${paid}" data-a="cx-paid" aria-label="Received for ${H(mn)}"><i></i></button></div>` : ''}
+<div class="lg-actions"><button type="button" class="lg-btn" data-a="sheet-close">Cancel</button><span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="cx-save">Save</button></div>`;
+}
+function clExPaint() { const top = sheetTop(); const h = clExSheet(); if (!h) return; if (top && top.id === 'clex') { const a = $('lg-cx-amt'); if (a) CX.amt = toP(a.value); top.el.innerHTML = clExSheet() } else openSheet(h, { label: 'Change one month', id: 'clex' }) }
 // What was contracted against what came in, over the months you choose. The contract line is today's retainers.
 function clTrend(m) {
   const R = ioRange(), ms = R.months, con = tryV(contractedRevenue, 0), vals = ms.map((x) => tryV(() => sumAmt(agEntriesFor(x)), 0)), mx = Math.max(1, con, ...vals);
@@ -21352,7 +21980,69 @@ ${clTiles(m)}<div class="lg-grid"><div class="lg-stack lg-c7">${clList(m)}</div>
 Object.assign(ACT, {
   'cl-paid': (v) => { const pm = ymAdd(ST.m, -1); try { toggleClientPaidFor(v, CV.back && pm >= firstMonth() ? pm : ST.m) } catch (e) { console.error(e) } render() },
   'cl-month': (v) => { CV.back = v === '1' || v === 1; render() },
+  'cl-ex': (v) => { const pm = ymAdd(ST.m, -1), m = CV.back && pm >= firstMonth() ? pm : ST.m, c = tryV(() => AG.clients.find((x) => x && x.id === v), null); if (!c) return; const x = clEx(c, m); CX.id = v; CX.m = m; CX.mode = clSkip(c, m) ? 'skip' : (x && +x.amt > 0) ? 'part' : 'full'; CX.amt = x && +x.amt > 0 ? rnd(x.amt) : 0; CX.unsure = !!(x && x.unsure); clExPaint() },
+  'cx-unsure': () => { CX.unsure = !CX.unsure; clExPaint() },
+  'cx-mode': (v) => { CX.mode = v; clExPaint(); if (v === 'part') setTimeout(() => { const a = $('lg-cx-amt'); if (a) a.focus() }, 30) },
+  'cx-use': (v) => { CX.amt = rnd(+v); const a = $('lg-cx-amt'); if (a) a.value = rsIn(CX.amt) },
+  'cx-paid': () => { try { toggleClientPaidFor(CX.id, CX.m) } catch (e) { console.error(e) } clExPaint() },
+  'cx-save': () => {
+    const c = tryV(() => AG.clients.find((x) => x && x.id === CX.id), null); if (!c) { closeSheet('clex'); return }
+    const paid = tryV(() => !!isClientPaid(c, CX.m), false), un = CX.unsure && !paid, full = rnd(c.amount);
+    // what is kept: nothing for a plain full month, otherwise the amount and, when it applies, the not sure mark
+    const keep = (a) => { const o = {}; if (a !== full || joinedYm(c) > CX.m) o.amt = a; if (un) o.unsure = 1; return Object.keys(o).length ? o : null };
+    if (CX.mode === 'part') { const a = $('lg-cx-amt'), v = a ? toP(a.value) : 0; if (!(v > 0)) { toast('Enter what is due for this month', null, null, null, 3000); return } setClEx(CX.id, CX.m, keep(rnd(v))) }
+    else if (CX.mode === 'skip') { if (paid) { try { toggleClientPaidFor(CX.id, CX.m) } catch (e) { } } setClEx(CX.id, CX.m, { skip: 1 }) }
+    else setClEx(CX.id, CX.m, keep(full));
+    closeSheet('clex'); renderAll();
+  },
   'cl-sort': () => { const S3 = ['date', 'amount', 'status'], i = S3.indexOf(sortPref('clients', 'date')); setSortPref('clients', S3[(i + 1) % 3]); render() }
+});
+
+// ---------- changes asked for in December 2026, for November 2026 only.
+// He asked twice for the client ones, so they are made once, by themselves, as soon as the cloud copy has loaded:
+// Murray Bartholomew is a part month, Anton Palma is not due, Adventure Travel is not sure. Each only where that month has
+// no exception yet, each can be changed back on Clients, and the day it ran is kept in AUTO.r3c so it never runs twice.
+// The emergency fund's set amount changes an older figure, so that one still waits on a card (AUTO.r3).
+const R3_M = '2026-11';
+const r3Live = () => !testing() && td() < '2027-02-01' && tryV(() => _v16Pulled || NOSYNC, false);
+function r3Clients() {
+  const out = [], cl = (re) => tryV(() => AG.clients.find((c) => c && c.id && re.test(String(c.name || ''))), null), paid = (c) => tryV(() => !!isClientPaid(c, R3_M), false);
+  const mu = cl(/murray/i), an = cl(/anton/i), ad = cl(/adventure/i);
+  if (mu && !clEx(mu, R3_M)) { const got = rnd(tryV(() => agLoggedFor(mu, R3_M), 0)); if (got > 0 && got !== rnd(mu.amount)) out.push({ n: mu.name + ' part month', run: () => { setClEx(mu.id, R3_M, { amt: got }); if (!paid(mu)) toggleClientPaidFor(mu.id, R3_M) } }) }
+  if (an && !clEx(an, R3_M) && !paid(an)) out.push({ n: an.name + ' not due', run: () => setClEx(an.id, R3_M, { skip: 1 }) });
+  if (ad && !clEx(ad, R3_M) && !paid(ad)) out.push({ n: ad.name + ' not sure', run: () => setClEx(ad.id, R3_M, { unsure: 1 }) });
+  return out;
+}
+let _r3busy = false, _r3done = false;
+function r3Auto() {
+  if (_r3busy || _r3done || !r3Live() || (AUTO && AUTO.r3c)) return;
+  _r3busy = true;
+  try {
+    const it = r3Clients(), done = [];
+    it.forEach((x) => { try { x.run(); done.push(x.n) } catch (e) { console.error(e) } });
+    _r3done = true;
+    // the day is kept once there are clients to look at, so a later change back by hand is never redone. An empty copy of the app is never written to.
+    if (done.length || tryV(() => AG.clients.length, 0)) { AUTO = normAuto(AUTO); AUTO.r3c = td(); autoSave() }
+    if (done.length) { renderAll(); toast('November is updated on Clients', done.join(' · '), null, null, 7000) }
+  } catch (e) { console.error(e) }
+  _r3busy = false;
+}
+function r3Items() {
+  const out = [], mu = tryV(() => AG.clients.find((c) => c && /murray/i.test(String(c.name || ''))), null), F = tryV(efState, null);
+  if (mu && !clEx(mu, R3_M)) out.push({ n: mu.name + ', ' + monthName(R3_M), s: 'A part month. Tap the amount beside the name on Clients and type what came in', href: '#/clients' });
+  if (F && F.fund && rnd(F.fund.monthly) !== 2000000) out.push({ n: (F.fund.name || 'Emergency fund') + ', what goes in each month', s: fmt(F.fund.monthly) + ' a month becomes ' + fmt(2000000) + ', as you asked', run: () => setFundMonthly(F.fund.key, 2000000) });
+  return out;
+}
+function askedCard() {
+  if (!r3Live() || (AUTO && AUTO.r3)) return '';
+  const it = r3Items(); if (!it.some((x) => x.run)) return '';
+  return `<section class="lg-card is-pad lg-ask"><div class="lg-ch"><h2>One change you asked for</h2><span class="lg-sub">nothing is changed until you say so</span></div>
+${it.map((x) => `<div class="lg-row"><span class="lg-chip-i ${x.run ? 'is-in' : 'is-due'}">${ico(x.run ? 'check' : 'right')}</span><span class="lg-row-t"><span class="lg-row-n">${H(x.n)}</span><span class="lg-row-m">${H(x.s)}</span></span>${x.href ? `<a class="lg-link" href="${x.href}">Open</a>` : ''}</div>`).join('')}
+<div class="lg-actions"><button type="button" class="lg-btn is-flat" data-a="r3-no">Not now, put this away</button><span class="lg-grow"></span><button type="button" class="lg-btn is-ink" data-a="r3-go">Apply it</button></div></section>`;
+}
+Object.assign(ACT, {
+  'r3-go': () => { const it = r3Items().filter((x) => x.run); it.forEach((x) => { try { x.run() } catch (e) { console.error(e) } }); AUTO = normAuto(AUTO); AUTO.r3 = td(); autoSave(); renderAll(); toast('Done', 'It can be changed back on Wealth', null, null, 5000) },
+  'r3-no': () => { AUTO = normAuto(AUTO); AUTO.r3 = 'no'; autoSave(); renderAll() }
 });
 
 // ==== LEDGER · wiring ====
@@ -21377,7 +22067,7 @@ const OLD_CATS = { 'Transaction': 'Transport', 'Transportation': 'Transport', 'H
   const r = await f.apply(this, arguments);
   try { let ch = false; LB.forEach((e) => { if (e && e.type === 'expense' && OLD_CATS[e.who]) { e.who = OLD_CATS[e.who]; ch = true } }); if (ch) S(K.lb, LB); _rev++; v16Fresh(); renderAll() } catch (e) { console.error(e) }
   return r } }
-{ const f = renderAll; renderAll = function () { const r = f.apply(this, arguments); try { repaint() } catch (e) { console.error(e) } return r } }
+{ const f = renderAll; renderAll = function () { const r = f.apply(this, arguments); try { repaint() } catch (e) { console.error(e) } try { r3Auto() } catch (e) { console.error(e) } return r } }
 { const f = _dot; _dot = function () { const r = f.apply(this, arguments); try { paintDot() } catch (e) { } return r } }
 // An entry saved from the new sheet closes it. One that the app questioned first (a duplicate, a very large amount) closes it once you confirm.
 { const f = addLog; addLog = function () { const n = LB.length, r = f.apply(this, arguments); if (LB.length > n && LS.open) { closeSheet('log'); try { $('log-d').value = '' } catch (e) { } } return r } }
@@ -21423,8 +22113,44 @@ document.addEventListener('keydown', (e) => {
   }
 }, true);
 
+
+// The self tests compare today's figures with the sums the old code makes. They are run against those sums from start to end,
+// so a figure this layer adds to on purpose (net worth) is not reported as a fault.
+{ const f = runSelfTests; runSelfTests = function () {
+  _lgSelf = true; let r;
+  try { r = f.apply(this, arguments) } catch (e) { _lgSelf = false; throw e }
+  if (r && typeof r.then === 'function') return r.then((v) => { _lgSelf = false; return v }, (e) => { _lgSelf = false; throw e });
+  _lgSelf = false; return r } }
+// ---------- net worth: salary still to come is added, EMIs still to pay are taken off. Both are worked out, never stored in NW.
+// A snapshot keeps the two figures it was taken with. One taken before this has no EMI figure, so the EMIs that were still
+// to pay at the end of its month are used, which keeps the months on record comparable. The self tests see the old sums.
+{ const f = NWL; NWL = function () {
+  const o = f.apply(this, arguments); if (testing()) return o;
+  try { const X = nwExtra(); if (pendState().on) o.pending = X.pend; if (debtOn()) o.debt = X.debt } catch (e) { }
+  return o } }
+{ const f = nwTotal; nwTotal = function (h) {
+  const t = f.apply(this, arguments); if (testing() || !h) return t;
+  let x = 0;
+  try {
+    if (!(AUTO && AUTO.pend && AUTO.pend.off)) x += +h.pending || 0;
+    if (debtOn()) x -= h.debt != null ? (+h.debt || 0) : (typeof h.date === 'string' ? debtAt(h.date.slice(0, 7)) : 0);
+  } catch (e) { }
+  return r2(t + x) } }
+{ const f = nwmTotal; nwmTotal = function () { const t = f.apply(this, arguments); if (testing()) return t; try { const X = nwExtra(); return r2(t + X.pend - X.debt) } catch (e) { return t } } }
+// A top up made by hand came out of the bank unless you said otherwise, so the running bank figure drops by it.
+// Only top ups made after the bank figure was last set by you count, the same rule the old code uses for entries.
+{ const f = bankLive; bankLive = function () {
+  const r = f.apply(this, arguments); if (testing() || !r || r._lg || !r.anchor) return r;
+  let t = 0;
+  try { const on = r.anchor.on, at = +r.anchor.at || 0; ((AUTO && Array.isArray(AUTO.tops)) ? AUTO.tops : []).forEach((x) => { if (!x || x.nb || typeof x.d !== 'string') return; if (x.d > on || (x.d === on && (+x.ts || 0) > at)) t += +x.a || 0 }) } catch (e) { }
+  const o = Object.assign({}, r, { _lg: 1 });
+  if (t) { o.amt = r2(r.amt - t); o.parts = (r.parts || []).concat(Math.abs(t) >= RUPEE ? [['Topped up into funds', -r2(t)]] : []) }
+  try { _bkMemo = o } catch (e) { }
+  return o } }
+
 // ---------- start
 render();
+setTimeout(() => { try { r3Auto() } catch (e) { console.error(e) } }, 0);
 {
   const done = () => { E.lg.classList.remove('is-booting'); if (E.load) { E.load.classList.add('is-out'); setTimeout(() => { if (E.load && E.load.parentNode) E.load.parentNode.removeChild(E.load) }, 260) } };
   // the loading screen plays once, for 900ms from the moment the page began to load
